@@ -13,8 +13,8 @@ and distro (Gladsheim/KDE now; others later).
 | Copper | `#F59E0B` | `#1C1814` | `#FEF8EE` |
 | Aurora | `#2DD4BF` | `#11182A` | `#F0FCFB` |
 
-The colours come from the Valhalla builds (renamed); icons, cursors and
-wallpapers start from scratch and will be added here later.
+The colours and the Yggdrasil logo come from the Valhalla builds (renamed);
+icons, cursors and wallpapers start from scratch and will be added here later.
 
 ## Layout
 
@@ -22,6 +22,7 @@ wallpapers start from scratch and will be added here later.
 |---|---|
 | `palettes/<slug>.json` | **the source**: one theme, dark + light |
 | `palettes/DEFAULT` | slug of the default theme |
+| `branding/gladsheim-logo-yggdrasil.svg` | the Yggdrasil logo (boot menu, boot splash, OS logo); colour = `currentColor` |
 | `tools/generate.py` | turns the palettes into `dist/` (standard library only) |
 | `dist/kde/*.colors` | KDE colour schemes |
 | `dist/konsole/*.colorscheme` | Konsole terminal colours |
