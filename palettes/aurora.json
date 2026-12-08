@@ -1,0 +1,88 @@
+{
+ "slug": "aurora",
+ "title": "Aurora",
+ "name": "Gladsheim Aurora",
+ "dark": {
+  "name": "Gladsheim Aurora Dark",
+  "neutral_tint": "#6E758A",
+  "bg_color": "#11182A",
+  "primary_container_bg": "#1F2638",
+  "secondary_container_bg": "#2D3550",
+  "text_tint": "#E6ECF7",
+  "accent": "#2DD4BF",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#A855F7",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Aurora Light",
+  "neutral_tint": "#888C94",
+  "bg_color": "#F0FCFB",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#D9F7F3",
+  "text_tint": "#11182A",
+  "accent": "#A855F7",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#2DD4BF",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#2dd4bf"
+  ],
+  [
+   "Deep",
+   "#a855f7"
+  ],
+  [
+   "Light",
+   "#fde047"
+  ],
+  [
+   "Slate",
+   "#80879b"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#a855f7"
+  ],
+  [
+   "Bright",
+   "#26b4a2"
+  ],
+  [
+   "Slate",
+   "#646975"
+  ]
+ ],
+ "icons": {
+  "main": "#2dd4bf",
+  "end": "#a855f7",
+  "mark": "#fde047",
+  "shadow": "#11182a",
+  "body": "#1f2638",
+  "edge": "#2d3550"
+ },
+ "cursor": {
+  "edge": "#e6ecf7",
+  "detail": "#11182a"
+ },
+ "wallpaper": {
+  "glow": "#123a44",
+  "mid": "#172339",
+  "outer": "#1b1030",
+  "halo": "#fde047",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#11182a",
+  "logo": "#fde047"
+ }
+}

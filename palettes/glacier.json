@@ -1,0 +1,88 @@
+{
+ "slug": "glacier",
+ "title": "Glacier",
+ "name": "Gladsheim Glacier",
+ "dark": {
+  "name": "Gladsheim Glacier Dark",
+  "neutral_tint": "#6C7789",
+  "bg_color": "#0F172A",
+  "primary_container_bg": "#1E293B",
+  "secondary_container_bg": "#2C3A52",
+  "text_tint": "#E2E8F0",
+  "accent": "#38BDF8",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#2563EB",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Glacier Light",
+  "neutral_tint": "#878B94",
+  "bg_color": "#F1FAFF",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#DBF3FE",
+  "text_tint": "#0F172A",
+  "accent": "#2563EB",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#38BDF8",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#38bdf8"
+  ],
+  [
+   "Deep",
+   "#2563eb"
+  ],
+  [
+   "Light",
+   "#f1f5f9"
+  ],
+  [
+   "Slate",
+   "#7e8899"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#2563eb"
+  ],
+  [
+   "Bright",
+   "#30a1d3"
+  ],
+  [
+   "Slate",
+   "#636875"
+  ]
+ ],
+ "icons": {
+  "main": "#38bdf8",
+  "end": "#2563eb",
+  "mark": "#f1f5f9",
+  "shadow": "#0f172a",
+  "body": "#1e293b",
+  "edge": "#2c3a52"
+ },
+ "cursor": {
+  "edge": "#e2e8f0",
+  "detail": "#0f172a"
+ },
+ "wallpaper": {
+  "glow": "#12305a",
+  "mid": "#0e1e3a",
+  "outer": "#0a1020",
+  "halo": "#f1f5f9",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#0f172a",
+  "logo": "#f1f5f9"
+ }
+}

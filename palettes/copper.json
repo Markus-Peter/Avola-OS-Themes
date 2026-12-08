@@ -1,0 +1,88 @@
+{
+ "slug": "copper",
+ "title": "Copper",
+ "name": "Gladsheim Copper",
+ "dark": {
+  "name": "Gladsheim Copper Dark",
+  "neutral_tint": "#7C7368",
+  "bg_color": "#1C1814",
+  "primary_container_bg": "#2B241D",
+  "secondary_container_bg": "#3C3228",
+  "text_tint": "#F4ECE0",
+  "accent": "#F59E0B",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#B45309",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Copper Light",
+  "neutral_tint": "#8E8C8A",
+  "bg_color": "#FEF8EE",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#FDEED3",
+  "text_tint": "#1C1814",
+  "accent": "#B45309",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#F59E0B",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#f59e0b"
+  ],
+  [
+   "Deep",
+   "#b45309"
+  ],
+  [
+   "Light",
+   "#fef3c7"
+  ],
+  [
+   "Slate",
+   "#8f867b"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#b45309"
+  ],
+  [
+   "Bright",
+   "#d08609"
+  ],
+  [
+   "Slate",
+   "#6b6966"
+  ]
+ ],
+ "icons": {
+  "main": "#f59e0b",
+  "end": "#b45309",
+  "mark": "#fef3c7",
+  "shadow": "#1c1814",
+  "body": "#2b241d",
+  "edge": "#3c3228"
+ },
+ "cursor": {
+  "edge": "#f4ece0",
+  "detail": "#1c1814"
+ },
+ "wallpaper": {
+  "glow": "#3a2510",
+  "mid": "#25190e",
+  "outer": "#13100c",
+  "halo": "#fef3c7",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#1c1814",
+  "logo": "#fef3c7"
+ }
+}

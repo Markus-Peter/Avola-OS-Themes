@@ -1,0 +1,88 @@
+{
+ "slug": "ember",
+ "title": "Ember",
+ "name": "Gladsheim Ember",
+ "dark": {
+  "name": "Gladsheim Ember Dark",
+  "neutral_tint": "#7D736E",
+  "bg_color": "#1C1614",
+  "primary_container_bg": "#2B2320",
+  "secondary_container_bg": "#3D322D",
+  "text_tint": "#F5EBE6",
+  "accent": "#F97316",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#DC2626",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Ember Light",
+  "neutral_tint": "#8E8A8A",
+  "bg_color": "#FFF5EF",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#FEE6D5",
+  "text_tint": "#1C1614",
+  "accent": "#DC2626",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#F97316",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#f97316"
+  ],
+  [
+   "Deep",
+   "#dc2626"
+  ],
+  [
+   "Light",
+   "#fde68a"
+  ],
+  [
+   "Slate",
+   "#908580"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#dc2626"
+  ],
+  [
+   "Bright",
+   "#d46213"
+  ],
+  [
+   "Slate",
+   "#6b6866"
+  ]
+ ],
+ "icons": {
+  "main": "#f97316",
+  "end": "#dc2626",
+  "mark": "#fde68a",
+  "shadow": "#1c1614",
+  "body": "#2b2320",
+  "edge": "#3d322d"
+ },
+ "cursor": {
+  "edge": "#f5ebe6",
+  "detail": "#1c1614"
+ },
+ "wallpaper": {
+  "glow": "#3a1d12",
+  "mid": "#251610",
+  "outer": "#14100e",
+  "halo": "#fde68a",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#1c1614",
+  "logo": "#fde68a"
+ }
+}

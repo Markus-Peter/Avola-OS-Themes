@@ -1,0 +1,13 @@
+name: Check dist
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: dist/ matches the palettes
+        run: python3 -I tools/generate.py --check

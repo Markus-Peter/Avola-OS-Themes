@@ -1,0 +1,88 @@
+{
+ "slug": "moss",
+ "title": "Moss",
+ "name": "Gladsheim Moss",
+ "dark": {
+  "name": "Gladsheim Moss Dark",
+  "neutral_tint": "#6C7B76",
+  "bg_color": "#121A18",
+  "primary_container_bg": "#1F2B27",
+  "secondary_container_bg": "#2C3B36",
+  "text_tint": "#E4F1EC",
+  "accent": "#22C55E",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#0F766E",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Moss Light",
+  "neutral_tint": "#888C8C",
+  "bg_color": "#F0FBF4",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#D7F5E2",
+  "text_tint": "#121A18",
+  "accent": "#0F766E",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#22C55E",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#22c55e"
+  ],
+  [
+   "Deep",
+   "#0f766e"
+  ],
+  [
+   "Light",
+   "#f6c453"
+  ],
+  [
+   "Slate",
+   "#7f8d88"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#0f766e"
+  ],
+  [
+   "Bright",
+   "#1da750"
+  ],
+  [
+   "Slate",
+   "#656a69"
+  ]
+ ],
+ "icons": {
+  "main": "#22c55e",
+  "end": "#0f766e",
+  "mark": "#f6c453",
+  "shadow": "#121a18",
+  "body": "#1f2b27",
+  "edge": "#2c3b36"
+ },
+ "cursor": {
+  "edge": "#e4f1ec",
+  "detail": "#121a18"
+ },
+ "wallpaper": {
+  "glow": "#123a2c",
+  "mid": "#0f251e",
+  "outer": "#0c1412",
+  "halo": "#f6c453",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#121a18",
+  "logo": "#f6c453"
+ }
+}

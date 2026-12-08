@@ -1,0 +1,88 @@
+{
+ "slug": "bloodmoon",
+ "title": "Blood Moon",
+ "name": "Gladsheim Blood Moon",
+ "dark": {
+  "name": "Gladsheim Blood Moon Dark",
+  "neutral_tint": "#7A6E80",
+  "bg_color": "#1A1420",
+  "primary_container_bg": "#2A2030",
+  "secondary_container_bg": "#3A2D42",
+  "text_tint": "#F1E8F2",
+  "accent": "#E11D48",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#7C3AED",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Blood Moon Light",
+  "neutral_tint": "#8C8A90",
+  "bg_color": "#FDEFF2",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#FAD6DE",
+  "text_tint": "#1A1420",
+  "accent": "#7C3AED",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#E11D48",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#e11d48"
+  ],
+  [
+   "Deep",
+   "#7c3aed"
+  ],
+  [
+   "Light",
+   "#fbbf24"
+  ],
+  [
+   "Slate",
+   "#8c8191"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#7c3aed"
+  ],
+  [
+   "Bright",
+   "#bf193d"
+  ],
+  [
+   "Slate",
+   "#6a666e"
+  ]
+ ],
+ "icons": {
+  "main": "#e11d48",
+  "end": "#7c3aed",
+  "mark": "#fbbf24",
+  "shadow": "#1a1420",
+  "body": "#2a2030",
+  "edge": "#3a2d42"
+ },
+ "cursor": {
+  "edge": "#f1e8f2",
+  "detail": "#1a1420"
+ },
+ "wallpaper": {
+  "glow": "#3d1430",
+  "mid": "#251022",
+  "outer": "#120d16",
+  "halo": "#fbbf24",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#1a1420",
+  "logo": "#fbbf24"
+ }
+}
