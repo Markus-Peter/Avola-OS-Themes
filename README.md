@@ -16,6 +16,8 @@ and distro (Gladsheim/KDE now; others later).
 The colours and the Yggdrasil logo come from the Valhalla builds (renamed);
 icons, cursors and wallpapers start from scratch and will be added here later.
 
+Formats, folders and how a change reaches an image: **[docs/HANDBOOK.md](docs/HANDBOOK.md)**.
+
 ## Layout
 
 | Path | What |
