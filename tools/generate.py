@@ -185,6 +185,11 @@ def gtk3(name, r):
 def env(p, mode, ident, r):
     lines = [f"SLUG={p['slug']}", f"MODE={mode}", f"ID={ident}", f"NAME='{p[mode]['name']}'"]
     lines += [f"{k.upper()}='{v}'" for k, v in sorted(r.items())]
+    # Backdrop colours (wallpapers, login screen): glow in the middle, mid, outer edge, halo
+    w = p.get("wallpaper", {})
+    for k in ("glow", "mid", "outer", "halo"):
+        if k in w:
+            lines.append(f"WALL_{k.upper()}='{w[k]}'")
     return "\n".join(lines) + "\n"
 
 
