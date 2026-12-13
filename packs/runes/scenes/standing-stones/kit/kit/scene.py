@@ -65,7 +65,9 @@ sc.cycles.device = sc.cycles.device; sc.cycles.samples = SAMPLES; sc.cycles.use_
 sc.render.resolution_x = RW; sc.render.resolution_y = RH; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 twi = max(0.0, 1 - abs(eld + 1) / 9)
-sc.view_settings.exposure = -3.1 + 2.6 * night + 2.0 * twi - (0.5 if WINTER and night < .5 else 0)
+NIGHTV = int(os.environ.get('NIGHTV', '0'))     # brighter nights for the green seasons (2026-12-13): 0 = as first rendered, 1 soft moon, 2 bright moon, 3 blue night
+NL = {0: (1, .35, (.6, .7, 1), 0), 1: (2.2, 1.1, (.62, .7, 1), .3), 2: (3.6, 2.3, (.55, .68, 1), .6), 3: (5.5, 3.6, (.48, .64, 1), .9)}[0 if WINTER else NIGHTV]
+sc.view_settings.exposure = -3.1 + 2.6 * night + 2.0 * twi - (0.5 if WINTER and night < .5 else 0) + NL[3] * night
 
 # ---------------------------------------------------------------- terrain function
 GRIDS = {}
@@ -327,9 +329,9 @@ def decal(img, x, y, z, size, strength, yaw=0.0):
     p.scale = (size, size, 1); p.data.materials.append(decal_mat(img, strength)); return p
 RUNESTONES = [  # x, y, width, depth, height, rune, decal size, decal height fraction
     (0, 6.6, 3.3, 1.8, 11.0, 'logo', 2.7, .56),
-    (-5.6, 2.4, 1.0, .8, 2.6, 'algiz', 1.0, .55), (5.4, 2.0, 1.0, .8, 2.4, 'fehu', .95, .55),
-    (-3.2, -1.8, .9, .7, 2.1, 'tiwaz', .85, .55), (3.4, -2.2, .9, .7, 2.2, 'ansuz', .85, .55),
-    (-9.8, -6.0, .9, .7, 2.0, 'othala', .8, .55), (10.2, -5.4, .9, .7, 2.1, 'algiz', .8, .55),
+    (-5.6, 2.4, 1.0, .8, 2.6, 'raido', 1.0, .55), (5.4, 2.0, 1.0, .8, 2.4, 'fehu', .95, .55),
+    (-3.2, -1.8, .9, .7, 2.1, 'gebo', .85, .55), (3.4, -2.2, .9, .7, 2.2, 'ansuz', .85, .55),
+    (-9.8, -6.0, .9, .7, 2.0, 'dagaz', .8, .55), (10.2, -5.4, .9, .7, 2.1, 'berkano', .8, .55),
 ]
 lift_lights = []
 for k, (x, y, wdt, dpt, h, rn, ds, dz) in enumerate(RUNESTONES):
@@ -345,13 +347,14 @@ for k, (x, y, wdt, dpt, h, rn, ds, dz) in enumerate(RUNESTONES):
         if float_k > 0:  # glow spilling onto the ground under a floating stone
             lift_lights.append((x, y, g + .4, 120 if k == 0 else 50))
 # more glowing runes carved into the uprights (Markus's dots): three stacked on the inner trilithons, one on the outer stones
-RUNEIMG = ['fehu', 'algiz', 'tiwaz', 'othala', 'ansuz']; ri = 0
+# Only runes without a right-wing history (Markus 2026-12-13): never algiz, tiwaz, othala, sowilo, hagalaz.
+RUNEIMG = ['fehu', 'raido', 'gebo', 'dagaz', 'ansuz', 'berkano', 'wunjo', 'laguz']; ri = 0
 for (x, y, a, h, half, fr, kind) in UPR:
     if kind == 'outer' and y < -8: continue          # front stones show their back to us
     wx, wy = x + CX, y + CY; g = hz(wx, wy); nx, ny = -math.cos(a), -math.sin(a)   # inner face, towards the centre
     for f in fr:
         px, py, pz = wx + nx * (half + .14), wy + ny * (half + .14), g - .45 + h * f
-        decal(D + f'rune-{RUNEIMG[ri % 5]}.png', px, py, pz, .78 if kind == 'outer' else .8, 22, a - math.pi / 2); ri += 1
+        decal(D + f'rune-{RUNEIMG[ri % len(RUNEIMG)]}.png', px, py, pz, .78 if kind == 'outer' else .8, 22, a - math.pi / 2); ri += 1
         if glow_k > 0: lift_lights.append((px + nx * .9, py + ny * .9, pz, 110))
 tick('runes')
 
@@ -603,7 +606,7 @@ for attr, val in (('sun_elevation', max(el, math.radians(-4))), ('sun_rotation',
     try: setattr(sky, attr, val)
     except Exception: pass
 tc = wn.new('ShaderNodeTexCoord'); sep = wn.new('ShaderNodeSeparateXYZ'); wl.new(tc.outputs['Generated'], sep.inputs[0])
-nramp = wn.new('ShaderNodeValToRGB'); nramp.color_ramp.elements[0].color = (.006, .009, .025, 1); nramp.color_ramp.elements[1].color = (.012, .02, .06, 1)
+nramp = wn.new('ShaderNodeValToRGB'); nramp.color_ramp.elements[0].color = (.006 * NL[0], .009 * NL[0], .025 * NL[0], 1); nramp.color_ramp.elements[1].color = (.012 * NL[0], .02 * NL[0], .06 * NL[0], 1)
 wl.new(sep.outputs['Z'], nramp.inputs['Fac'])
 st_ = wn.new('ShaderNodeTexVoronoi'); st_.inputs['Scale'].default_value = 120
 sr = wn.new('ShaderNodeValToRGB'); sr.color_ramp.elements[0].position = 0.0; sr.color_ramp.elements[1].position = .12
@@ -644,7 +647,7 @@ if eld > -4:
     s.data.energy = 4.0 * max(0, min(1, (eld + 2) / 8))
 if night > 0:
     bpy.ops.object.light_add(type='SUN'); m = bpy.context.object
-    m.rotation_euler = (math.radians(50), 0, math.radians(200)); m.data.energy = .35 * night; m.data.color = (.6, .7, 1)
+    m.rotation_euler = (math.radians(50), 0, math.radians(200)); m.data.energy = NL[1] * night; m.data.color = NL[2]
 for (x, y, z, e) in lift_lights:
     bpy.ops.object.light_add(type='POINT', location=(x, y, z)); p = bpy.context.object
     p.data.energy = e * glow_k; p.data.color = GLOW; p.data.shadow_soft_size = .8

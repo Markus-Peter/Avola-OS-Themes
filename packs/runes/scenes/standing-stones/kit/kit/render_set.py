@@ -32,6 +32,8 @@ ap.add_argument('--step', type=int, default=30, help='minutes between pictures')
 ap.add_argument('--parallel', type=int, default=2, help='pictures worked on at the same time')
 ap.add_argument('--seasons', default=','.join(SEASONS))
 ap.add_argument('--cpu', action='store_true', help='render on the CPU instead of the graphics card')
+ap.add_argument('--night', type=int, default=0, help='brighter green-season nights: 1 soft moon, 2 bright moon, 3 blue night')
+ap.add_argument('--nights-only', action='store_true', help='only the night pictures of spring, summer and autumn (re-render them)')
 ap.add_argument('--paint-only', help='painted, gouache, loose-watercolour – several with commas')
 ap.add_argument('--workers', type=int, default=0, help='processes for --paint-only (0 = cores - 2, at most 12)')
 args = ap.parse_args()
@@ -54,7 +56,13 @@ def blender_cmd(script, extra):
     return pre + ['-b', '--factory-startup', '-noaudio', '-P', os.path.join(KIT, script), '--'] + extra
 
 def env():
-    e = dict(os.environ); e['PYTHONIOENCODING'] = 'utf-8'; e['OAKV'] = 'B'; e['RUNES_GPU'] = '0' if args.cpu else '1'; return e
+    e = dict(os.environ); e['PYTHONIOENCODING'] = 'utf-8'; e['OAKV'] = 'B'; e['RUNES_GPU'] = '0' if args.cpu else '1'; e['NIGHTV'] = str(args.night); return e
+
+def sun_elevation(season, hour):
+    import math
+    day = {'spring': 80, 'summer': 172, 'autumn': 266, 'winter': 355}[season]; lat = math.radians(48.2)
+    dec = math.radians(23.44) * math.sin(2 * math.pi * (284 + day) / 365); ha = math.radians(15 * (hour - 12))
+    return math.degrees(math.asin(math.sin(lat) * math.sin(dec) + math.cos(lat) * math.cos(dec) * math.cos(ha)))
 
 def name_of(season, hour):
     m = int(round(hour * 60)); return f'{season}-{m // 60:02d}{m % 60:02d}'
@@ -219,5 +227,15 @@ if __name__ == '__main__':
     else:
         seasons = [s for s in args.seasons.split(',') if s in SEASONS]
         jobs = [(s, m / 60) for s in seasons for m in range(0, 24 * 60, args.step)]
+        if args.nights_only:     # re-render: move the old night pictures aside first, so they are made again
+            jobs = [(s, h) for s, h in jobs if s != 'winter' and sun_elevation(s, h) < 2]
+            old = os.path.join(OUT, f'old-nights'); n = 0
+            for s, h in jobs:
+                nm = name_of(s, h)
+                for st in ['3d'] + STYLES:
+                    p = os.path.join(OUT, st, s, nm + '.png')
+                    if os.path.exists(p):
+                        os.makedirs(os.path.join(old, st, s), exist_ok=True); os.replace(p, os.path.join(old, st, s, nm + '.png')); n += 1
+            say(f'{len(jobs)} night pictures to render again ({n} old files moved to out\\old-nights).')
         run_jobs(jobs); sheets()
         say('All done. Copy the folder "out" to the USB stick.')
