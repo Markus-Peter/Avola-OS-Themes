@@ -17,6 +17,13 @@ from defs2 import items, picks, KIND, STEPS, HAND, VAR, hand, icon, lines   # ch
 fp = json.load(open('final_picks.json')); names = json.load(open('icon_names.json'))
 idx = {a['slug']: i for i, a in enumerate(items)}
 SIZES = [16, 22, 24, 32, 48, 64, 96, 128, 256]
+SMALL = {16, 22}          # Markus 2026-12-13: at 16 and 22 px only the carved symbol, no stone
+
+def symbol(e, dark, z):
+    """Small-size icon: the engraving alone, light on dark themes, dark on light themes (BGRA)."""
+    a = np.clip(cv2.resize(np.clip(e, 0, 1).astype(np.float32), (z, z), interpolation=cv2.INTER_AREA) * 1.7, 0, 1)
+    col = (250, 238, 235) if dark else (52, 34, 30)          # BGR of #EBEEFA / #1E2234
+    return np.dstack([np.full((z, z), c, np.uint8) for c in col] + [(a * 255).astype(np.uint8)])
 
 def engraving(s):
     o = fp.get(s, fp.get('default', 2))
@@ -44,7 +51,8 @@ def build():
             first, rest = names[s][0], names[s][1:]
             for z in SIZES:
                 d = f'{base}/{z}x{z}/apps'; os.makedirs(d, exist_ok=True)
-                quant(cv2.resize(big, (z, z), interpolation=cv2.INTER_AREA)).save(f'{d}/{first}.png')
+                img = symbol(e, dark, z) if z in SMALL else cv2.resize(big, (z, z), interpolation=cv2.INTER_AREA)
+                quant(img).save(f'{d}/{first}.png')
                 for n in rest:
                     if not os.path.exists(f'{d}/{n}.png'): os.symlink(f'{first}.png', f'{d}/{n}.png')
             tiles.append((a['name'], cv2.resize(big, (96, 96), interpolation=cv2.INTER_AREA)))
