@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "runes-dark",
+    "Name": "Runes Dark",
+    "Description": "Granite stone with a carved, glowing border \u2013 part of the Runes theme for Gladsheim-KDE (dark). Everything not drawn here comes from Breeze.",
+    "Authors": [
+      {
+        "Name": "Markus"
+      }
+    ],
+    "Version": "0.1.0",
+    "License": "LicenseRef-TBD",
+    "Website": "https://github.com/Markus-Peter/themes"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

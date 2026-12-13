@@ -19,7 +19,8 @@
         "Runes Dark",
         "Runes Light"
       ],
-      "note": "granite panel with carved accent border, granite pop-ups, task-manager halo (widgets/tasks.svg)"
+      "note": "granite panel with carved accent border, granite pop-ups, task-manager halo (widgets/tasks.svg); texture strength 1.0",
+      "path": "plasma/"
     },
     "scenes": [
       "yggdrasil",

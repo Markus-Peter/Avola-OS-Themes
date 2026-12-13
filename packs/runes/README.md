@@ -12,6 +12,7 @@ How packs fit into this repo: `docs/HANDBOOK.md`, section 10.
 | `icons/tools/` | icon pipeline: trace the app's own symbol (`extract*.py`), carve it into a stone (`render.py`), batch (`batch2.py`, `defs2.py`), KDE test package (`build_test.py`) | works; full build pending |
 | `icons/data/` | per-app picks (`final_picks.json`: stone shape, engraving size, special drawings) and the app lists | final selection 2026-12-13 |
 | `icons/kde-test/` | test package: halo `widgets/tasks.svg` + 5 icons, user folders only, `install.sh` / `uninstall.sh` | to be tested in the VM |
+| `plasma/` | Plasma style **Runes Dark** / **Runes Light** (`runes-dark/`, `runes-light/` = ready desktoptheme folders): granite panel with carved groove glowing in the accent colour, granite pop-ups with a top-edge glow, carved lines, task halo. `tools/build_style.py <out> 1.0` rebuilds them (1.0 = texture strength picked 2026-12-13), `tools/mockup.py` draws a preview the way KDE tiles the SVGs; `previews/` | built; VM test pending |
 | `scenes/yggdrasil/` | carved Yggdrasil scene: dark + light base, one glow layer per palette | prototype, played by Gladsheim Desktop |
 | `scenes/standing-stones/` | landscape scene: `scene.json` (sets, resolutions, sizes), `kit/` (Blender scene + painting + Windows render kit), dev painting scripts, `previews/` | full 3D + ink-and-watercolour set rendered 2026-12-13 |
 
