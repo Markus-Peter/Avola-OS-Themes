@@ -67,8 +67,9 @@ Names: **slug** = lowercase, no spaces (`bloodmoon`); **mode** = `dark` |
 
 ## 3. Palettes – `palettes/<slug>.json` (in use)
 
-Seven themes exist: `gladsheim` (blue, **default**), `ember`, `moss`,
-`glacier`, `bloodmoon`, `copper`, `aurora` – the Valhalla colours, renamed.
+Nine themes exist: `gladsheim` (blue, **default**), `ember`, `moss`,
+`glacier`, `bloodmoon`, `copper`, `aurora` – the Valhalla colours, renamed –
+plus `gold` and `silver` (added 2026-12-13).
 To add a theme: copy a file, change `slug` (= file name), names and colours,
 run the generator. To change the default: edit `palettes/DEFAULT`.
 
@@ -173,7 +174,7 @@ Not built yet. The login backdrop is currently drawn during the Gladsheim build
 for designed wallpapers:
 
 - **Source:** `wallpapers/<name>.svg`, vector, using **colour placeholders**
-  instead of fixed colours, so one design serves all seven themes:
+  instead of fixed colours, so one design serves all nine themes:
   `@WALL_GLOW@ @WALL_MID@ @WALL_OUTER@ @WALL_HALO@ @ACCENT@ @ACCENT2@ @BG@ @FG@`
   (same names as in the env files). A design that must stay fixed-colour goes in
   `wallpapers/fixed/<slug>/<name>.svg`.
@@ -249,7 +250,7 @@ panel widgets, the wallpaper plugin Gladsheim Desktop, `gladsheim-theme`, the
 theme manager) from the **looks**. A *theme pack* is a complete look – icons,
 Plasma style, scenes (wallpapers), later cursors, sounds, login and boot – that
 users download on demand from Gladsheim Settings. All packs live in this repo,
-one folder each; the seven palettes stay shared by every pack.
+one folder each; the nine palettes stay shared by every pack.
 
 ```
 packs/<name>/
@@ -275,7 +276,7 @@ Rules:
 
 **Runes differs from section 6 on purpose:** its icons are rendered stone
 carvings (PNG, 16–256 px), not palette-coloured SVGs. They are the same for all
-seven palettes – the accent colour comes from the halo of the Runes Plasma
+nine palettes – the accent colour comes from the halo of the Runes Plasma
 style shining through the cut. Section 6 stays the format for palette-coloured
 icon themes.
 

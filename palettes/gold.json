@@ -1,0 +1,88 @@
+{
+ "slug": "gold",
+ "title": "Gold",
+ "name": "Gladsheim Gold",
+ "dark": {
+  "name": "Gladsheim Gold Dark",
+  "neutral_tint": "#7A7466",
+  "bg_color": "#17150F",
+  "primary_container_bg": "#24211A",
+  "secondary_container_bg": "#343024",
+  "text_tint": "#F5EFDC",
+  "accent": "#E6C15A",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#B8912F",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Gold Light",
+  "neutral_tint": "#8C8778",
+  "bg_color": "#FBF8EE",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#F3EBCF",
+  "text_tint": "#1A1710",
+  "accent": "#7E610C",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#E6C15A",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#e6c15a"
+  ],
+  [
+   "Deep",
+   "#b8912f"
+  ],
+  [
+   "Light",
+   "#fbefc8"
+  ],
+  [
+   "Slate",
+   "#8e887a"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#7e610c"
+  ],
+  [
+   "Bright",
+   "#a9831c"
+  ],
+  [
+   "Slate",
+   "#6b675c"
+  ]
+ ],
+ "icons": {
+  "main": "#e6c15a",
+  "end": "#b8912f",
+  "mark": "#fbefc8",
+  "shadow": "#17150f",
+  "body": "#24211a",
+  "edge": "#343024"
+ },
+ "cursor": {
+  "edge": "#f5efdc",
+  "detail": "#17150f"
+ },
+ "wallpaper": {
+  "glow": "#3a3010",
+  "mid": "#251f0e",
+  "outer": "#13110b",
+  "halo": "#fbefc8",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#17150f",
+  "logo": "#fbefc8"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "slug": "silver",
+ "title": "Silver",
+ "name": "Gladsheim Silver",
+ "dark": {
+  "name": "Gladsheim Silver Dark",
+  "neutral_tint": "#737985",
+  "bg_color": "#15171B",
+  "primary_container_bg": "#21242A",
+  "secondary_container_bg": "#30343C",
+  "text_tint": "#EEF1F5",
+  "accent": "#C3CBD6",
+  "success": "#7FB38A",
+  "warning": "#F6C453",
+  "destructive": "#E07A5F",
+  "window_hint": "#8A94A3",
+  "palette": {}
+ },
+ "light": {
+  "name": "Gladsheim Silver Light",
+  "neutral_tint": "#8A8E96",
+  "bg_color": "#F4F6F8",
+  "primary_container_bg": "#FFFFFF",
+  "secondary_container_bg": "#E3E7EC",
+  "text_tint": "#16181C",
+  "accent": "#556070",
+  "success": "#2F7D4A",
+  "warning": "#9A6B00",
+  "destructive": "#B23A2A",
+  "window_hint": "#C3CBD6",
+  "palette": {}
+ },
+ "accents_dark": [
+  [
+   "Main",
+   "#c3cbd6"
+  ],
+  [
+   "Deep",
+   "#8a94a3"
+  ],
+  [
+   "Light",
+   "#f1f4f8"
+  ],
+  [
+   "Slate",
+   "#848a95"
+  ]
+ ],
+ "accents_light": [
+  [
+   "Main",
+   "#556070"
+  ],
+  [
+   "Bright",
+   "#74808f"
+  ],
+  [
+   "Slate",
+   "#666b73"
+  ]
+ ],
+ "icons": {
+  "main": "#c3cbd6",
+  "end": "#8a94a3",
+  "mark": "#f1f4f8",
+  "shadow": "#15171b",
+  "body": "#21242a",
+  "edge": "#30343c"
+ },
+ "cursor": {
+  "edge": "#eef1f5",
+  "detail": "#15171b"
+ },
+ "wallpaper": {
+  "glow": "#262a31",
+  "mid": "#1b1e23",
+  "outer": "#0f1013",
+  "halo": "#f1f4f8",
+  "halo_opacity": 0.07
+ },
+ "avatar": {
+  "disc": "#15171b",
+  "logo": "#f1f4f8"
+ }
+}
