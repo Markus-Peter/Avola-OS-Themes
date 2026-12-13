@@ -1,0 +1,6 @@
+# never in git: built sets, local Python packages, third-party originals
+out/
+**/pylib/
+**/__pycache__/
+icons/originals/
+*.part.png

@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Id": "runes-test",
+  "Name": "Runes halo (test)",
+  "Description": "Runes task-manager halo; everything else from Breeze",
+  "License": "CC-BY-SA-4.0",
+  "Version": "0.1",
+  "Authors": [
+   {
+    "Name": "Markus"
+   }
+  ]
+ },
+ "X-Plasma-API": "5.0"
+}

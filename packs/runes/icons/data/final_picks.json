@@ -1,0 +1,21 @@
+{
+ "default": 2,
+ "handbrake": 3,
+ "bazaar": 1,
+ "virt-manager": 3,
+ "vscodium": 3,
+ "light_mode": "cut",
+ "dark_mode": "cut",
+ "halo": {
+  "shape": "squircle",
+  "superellipse_p": 3.0,
+  "profile": "solid disc, soft rim: clip((0.95-r)/0.18)*0.9",
+  "strength": {
+   "pinned": 0.6,
+   "pinned_hover": 0.82,
+   "running": 1.0,
+   "active": 1.0
+  },
+  "colour": "ColorScheme-Highlight (accent); attention = ColorScheme-NegativeText"
+ }
+}

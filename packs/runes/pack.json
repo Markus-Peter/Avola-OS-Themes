@@ -1,0 +1,29 @@
+{
+  "id": "runes",
+  "name": "Runes",
+  "version": "0.1.0",
+  "status": "in progress",
+  "requires": {
+    "gladsheim-kde": ">=0.1"
+  },
+  "parts": {
+    "icons": {
+      "sets": [
+        "dark",
+        "light"
+      ],
+      "note": "app symbols engraved in carved stone; palette-independent, the colour comes from the Plasma-style halo"
+    },
+    "plasma-style": {
+      "variants": [
+        "Runes Dark",
+        "Runes Light"
+      ],
+      "note": "granite panel with carved accent border, granite pop-ups, task-manager halo (widgets/tasks.svg)"
+    },
+    "scenes": [
+      "yggdrasil",
+      "standing-stones"
+    ]
+  }
+}

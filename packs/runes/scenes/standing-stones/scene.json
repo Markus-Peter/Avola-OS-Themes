@@ -1,0 +1,70 @@
+{
+  "id": "standing-stones",
+  "name": "Standing stones",
+  "pack": "runes",
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "pictures_per_day": 48,
+  "minutes_between": 30,
+  "file_name": "<season>-<HHMM>",
+  "solar_time": true,
+  "latitude": 48.2,
+  "modes": [
+    "live",
+    "pictures",
+    "still"
+  ],
+  "village_windows": true,
+  "carving_colours": "7-colour cycle",
+  "sets": [
+    {
+      "id": "3d",
+      "name": "3D",
+      "resolutions": [
+        "3840x2160",
+        "1920x1080"
+      ],
+      "approx_mb_year": {
+        "3840x2160": 160,
+        "1920x1080": 55
+      }
+    },
+    {
+      "id": "ink-watercolour",
+      "name": "Ink and watercolour",
+      "resolutions": [
+        "3840x2160",
+        "1920x1080"
+      ],
+      "approx_mb_year": {
+        "3840x2160": 185,
+        "1920x1080": 55
+      }
+    },
+    {
+      "id": "gouache",
+      "name": "Gouache",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "approx_mb_year": {
+        "1920x1080": 25
+      }
+    },
+    {
+      "id": "loose-watercolour",
+      "name": "Loose watercolour",
+      "resolutions": [
+        "1920x1080"
+      ],
+      "approx_mb_year": {
+        "1920x1080": 25
+      }
+    }
+  ],
+  "downloads": "GitHub release assets of this repo, tag runes-<version>; sizes and sha256 filled in when the packages are built"
+}

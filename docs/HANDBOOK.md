@@ -49,6 +49,7 @@ themes/
 ├── wallpapers/               ← SOURCE (planned): wallpaper designs
 ├── icons/                    ← SOURCE (planned): app icon drawings
 ├── cursors/                  ← SOURCE (planned): cursor drawings
+├── packs/<name>/             ← SOURCE (in progress): theme packs, e.g. packs/runes/ (section 10)
 ├── tools/generate.py         ← palettes (+ later the rest) → dist/
 ├── dist/                     ← GENERATED – never edit by hand
 │   ├── index.tsv             slug, mode, id, name (default first)
@@ -238,3 +239,43 @@ there may be KDE-only.
   are kept.
 - New asset type? Write its format into this handbook first, then build the
   generator, then the image change.
+
+---
+
+## 10. Theme packs – `packs/<name>/` (in progress, first pack: Runes)
+
+Decided 2026-12-13: Gladsheim-KDE separates the **engine** (`Gladsheim-KDE-shell`:
+panel widgets, the wallpaper plugin Gladsheim Desktop, `gladsheim-theme`, the
+theme manager) from the **looks**. A *theme pack* is a complete look – icons,
+Plasma style, scenes (wallpapers), later cursors, sounds, login and boot – that
+users download on demand from Gladsheim Settings. All packs live in this repo,
+one folder each; the seven palettes stay shared by every pack.
+
+```
+packs/<name>/
+├── README.md, pack.json        what the pack contains (manifest, draft)
+├── icons/                      icon pipeline + picks (Runes: stone carvings, see below)
+├── plasma/ …                   desktop-specific parts of the pack (planned)
+└── scenes/<scene>/             scene.json (+ the tools that make its pictures)
+```
+
+Rules:
+- **Big pictures never go into git.** A scene's rendered sets (e.g. the
+  standing-stones scene: 4 seasons × 48 pictures per set) are built into
+  packages and uploaded as **GitHub release assets**, tagged per pack:
+  `<name>-<version>` (e.g. `runes-1.0.0`). `scene.json` lists the sets,
+  resolutions, sizes and – once built – checksums. Gladsheim Settings reads it
+  and shows the **set selection table** (set, resolution, whole year or one
+  season, size, installed or not).
+- Masters (lossless renders) stay with Markus as the backup.
+- Third-party originals (app icons the Runes tracer reads) are not committed.
+- A pack may hold desktop-specific parts (Runes: a Plasma style with the
+  task-manager halo). They stay inside the pack folder; nothing in
+  `palettes/`, `branding/` or `dist/` depends on a pack.
+
+**Runes differs from section 6 on purpose:** its icons are rendered stone
+carvings (PNG, 16–256 px), not palette-coloured SVGs. They are the same for all
+seven palettes – the accent colour comes from the halo of the Runes Plasma
+style shining through the cut. Section 6 stays the format for palette-coloured
+icon themes.
+
