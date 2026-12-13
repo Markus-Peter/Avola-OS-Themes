@@ -75,7 +75,13 @@ def render(season, hour, png, log):
     with open(log, 'w', encoding='utf-8', errors='replace') as f:
         r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env())
     if r.returncode != 0 or not os.path.exists(tmp):
-        raise RuntimeError(f'Blender stopped with code {r.returncode} – see {log}')
+        tail = ''
+        try:
+            lines = [l.rstrip() for l in open(log, encoding='utf-8', errors='replace') if l.strip()]
+            err = [l for l in lines if 'Error' in l or 'Traceback' in l]
+            tail = ' | '.join((err[-2:] if err else lines[-2:]))
+        except OSError: pass
+        raise RuntimeError(f'Blender made no picture (code {r.returncode}) – {tail} – see {log}')
     os.replace(tmp, png)
     return time.time() - t
 
