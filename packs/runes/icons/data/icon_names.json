@@ -1,0 +1,334 @@
+{
+ "konsole": [
+  "org.kde.konsole",
+  "utilities-terminal"
+ ],
+ "systemsettings": [
+  "systemsettings",
+  "preferences-system"
+ ],
+ "systemmonitor": [
+  "org.kde.plasma-systemmonitor",
+  "utilities-system-monitor"
+ ],
+ "neovim": [
+  "nvim"
+ ],
+ "kitty": [
+  "kitty"
+ ],
+ "distrobox": [
+  "distrobox",
+  "terminal-distrobox-icon"
+ ],
+ "virt-manager": [
+  "org.virt_manager.virt-manager",
+  "virt-manager"
+ ],
+ "nautilus": [
+  "org.gnome.Nautilus"
+ ],
+ "alacritty": [
+  "Alacritty",
+  "com.alacritty.Alacritty"
+ ],
+ "bazaar": [
+  "io.github.kolunmi.Bazaar"
+ ],
+ "freecad": [
+  "org.freecad.FreeCAD",
+  "freecad"
+ ],
+ "pinta": [
+  "com.github.PintaProject.Pinta",
+  "pinta"
+ ],
+ "ladybird": [
+  "ladybird",
+  "org.ladybird.Ladybird"
+ ],
+ "helix": [
+  "helix",
+  "com.helix_editor.Helix"
+ ],
+ "lutris": [
+  "net.lutris.Lutris",
+  "lutris"
+ ],
+ "retroarch": [
+  "org.libretro.RetroArch",
+  "retroarch"
+ ],
+ "moonlight": [
+  "com.moonlight_stream.Moonlight",
+  "moonlight"
+ ],
+ "minder": [
+  "io.github.phase1geo.minder"
+ ],
+ "flatseal": [
+  "com.github.tchx84.Flatseal"
+ ],
+ "kicad": [
+  "org.kicad.KiCad",
+  "kicad"
+ ],
+ "gear-lever": [
+  "it.mijorus.gearlever"
+ ],
+ "extension-manager": [
+  "com.mattjakeman.ExtensionManager"
+ ],
+ "prism-launcher": [
+  "org.prismlauncher.PrismLauncher"
+ ],
+ "ppsspp": [
+  "org.ppsspp.PPSSPP",
+  "ppsspp"
+ ],
+ "qbittorrent": [
+  "org.qbittorrent.qBittorrent",
+  "qbittorrent"
+ ],
+ "protonup-qt": [
+  "net.davidotek.pupgui2"
+ ],
+ "dolphin-emulator": [
+  "org.DolphinEmu.dolphin-emu",
+  "dolphin-emu"
+ ],
+ "fcitx-5": [
+  "org.fcitx.Fcitx5",
+  "fcitx",
+  "fcitx5"
+ ],
+ "protonplus": [
+  "com.vysp3r.ProtonPlus"
+ ],
+ "freetube": [
+  "io.freetubeapp.FreeTube"
+ ],
+ "xemu": [
+  "app.xemu.xemu"
+ ],
+ "vesktop": [
+  "dev.vencord.Vesktop"
+ ],
+ "peazip": [
+  "io.github.peazip.PeaZip",
+  "peazip"
+ ],
+ "scummvm": [
+  "org.scummvm.ScummVM",
+  "scummvm"
+ ],
+ "keepassxc": [
+  "org.keepassxc.KeePassXC",
+  "keepassxc"
+ ],
+ "resources": [
+  "net.nokyan.Resources"
+ ],
+ "easy-effects": [
+  "com.github.wwmm.easyeffects",
+  "easyeffects"
+ ],
+ "mocktail": [
+  "space.bigrat.mocktail"
+ ],
+ "video-downloader": [
+  "com.github.unrud.VideoDownloader"
+ ],
+ "chiaki-ng": [
+  "io.github.streetpea.Chiaki4deck"
+ ],
+ "handbrake": [
+  "fr.handbrake.ghb",
+  "handbrake"
+ ],
+ "portproton": [
+  "ru.linux_gaming.PortProton"
+ ],
+ "vscodium": [
+  "com.vscodium.codium",
+  "vscodium",
+  "codium"
+ ],
+ "sunshine": [
+  "dev.lizardbyte.app.Sunshine",
+  "sunshine"
+ ],
+ "warehouse": [
+  "io.github.flattool.Warehouse"
+ ],
+ "image-viewer-loupe": [
+  "org.gnome.Loupe"
+ ],
+ "camera-snapshot": [
+  "org.gnome.Snapshot"
+ ],
+ "lact": [
+  "io.github.ilya_zlobintsev.LACT"
+ ],
+ "pdf-arranger": [
+  "com.github.jeromerobert.pdfarranger"
+ ],
+ "remmina": [
+  "org.remmina.Remmina",
+  "remmina"
+ ],
+ "boxes": [
+  "org.gnome.Boxes"
+ ],
+ "calculator": [
+  "org.gnome.Calculator"
+ ],
+ "clamui": [
+  "io.github.linx_systems.ClamUI"
+ ],
+ "parabolic": [
+  "org.nickvision.tubeconverter"
+ ],
+ "okular": [
+  "org.kde.okular",
+  "okular"
+ ],
+ "iso-image-writer": [
+  "org.kde.isoimagewriter"
+ ],
+ "disk-usage-analyzer": [
+  "org.gnome.baobab"
+ ],
+ "shotcut": [
+  "org.shotcut.Shotcut",
+  "shotcut"
+ ],
+ "rufin": [
+  "io.github.screwys.Rufin"
+ ],
+ "dolphin": [
+  "org.kde.dolphin"
+ ],
+ "alpaca": [
+  "com.jeffser.Alpaca"
+ ],
+ "distroshelf": [
+  "com.ranfdev.DistroShelf"
+ ],
+ "retrodeck": [
+  "net.retrodeck.retrodeck"
+ ],
+ "clocks": [
+  "org.gnome.clocks"
+ ],
+ "weather": [
+  "org.gnome.Weather"
+ ],
+ "foliate": [
+  "com.github.johnfactotum.Foliate"
+ ],
+ "flameshot": [
+  "org.flameshot.Flameshot",
+  "flameshot"
+ ],
+ "gnome-network-displays": [
+  "org.gnome.NetworkDisplays"
+ ],
+ "maps": [
+  "org.gnome.Maps"
+ ],
+ "camera-cosmic": [
+  "io.github.cosmic_utils.camera"
+ ],
+ "calendar": [
+  "org.gnome.Calendar"
+ ],
+ "resonance": [
+  "io.github.db_mobile.resonance"
+ ],
+ "mpv": [
+  "io.mpv.Mpv",
+  "mpv"
+ ],
+ "calibre": [
+  "com.calibre_ebook.calibre",
+  "calibre-gui"
+ ],
+ "ytdownloader": [
+  "io.github.aandrew_me.ytdn"
+ ],
+ "azahar": [
+  "org.azahar_emu.Azahar"
+ ],
+ "planify": [
+  "io.github.alainm23.planify"
+ ],
+ "greenlight": [
+  "io.github.unknownskl.greenlight"
+ ],
+ "haruna": [
+  "org.kde.haruna",
+  "haruna"
+ ],
+ "cpu-x": [
+  "io.github.thetumultuousunicornofdarkness.cpu-x",
+  "cpu-x"
+ ],
+ "fonts": [
+  "org.gnome.font-viewer"
+ ],
+ "gradia": [
+  "be.alexandervanhee.gradia"
+ ],
+ "rpcs3": [
+  "net.rpcs3.RPCS3",
+  "rpcs3"
+ ],
+ "mousam": [
+  "io.github.amit9838.mousam"
+ ],
+ "xournal": [
+  "com.github.xournalpp.xournalpp",
+  "xournalpp"
+ ],
+ "rosalie-s-mupen-gui": [
+  "com.github.Rosalie241.RMG"
+ ],
+ "characters": [
+  "org.gnome.Characters"
+ ],
+ "strawberry-music-player": [
+  "org.strawberrymusicplayer.strawberry",
+  "strawberry"
+ ],
+ "speech-note": [
+  "net.mkiol.SpeechNote"
+ ],
+ "logs": [
+  "org.gnome.Logs"
+ ],
+ "kooha": [
+  "io.github.seadve.Kooha"
+ ],
+ "upscayl": [
+  "org.upscayl.Upscayl",
+  "upscayl"
+ ],
+ "xclicker": [
+  "xyz.xclicker.xclicker"
+ ],
+ "contacts": [
+  "org.gnome.Contacts"
+ ],
+ "filelight": [
+  "org.kde.filelight",
+  "filelight"
+ ],
+ "flycast": [
+  "org.flycast.Flycast"
+ ],
+ "gwenview": [
+  "org.kde.gwenview",
+  "gwenview"
+ ]
+}
