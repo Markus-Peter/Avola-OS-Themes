@@ -65,8 +65,8 @@ sc.cycles.device = sc.cycles.device; sc.cycles.samples = SAMPLES; sc.cycles.use_
 sc.render.resolution_x = RW; sc.render.resolution_y = RH; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 twi = max(0.0, 1 - abs(eld + 1) / 9)
-NIGHTV = int(os.environ.get('NIGHTV', '0'))     # brighter nights for the green seasons (2026-12-13): 0 = as first rendered, 1 soft moon, 2 bright moon, 3 blue night
-NL = {0: (1, .35, (.6, .7, 1), 0), 1: (2.2, 1.1, (.62, .7, 1), .3), 2: (3.6, 2.3, (.55, .68, 1), .6), 3: (5.5, 3.6, (.48, .64, 1), .9)}[0 if WINTER else NIGHTV]
+NIGHTV = int(os.environ.get('NIGHTV', '0'))     # brighter nights for the green seasons (2026-12-13): 0 = as first rendered, 4 = halfway to soft moon (Markus's pick 2026-12-13), 1 soft moon, 2 bright moon, 3 blue night
+NL = {0: (1, .35, (.6, .7, 1), 0), 4: (1.6, .725, (.61, .7, 1), .15), 1: (2.2, 1.1, (.62, .7, 1), .3), 2: (3.6, 2.3, (.55, .68, 1), .6), 3: (5.5, 3.6, (.48, .64, 1), .9)}[0 if WINTER else NIGHTV]
 sc.view_settings.exposure = -3.1 + 2.6 * night + 2.0 * twi - (0.5 if WINTER and night < .5 else 0) + NL[3] * night
 
 # ---------------------------------------------------------------- terrain function
