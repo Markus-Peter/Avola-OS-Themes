@@ -278,6 +278,198 @@ SETS = {
     'runes-c': ('Hum, chant and bell', runes_C),
 }
 
+# ---------------------------------------------------------------- electric guitar (std2 round 2)
+def gstring(f, d, v, decay=.9995, pick=.18, bright=5500, mute=False):
+    n = int((d + (0.4 if mute else 2.5)) * SR); N = int(round(SR / f))
+    x = np.zeros(n); burst = rng.uniform(-1, 1, N)
+    k = max(1, int(pick * N)); burst = burst - np.concatenate([np.zeros(k), burst[:-k]])   # pick position
+    x[:N] = lp(burst, bright)
+    g = .985 if mute else decay
+    a = np.zeros(N + 2); a[0] = 1; a[N] = -g / 2; a[N + 1] = -g / 2
+    y = lfilter([1], a, x)
+    if mute: y *= np.exp(-np.arange(n) / SR / .09)
+    y = lp(y, 4200) + .3 * hp(y, 1500)          # pickup tone
+    y *= env(n, .001, r=.05)
+    return v * y / (np.abs(y).max() + 1e-9)
+
+def amp(y, drive=0, cab=True):
+    if drive: y = np.tanh(y * drive) / np.tanh(drive)
+    if cab: y = lp(hp(y, 90), 5200 if drive else 7000)
+    return y
+
+def chorus(y, depth=.0025, rate=.8):
+    n = len(y); t = np.arange(n) / SR
+    d = (.012 + depth * np.sin(2 * np.pi * rate * t)) * SR
+    idx = np.clip(np.arange(n) - d, 0, n - 1); i0 = idx.astype(int); fr = idx - i0
+    w = y[i0] * (1 - fr) + y[np.minimum(i0 + 1, n - 1)] * fr
+    return .7 * y + .5 * w
+
+def echo(y, t=.32, fb=.35, n=4):
+    out = np.concatenate([y, np.zeros(int(t * n * SR))]); s = int(t * SR)
+    for k in range(1, n + 1): out[k * s:k * s + len(y)] += (fb ** k) * lp(y, 3500)
+    return out
+
+def strum(t0, midis, d, v, gap=.012, **kw):
+    return [(t0 + i * gap, m, d, v * (1 - .06 * i)) for i, m in enumerate(midis)]
+
+def gplace(notes, **kw):
+    return place(notes, lambda f, d, v: gstring(f, d, v, **kw), 2.5)
+
+def swell(y, a=.35):
+    n = len(y); e = np.minimum(1, (np.arange(n) / SR / a)) ** 2; return y * e
+
+E = 52  # E3
+def guitar_clean():
+    P = {
+        'login': [(0, E+12, .3, .8), (.12, E+16, .3, .75), (.24, E+19, .3, .75), (.36, E+24, 1.2, .8), (.36, E+19, 1.2, .5)],
+        'logout': [(0, E+24, .3, .7), (.13, E+19, .3, .7), (.26, E+16, .3, .7), (.39, E+12, 1.0, .75)],
+        'notify': [(0, E+19, .3, .8), (.1, E+24, .6, .8)],
+        'warning': [(0, E+15, .25, .8), (.16, E+12, .25, .8), (.32, E+15, .25, .8), (.48, E+12, .4, .8)],
+        'error': strum(0, [E, E+6, E+11], .7, .8, gap=.02),
+    }
+    return {e: reverb(chorus(amp(gplace(p))), T=1.4, mix=.2) for e, p in P.items()}
+
+def guitar_crunch():
+    pc = lambda t, r, d=.6, v=.85: strum(t, [r, r+7, r+12], d, v, gap=.008)
+    P = {
+        'login': pc(0, E+5, .25) + pc(.28, E+7, .25) + pc(.56, E+12, 1.2, .9),
+        'logout': pc(0, E+12, .25) + pc(.28, E+7, .25) + pc(.56, E, 1.0),
+        'notify': [(0, E+19, .25, .8), (.11, E+24, .5, .8)],
+        'warning': None, 'error': None,
+    }
+    out = {}
+    for e in ('login', 'logout', 'notify'):
+        out[e] = reverb(amp(gplace(P[e]), drive=4), T=1.2, mix=.16)
+    mute = lambda notes: place(notes, lambda f, d, v: gstring(f, d, v, mute=True), .6)
+    out['warning'] = reverb(amp(mute(sum([strum(i * .14, [E, E+7], .12, .85, gap=.006) for i in range(4)], [])), drive=5), T=1.0, mix=.14)
+    out['error'] = reverb(amp(gplace(strum(0, [E, E+6, E+12], .8, .9, gap=.01)), drive=6), T=1.2, mix=.16)
+    return out
+
+def guitar_ambient():
+    P = {
+        'login': [(0, E+12, 1.6, .8), (0, E+19, 1.6, .6), (.5, E+23, 1.4, .55), (1.0, E+28, 1.4, .5)],
+        'logout': [(0, E+23, 1.2, .6), (.45, E+19, 1.2, .6), (.9, E+12, 1.6, .7)],
+        'notify': [(0, E+24, .9, .75), (0, E+31, .9, .45)],
+        'warning': [(0, E+15, .6, .75), (.35, E+15, .8, .7)],
+        'error': [(0, E+6, 1.0, .75), (0, E+12, 1.0, .55)],
+    }
+    out = {}
+    for e, p in P.items():
+        dry = gplace(p, decay=.9997, bright=4000)
+        sw = .18 if e in ('notify', 'warning', 'error') else .4
+        out[e] = reverb(echo(chorus(amp(swell(dry, sw)), depth=.004, rate=.5), t=.36, fb=.4), T=3.0, mix=.35)
+    return out
+
+SETS.update({
+    'std2-d': ('Clean electric guitar', guitar_clean),
+    'std2-e': ('Crunch guitar', guitar_crunch),
+    'std2-f': ('Ambient guitar', guitar_ambient),
+})
+
+# ---------------------------------------------------------------- electric guitar v2 (std2 round 3: overdrive grades)
+from scipy.signal import resample_poly
+
+def biquad_peak(f0, gain_db, q):
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
+    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
+    return np.array(b) / a[0], np.array(a) / a[0]
+
+def peq(x, f0, g, q=1.0):
+    b, a = biquad_peak(f0, g, q); return lfilter(b, a, x)
+
+def gstr2(f, d, v, mute=False, r=None, bright=.5):
+    """tuned Karplus-Strong: integer delay + allpass fractional tuning + one-zero loss filter"""
+    r = r or rng
+    P = SR / f; N = int(P - .5 - (0 if mute else 0)); frac = P - N - .5
+    frac = min(max(frac, .05), .95); c = (1 - frac) / (1 + frac)
+    s = .5 if mute else (.5 - .35 * bright) * min(1, (220 / f) ** .5)   # loss filter: (1-s) + s z^-1 ; lower s = brighter
+    g = .93 if mute else 1 - .0012 * (82.4 / f) ** .5
+    n = int((d + (.25 if mute else 3.0)) * SR)
+    # loop:  y = x + g * L(z) * A(z) * z^-N * y ,  L=(1-s)+s z^-1, A=(c+z^-1)/(1+c z^-1)
+    # => y (1 + c z^-1) - g z^-N [(1-s)c + ((1-s)+s c) z^-1 + s z^-2] y = x (1 + c z^-1)
+    den = np.zeros(N + 3); den[0] = 1; den[1] += c
+    den[N] -= g * (1 - s) * c; den[N + 1] -= g * ((1 - s) + s * c); den[N + 2] -= g * s
+    exc = r.uniform(-1, 1, int(P)) 
+    exc = lp(exc, 2500 if mute else 6000 + 3000 * bright)
+    k = max(1, int(.13 * P)); exc = exc - np.concatenate([np.zeros(k), exc[:-k]])      # pick position
+    x = np.zeros(n); x[:len(exc)] = exc
+    y = lfilter([1, c], den, x)
+    kb = max(1, int(.09 * P)); y = y - np.concatenate([np.zeros(kb), y[:-kb]])         # bridge pickup
+    if not mute:   # release: damp after d
+        rel = np.ones(n); i = int(d * SR); m = n - i
+        if m > 0: rel[i:] = np.exp(-np.arange(m) / SR / .08)
+        y *= rel
+    return v * y
+
+def guitar_dry(notes, take=0):
+    """notes: (t, midi, dur, vel, mute) -> DI signal (all strings summed, as the pickup hears them)"""
+    r = np.random.default_rng(100 + take)
+    end = max(n[0] + n[2] for n in notes) + 3.2
+    buf = np.zeros(int(end * SR))
+    for (t0, m, d, v, mu) in notes:
+        jt = t0 + (r.normal(0, .006) if take else 0)
+        y = gstr2(mtof(m + (r.normal(0, .04) if take else 0)), d, v, mute=mu, r=r)
+        i = max(0, int(jt * SR)); y = y[:len(buf) - i]; buf[i:i + len(y)] += y
+    return buf / (np.abs(buf).max() + 1e-9)
+
+def amp2(x, gain, mids=0, tight=0, level=1):
+    x = hp(x, 80 + 300 * tight)                       # tighter low end before the gain (high-gain trick)
+    if mids: x = peq(x, 800, mids, .8)                # tube-screamer style mid push
+    u = resample_poly(x, 4, 1)                         # oversample the clipping
+    u = np.tanh(gain * u + .15) - np.tanh(.15)         # asymmetric first stage
+    if gain > 6: u = np.tanh(2.2 * u)                  # second stage for more saturation
+    y = resample_poly(u, 1, 4)
+    # cabinet (4x12-ish): low thump, mid scoop, presence, steep top roll-off
+    y = hp(y, 75, 2); y = peq(y, 110, 3, .9); y = peq(y, 450, -3 - 2 * tight, .9); y = peq(y, 2600, 3, 1.2)
+    y = lp(lp(y, 5200, 4), 7000, 2)
+    return level * y / (np.abs(y).max() + 1e-9)
+
+def dbl(notes, gain, mids=0, tight=0, stereo=True, room=(.9, .14)):
+    if not stereo:
+        y = amp2(guitar_dry(notes), gain, mids, tight); return reverb(y, T=room[0], mix=room[1])
+    L = amp2(guitar_dry(notes, 1), gain, mids, tight); R = amp2(guitar_dry(notes, 2), gain, mids, tight)
+    n = max(len(L), len(R)); L = np.pad(L, (0, n - len(L))); R = np.pad(R, (0, n - len(R)))
+    l = reverb(L, T=room[0], mix=room[1]); rr = reverb(R, T=room[0], mix=room[1])
+    m = min(len(l), len(rr))
+    return np.stack([.9 * l[:m, 0] + .1 * rr[:m, 1], .1 * l[:m, 0] + .9 * rr[:m, 1]], 1)
+
+def chord(t, ms, d, v=.9, gap=.011, mute=False, up=False):
+    ms = ms[::-1] if up else ms
+    return [(t + i * gap, m, d, v * (1 - .05 * i), mute) for i, m in enumerate(ms)]
+def note(t, m, d, v=.9, mute=False): return [(t, m, d, v, mute)]
+
+E5, G5, A5, D5 = (40, 47, 52), (43, 50, 55), (45, 52, 57), (50, 57, 62)
+def riff_power():
+    return {
+        'login': chord(0, E5, .22) + chord(.26, G5, .22) + chord(.52, A5, 1.6),
+        'logout': chord(0, A5, .22) + chord(.26, G5, .22) + chord(.52, E5, 1.4),
+        'notify': note(0, 71, .16) + note(.17, 76, .9),
+        'warning': sum([chord(i * .15, E5[:2], .12, .9, gap=.004, mute=True) for i in range(4)], []) + chord(.62, E5, .6),
+        'error': chord(0, (40, 46, 52), 1.2),
+    }
+def riff_blues():   # open chords for the light drive
+    Emaj = (40, 47, 52, 56, 59, 64); Amaj = (45, 52, 57, 61, 64)
+    return {
+        'login': chord(0, Emaj, 1.8, .8, gap=.014) + note(.55, 67, .25, .7) + note(.8, 68, 1.0, .75),
+        'logout': chord(0, Amaj, .5, .75, gap=.014) + chord(.55, Emaj, 1.4, .75, gap=.016),
+        'notify': chord(0, (64, 68), .7, .8, gap=.02),
+        'warning': chord(0, (52, 56, 59), .1, .85, gap=.006, mute=True) + chord(.2, (52, 56, 59), .1, .85, gap=.006, mute=True) + chord(.42, (52, 55, 58), .7, .8),
+        'error': chord(0, (40, 46, 52, 55, 58), 1.2, .8, gap=.014),
+    }
+
+def od_light():
+    return {e: dbl(p, 2.2, mids=4, stereo=False, room=(1.1, .16)) for e, p in riff_blues().items()}
+def od_crunch():
+    return {e: dbl(p, 9, mids=5, tight=.2) for e, p in riff_power().items()}
+def od_high():
+    return {e: dbl(p, 45, mids=6, tight=.6, room=(.8, .1)) for e, p in riff_power().items()}
+
+SETS.update({
+    'std2-g': ('Light overdrive', od_light),
+    'std2-h': ('Classic crunch', od_crunch),
+    'std2-i': ('High gain', od_high),
+})
+
 def finish(st):
     # fades, loudness match (RMS of the loud part), peak limit
     st = st.copy(); k = int(.02 * SR); st[-k:] *= np.linspace(1, 0, k)[:, None]
