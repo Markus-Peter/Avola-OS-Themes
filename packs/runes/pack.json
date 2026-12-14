@@ -49,6 +49,125 @@
           }
         ]
       }
+    },
+    "colours": {
+      "kind": "kde-colour-scheme",
+      "per": "palette",
+      "about": "text-colour switch: 'standard' = the palette's own scheme (dist/kde), 'theme-text' = interface text in the theme colour",
+      "variants": {
+        "standard": "<Id>",
+        "theme-text": "<Id>ThemeText"
+      },
+      "schemes": [
+        {
+          "palette": "gladsheim",
+          "mode": "dark",
+          "standard": "GladsheimDark",
+          "theme-text": "GladsheimDarkThemeText"
+        },
+        {
+          "palette": "gladsheim",
+          "mode": "light",
+          "standard": "GladsheimLight",
+          "theme-text": "GladsheimLightThemeText"
+        },
+        {
+          "palette": "aurora",
+          "mode": "dark",
+          "standard": "GladsheimAuroraDark",
+          "theme-text": "GladsheimAuroraDarkThemeText"
+        },
+        {
+          "palette": "aurora",
+          "mode": "light",
+          "standard": "GladsheimAuroraLight",
+          "theme-text": "GladsheimAuroraLightThemeText"
+        },
+        {
+          "palette": "bloodmoon",
+          "mode": "dark",
+          "standard": "GladsheimBloodMoonDark",
+          "theme-text": "GladsheimBloodMoonDarkThemeText"
+        },
+        {
+          "palette": "bloodmoon",
+          "mode": "light",
+          "standard": "GladsheimBloodMoonLight",
+          "theme-text": "GladsheimBloodMoonLightThemeText"
+        },
+        {
+          "palette": "copper",
+          "mode": "dark",
+          "standard": "GladsheimCopperDark",
+          "theme-text": "GladsheimCopperDarkThemeText"
+        },
+        {
+          "palette": "copper",
+          "mode": "light",
+          "standard": "GladsheimCopperLight",
+          "theme-text": "GladsheimCopperLightThemeText"
+        },
+        {
+          "palette": "ember",
+          "mode": "dark",
+          "standard": "GladsheimEmberDark",
+          "theme-text": "GladsheimEmberDarkThemeText"
+        },
+        {
+          "palette": "ember",
+          "mode": "light",
+          "standard": "GladsheimEmberLight",
+          "theme-text": "GladsheimEmberLightThemeText"
+        },
+        {
+          "palette": "glacier",
+          "mode": "dark",
+          "standard": "GladsheimGlacierDark",
+          "theme-text": "GladsheimGlacierDarkThemeText"
+        },
+        {
+          "palette": "glacier",
+          "mode": "light",
+          "standard": "GladsheimGlacierLight",
+          "theme-text": "GladsheimGlacierLightThemeText"
+        },
+        {
+          "palette": "gold",
+          "mode": "dark",
+          "standard": "GladsheimGoldDark",
+          "theme-text": "GladsheimGoldDarkThemeText"
+        },
+        {
+          "palette": "gold",
+          "mode": "light",
+          "standard": "GladsheimGoldLight",
+          "theme-text": "GladsheimGoldLightThemeText"
+        },
+        {
+          "palette": "moss",
+          "mode": "dark",
+          "standard": "GladsheimMossDark",
+          "theme-text": "GladsheimMossDarkThemeText"
+        },
+        {
+          "palette": "moss",
+          "mode": "light",
+          "standard": "GladsheimMossLight",
+          "theme-text": "GladsheimMossLightThemeText"
+        },
+        {
+          "palette": "silver",
+          "mode": "dark",
+          "standard": "GladsheimSilverDark",
+          "theme-text": "GladsheimSilverDarkThemeText"
+        },
+        {
+          "palette": "silver",
+          "mode": "light",
+          "standard": "GladsheimSilverLight",
+          "theme-text": "GladsheimSilverLightThemeText"
+        }
+      ]
     }
   }
 }

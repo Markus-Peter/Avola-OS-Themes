@@ -2,17 +2,44 @@
   "id": "runes",
   "name": "Runes",
   "about": "Theme spec read by the KDE-Themery generators (kde-themery/generators). One entry per part; each part has the three levels std1 (KDE standard look), std2 (carved, no texture) and runes (full stone). Parts not listed here are not generated yet.",
-  "levels": ["std1", "std2", "runes"],
+  "levels": [
+    "std1",
+    "std2",
+    "runes"
+  ],
   "palettes": "all",
   "parts": {
     "sounds": {
-      "std1": {"id": "runes-glass", "name": "Runes – Glass bells", "recipe": "glass-bells"},
-      "std2": {"id": "runes-crunch", "name": "Runes – Classic crunch", "recipe": "guitar-crunch"},
-      "runes": {"id": "runes-chant", "name": "Runes – Choir in fifths", "recipe": "chant-fifths"},
+      "std1": {
+        "id": "runes-glass",
+        "name": "Runes – Glass bells",
+        "recipe": "glass-bells"
+      },
+      "std2": {
+        "id": "runes-crunch",
+        "name": "Runes – Classic crunch",
+        "recipe": "guitar-crunch"
+      },
+      "runes": {
+        "id": "runes-chant",
+        "name": "Runes – Choir in fifths",
+        "recipe": "chant-fifths"
+      },
       "extras": {
-        "std2": [{"id": "runes-lyre", "name": "Runes – Lyre", "recipe": "lyre"}]
+        "std2": [
+          {
+            "id": "runes-lyre",
+            "name": "Runes – Lyre",
+            "recipe": "lyre"
+          }
+        ]
       },
       "inherits": "ocean,freedesktop"
+    },
+    "colours": {
+      "suffix": "ThemeText",
+      "name_suffix": " – theme text",
+      "about": "Not level-based: the text-colour switch (Standard / Theme colour) works with every level. Standard schemes come from dist/kde."
     }
   }
 }
