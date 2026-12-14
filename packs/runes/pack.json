@@ -8,19 +8,64 @@
   },
   "parts": {
     "icons": {
-      "sets": [
-        "dark",
-        "light"
-      ],
-      "note": "app symbols engraved in carved stone; palette-independent, the colour comes from the Plasma-style halo"
+      "kind": "icon-theme",
+      "std1": {
+        "per": "mode",
+        "ids": {
+          "dark": "breeze-dark",
+          "light": "breeze"
+        },
+        "names": {
+          "dark": "Breeze Dark",
+          "light": "Breeze"
+        }
+      },
+      "std2": {
+        "per": "mode",
+        "ids": {
+          "dark": "runes-symbols-dark",
+          "light": "runes-symbols-light"
+        },
+        "names": {
+          "dark": "Runes Symbols Dark",
+          "light": "Runes Symbols Light"
+        }
+      },
+      "runes": {
+        "per": "mode",
+        "ids": {
+          "dark": "runes-dark",
+          "light": "runes-light"
+        },
+        "names": {
+          "dark": "Runes Dark",
+          "light": "Runes Light"
+        }
+      }
     },
     "plasma-style": {
-      "variants": [
-        "Runes Dark",
-        "Runes Light"
-      ],
-      "note": "granite panel with carved accent border, granite pop-ups, task-manager halo (widgets/tasks.svg); texture strength 1.0",
-      "path": "plasma/"
+      "kind": "plasma-desktoptheme",
+      "std1": {
+        "per": "none",
+        "id": "default",
+        "name": "Breeze"
+      },
+      "std2": {
+        "per": "none",
+        "id": "runes-smooth",
+        "name": "Runes Smooth"
+      },
+      "runes": {
+        "per": "mode",
+        "ids": {
+          "dark": "runes-dark",
+          "light": "runes-light"
+        },
+        "names": {
+          "dark": "Runes Dark",
+          "light": "Runes Light"
+        }
+      }
     },
     "scenes": [
       "yggdrasil",

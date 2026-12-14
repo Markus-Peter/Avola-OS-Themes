@@ -40,6 +40,131 @@
       "suffix": "ThemeText",
       "name_suffix": " – theme text",
       "about": "Not level-based: the text-colour switch (Standard / Theme colour) works with every level. Standard schemes come from dist/kde."
+    },
+    "plasma": {
+      "version": "0.2.0",
+      "frame": {
+        "border": 12,
+        "radius": 10,
+        "groove": 5.5
+      },
+      "tasks_svg": "packs/runes/icons/kde-test/plasma/desktoptheme/runes-test/widgets/tasks.svg",
+      "std1": {
+        "id": "default",
+        "name": "Breeze",
+        "builtin": true
+      },
+      "std2": {
+        "id": "runes-smooth",
+        "name": "Runes Smooth",
+        "style": "smooth",
+        "description": "Smooth carved panel with a glowing groove, pop-ups with an accent glow – colours from the colour scheme, works with every palette, dark and light. Part of the Runes theme for Gladsheim-KDE."
+      },
+      "runes": {
+        "style": "stone",
+        "strength": 1.0,
+        "ids": {
+          "dark": {
+            "id": "runes-dark",
+            "name": "Runes Dark"
+          },
+          "light": {
+            "id": "runes-light",
+            "name": "Runes Light"
+          }
+        },
+        "stone": {
+          "dark": {
+            "base": [
+              52,
+              54,
+              61
+            ],
+            "amp": 16,
+            "fleck": 26
+          },
+          "light": {
+            "base": [
+              217,
+              219,
+              224
+            ],
+            "amp": 12,
+            "fleck": 22,
+            "tint": [
+              0,
+              1,
+              4
+            ]
+          }
+        },
+        "description": "Granite stone with a carved, glowing border – part of the Runes theme for Gladsheim-KDE ({mode}). Everything not drawn here comes from Breeze."
+      }
+    },
+    "icons": {
+      "art": "packs/runes/icons/tools/art.py",
+      "src_env": "RUNES_ICON_SRC",
+      "sizes": [
+        16,
+        22,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128,
+        256
+      ],
+      "small_symbol_only": [
+        16,
+        22
+      ],
+      "inherits": {
+        "dark": "breeze-dark,hicolor",
+        "light": "breeze,hicolor"
+      },
+      "std1": {
+        "builtin": true,
+        "ids": {
+          "dark": {
+            "id": "breeze-dark",
+            "name": "Breeze Dark"
+          },
+          "light": {
+            "id": "breeze",
+            "name": "Breeze"
+          }
+        }
+      },
+      "std2": {
+        "style": "symbol",
+        "ids": {
+          "dark": {
+            "id": "runes-symbols-dark",
+            "name": "Runes Symbols Dark"
+          },
+          "light": {
+            "id": "runes-symbols-light",
+            "name": "Runes Symbols Light"
+          }
+        },
+        "comment": "App symbols carved without the stone – Runes theme for Gladsheim ({mode})"
+      },
+      "runes": {
+        "style": "stone",
+        "ids": {
+          "dark": {
+            "id": "runes-dark",
+            "name": "Runes Dark"
+          },
+          "light": {
+            "id": "runes-light",
+            "name": "Runes Light"
+          }
+        },
+        "comment": "App symbols carved in stone – Runes theme for Gladsheim ({mode})"
+      },
+      "std2_pad": 0.72
     }
   }
 }
