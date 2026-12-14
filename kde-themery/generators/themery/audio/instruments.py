@@ -172,3 +172,53 @@ def choir(line, voices=3, cents=9, spread=.025, seed=0, **kw):
         y = chant(l2, seed=seed * 10 + v, **kw)
         out = y if out is None else D.mix(out, y)
     return out / voices
+
+
+# ---------------------------------------------------------------- natural horn (cow horn, lur)
+def horn(f, d, v, bright=1.0, nasal=0.0, attack=.06, scoop=35, breath=.04, vib=.003, r=None):
+    """Lip-buzzed natural horn, computed: harmonic partials whose upper ones swell in later and fade
+    sooner than the low ones (the brass "bloom"), a small pitch scoop into each note, a breath burst
+    at the start, gentle vibrato on long notes. bright: how far the spectrum opens when loud;
+    nasal: a narrow mid resonance (small cow horn) instead of the round bronze bell of a lur."""
+    r = r or D.rng
+    rel = .16
+    n = int((d + rel + .05) * SR); t = np.arange(n) / SR
+    # amplitude: soft swell, a little overshoot, steady, then a breathy release
+    a = np.clip(t / attack, 0, 1) ** 1.6
+    a *= 1 + .12 * np.exp(-np.maximum(t - attack, 0) / .08) * (t > attack)
+    a *= np.where(t < d, 1, np.exp(-(t - d) / (rel / 3)))
+    a *= (1 - .06 * t / max(d, .2)).clip(.8, 1)          # slight fade while held
+    # pitch: scoop up into the note, vibrato after a quarter second
+    cents = -scoop * np.exp(-t / .045)
+    cents += 100 * vib * 12 * np.sin(2 * np.pi * (5.0 + r.random() * .4) * t + r.random() * 6) * np.clip((t - .25) / .3, 0, 1)
+    f0 = f * 2 ** (cents / 1200)
+    ph = 2 * np.pi * np.cumsum(f0) / SR + r.random() * 6
+    y = np.zeros(n)
+    H = max(2, int(6000 / f))
+    L = a * (.35 + .55 * v)                                # playing level: softer notes are darker
+    for h in range(1, H + 1):
+        k = 1 + bright * .55 * (h - 1)                     # higher partials follow a steeper power of the level
+        y += (L ** k) * h ** -.9 * np.sin(h * ph + r.random() * .3)
+    # bore/bell colour
+    y = lp(y, 1800 + 2200 * bright)
+    y = peq(y, 2 * f if nasal else 650, 3 + 4 * nasal, 1.6 + 3 * nasal)
+    if nasal:
+        y = peq(y, 1400, 4 * nasal, 3.0)
+    # breath at the start and a whisper of air throughout
+    nz = r.standard_normal(n)
+    air = lp(hp(nz, 700), 3500) * (np.exp(-t / .05) * .9 + .15) * np.clip(t / .01, 0, 1) * (t < d + rel)
+    y = y / (np.abs(y).max() + 1e-9) + breath * air
+    return v * y * env(n, .002, r=.02)
+
+
+def echo(x, delays=((.34, .30), (.71, .14)), cut=2500):
+    """Mountain echo: delayed, darker copies (time s, gain), alternating left/right."""
+    st = np.stack([x, x], 1) if x.ndim == 1 else x
+    out = np.pad(st, ((0, int((max(t for t, g in delays) + .1) * SR)), (0, 0)))
+    for i, (tt, g) in enumerate(delays):
+        k = int(tt * SR)
+        dk = lp(st.mean(1), cut) * g
+        ch = i % 2
+        out[k:k + len(dk), ch] += dk
+        out[k:k + len(dk), 1 - ch] += dk * .4
+    return out

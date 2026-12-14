@@ -6,6 +6,8 @@ New recipes: add a function that returns {kind: audio} for KINDS and register it
 """
 import zlib
 
+import numpy as np
+
 from . import dsp as D
 from . import instruments as I
 
@@ -123,6 +125,56 @@ def chant_fifths():
     return render
 
 
+# --------------------------------------------------------------- natural horn (cow horn, lur): only the notes a
+# horn without valves or holes can blow – partials of one fundamental (3 = fifth, 4 = octave, 5 = third …)
+# (time s, partial, duration s, velocity)
+HORN = {
+    "login":   [(0, 3, .22, .7), (.24, 4, .22, .75), (.48, 5, .22, .8), (.72, 6, .95, .85)],
+    "logout":  [(0, 6, .24, .75), (.28, 5, .24, .75), (.56, 4, .24, .75), (.84, 3, .85, .7)],
+    "notify":  [(0, 4, .16, .7), (.19, 6, .45, .8)],
+    "message": [(0, 4, .13, .7), (.15, 5, .13, .72), (.3, 6, .42, .8)],
+    "question": [(0, 4, .2, .72), (.24, 5, .5, .8)],
+    "warning": [(0, 3, .24, .85), (.34, 3, .45, .85)],
+    "error":   [(0, 3, .3, .85), (.36, 2, .75, .8)],
+    "success": [(0, 4, .13, .7), (.15, 5, .13, .72), (.3, 6, .13, .75), (.45, 8, .55, .8)],
+    "failure": [(0, 4, .28, .78), (.34, 3, .65, .75)],
+    "plug":    [(0, 3, .15, .7), (.18, 4, .4, .75)],
+    "unplug":  [(0, 4, .15, .7), (.18, 3, .4, .7)],
+    "click":   [(0, 6, .07, .6)],
+    "trash":   [(0, 8, .07, .6), (.09, 6, .07, .6), (.18, 5, .07, .6), (.27, 4, .3, .6)],
+    "battery": [(0, 3, .25, .6), (.35, 2, .5, .6)],
+}
+HORN["alarm"] = [(t + o, p, d, v) for o in (0, .9, 1.8) for (t, p, d, v) in HORN["notify"]]
+
+
+def _horn_line(line, root, **kw):
+    end = max(t + d for t, p, d, v in line) + .4
+    buf = np.zeros(int(end * D.SR))
+    for t, p, d, v in line:
+        f = D.mtof(root) * p
+        y = I.horn(f, d, v, attack=min(.06, d * .3), **kw)
+        i = int(t * D.SR)
+        y = y[: len(buf) - i]
+        buf[i:i + len(y)] += y
+    return buf
+
+
+def horn(root, bright, nasal, room, mountain=False, drone=0.0):
+    def render(kind):
+        line = HORN[kind]
+        y = _horn_line(line, root, bright=bright, nasal=nasal)
+        if drone and kind not in ("click", "trash"):
+            end = max(t + d for t, p, d, v in line)
+            y = D.mix(y, drone * _horn_line([(0, 2, end, .6)], root, bright=bright * .6, nasal=nasal, vib=0))
+        if mountain:
+            y = I.echo(y)
+        T, m = room[0], room[1]
+        if kind in ("click", "trash"):          # short system sounds: a small room, so they don't ring on
+            T, m = min(T, .8), min(m, .12)
+        return D.reverb(y, T=T, mix=m, size=room[2] if len(room) > 2 else .01, bright=7000)
+    return render
+
+
 RECIPES = {
     "glass-bells": (tonal("glass", 84, step=.11, room=(1.0, .18)), "Clear glass bell tones."),
     "marimba": (tonal("marimba", 72, step=.10, room=(.8, .15)), "Short wooden mallet tones."),
@@ -132,6 +184,9 @@ RECIPES = {
     "guitar-crunch": (guitar(9, 5, .2), "Electric guitar, classic crunch, double-tracked."),
     "guitar-high-gain": (guitar(45, 6, .6, room=(.8, .1)), "Electric guitar, high gain, double-tracked."),
     "chant-fifths": (chant_fifths(), "Vowel-only monk chant in fifths over a drone, stone-church reverb."),
+    "horn-cow": (horn(52, .6, .6, (.7, .1), mountain=True), "Small cow horn (bukkehorn), mountain echo."),
+    "horn-lur": (horn(38, .9, 0, (1.6, .2)), "Bronze lur, warm and round."),
+    "horn-hall": (horn(33, .7, 0, (3.2, .36, .03), drone=.45), "Deep horn over a low held note, stone-hall reverb."),
 }
 
 

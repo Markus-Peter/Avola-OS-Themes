@@ -21,9 +21,10 @@
         "recipe": "guitar-crunch"
       },
       "runes": {
-        "id": "runes-chant",
-        "name": "Runes – Choir in fifths",
-        "recipe": "chant-fifths"
+        "id": "runes-horn",
+        "name": "Runes – Horn",
+        "recipe": "horn-lur",
+        "note": "Recipe picked from horn-cow / horn-lur / horn-hall on the review page; the id stays runes-horn. The monk chant (chant-fifths) is no longer part of Runes (Markus 2026-12-15) – the recipe stays in the library."
       },
       "extras": {
         "std2": [
