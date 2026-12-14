@@ -25,6 +25,30 @@
     "scenes": [
       "yggdrasil",
       "standing-stones"
-    ]
+    ],
+    "sounds": {
+      "kind": "freedesktop-sound-theme",
+      "per": "none",
+      "std1": {
+        "id": "runes-glass",
+        "name": "Runes – Glass bells"
+      },
+      "std2": {
+        "id": "runes-crunch",
+        "name": "Runes – Classic crunch"
+      },
+      "runes": {
+        "id": "runes-chant",
+        "name": "Runes – Choir in fifths"
+      },
+      "extras": {
+        "std2": [
+          {
+            "id": "runes-lyre",
+            "name": "Runes – Lyre"
+          }
+        ]
+      }
+    }
   }
 }
