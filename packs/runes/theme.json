@@ -244,6 +244,23 @@
         "id": "runes-stone-{palette}-{mode}",
         "comment": "Runes stone – granite controls with a glowing accent (Runes theme for Gladsheim)"
       }
+    },
+    "cursors": {
+      "std1": {
+        "builtin": true
+      },
+      "std2": {
+        "style": "glow",
+        "id": "runes-cursor-glow-{palette}-{mode}",
+        "name": "Runes Glow – {palette} {mode}",
+        "comment": "Glass pointers with a glowing outline – Runes theme for Gladsheim"
+      },
+      "runes": {
+        "style": "stone",
+        "id": "runes-cursor-stone-{palette}-{mode}",
+        "name": "Runes Stone – {palette} {mode}",
+        "comment": "Carved stone pointers with a glowing groove – Runes theme for Gladsheim"
+      }
     }
   }
 }
