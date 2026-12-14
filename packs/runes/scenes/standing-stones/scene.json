@@ -28,9 +28,75 @@
         "3840x2160",
         "1920x1080"
       ],
-      "approx_mb_year": {
-        "3840x2160": 160,
-        "1920x1080": 55
+      "packages": [
+        {
+          "season": "spring",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-3d-4k-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-4k-spring.avif",
+          "bytes": 20797041,
+          "sha256": "a659f7022350c928943bea7a3da1f4f291f2bf95c8a14c43a0c05614c5cae038"
+        },
+        {
+          "season": "summer",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-3d-4k-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-4k-summer.avif",
+          "bytes": 24686855,
+          "sha256": "6137fa4f98d7e8d135262cc78728a83698d634157eca72715fc136725699cc5a"
+        },
+        {
+          "season": "autumn",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-3d-4k-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-4k-autumn.avif",
+          "bytes": 19835767,
+          "sha256": "bc4cb4af7e0d180cdfb6b5311c2395ae21b140a380f33468004b38bd8327154c"
+        },
+        {
+          "season": "winter",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-3d-4k-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-4k-winter.avif",
+          "bytes": 9578769,
+          "sha256": "5f42b1dc278f090f723a5890ee65b9da7874c62cbbd8cc5b5de3629dc0385dda"
+        },
+        {
+          "season": "spring",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-3d-1080p-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-1080p-spring.avif",
+          "bytes": 6519973,
+          "sha256": "974201c2faa93f309353e3508e347f496a811edee2569f41c2e077fc7f04f299"
+        },
+        {
+          "season": "summer",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-3d-1080p-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-1080p-summer.avif",
+          "bytes": 7548406,
+          "sha256": "9ffe39b2b1980c2e7c219687b47320dfc3532912c2d420fa3af6e361ce8130a3"
+        },
+        {
+          "season": "autumn",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-3d-1080p-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-1080p-autumn.avif",
+          "bytes": 6112680,
+          "sha256": "b33217498d9d76dd330f3fa4378f005a9b48a957ec36fa74d4782b5e9c926d1f"
+        },
+        {
+          "season": "winter",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-3d-1080p-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-3d-1080p-winter.avif",
+          "bytes": 3410619,
+          "sha256": "f4c6962c76738b48dcb095447a82dc794a64e863d92a0106b83fc406b346f5c9"
+        }
+      ],
+      "mb_year": {
+        "3840x2160": 74.9,
+        "1920x1080": 23.6
       }
     },
     {
@@ -40,9 +106,75 @@
         "3840x2160",
         "1920x1080"
       ],
-      "approx_mb_year": {
-        "3840x2160": 185,
-        "1920x1080": 55
+      "packages": [
+        {
+          "season": "spring",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-ink-watercolour-4k-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-4k-spring.avif",
+          "bytes": 24012613,
+          "sha256": "6396aa593648ce82e7978ba53d5839f7233b7fe622e05ef14854f918fd1ce380"
+        },
+        {
+          "season": "summer",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-ink-watercolour-4k-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-4k-summer.avif",
+          "bytes": 28426216,
+          "sha256": "bed0353c57b0a8e9db4c55ab4467880ae9077b33011c3e450a4a42bb2abedb62"
+        },
+        {
+          "season": "autumn",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-ink-watercolour-4k-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-4k-autumn.avif",
+          "bytes": 21567111,
+          "sha256": "416e5037fda4cdebb215293da32641dee415d85c5bc47e0089939ed577590cde"
+        },
+        {
+          "season": "winter",
+          "resolution": "3840x2160",
+          "file": "runes-standing-stones-ink-watercolour-4k-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-4k-winter.avif",
+          "bytes": 13432767,
+          "sha256": "9b5595082420d8a69521e9a4cba8aca02129dd071cfb07e3c311069e8889e28c"
+        },
+        {
+          "season": "spring",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-ink-watercolour-1080p-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-1080p-spring.avif",
+          "bytes": 6914311,
+          "sha256": "8259f0e1ece883d1bef791fa6963e9527c0aff73a792732ecaf596fe71738958"
+        },
+        {
+          "season": "summer",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-ink-watercolour-1080p-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-1080p-summer.avif",
+          "bytes": 7965607,
+          "sha256": "60f9e1a77210a6cb0dc9025dfc833e274b20aa011d2fa5d96f3c212faa03b1e2"
+        },
+        {
+          "season": "autumn",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-ink-watercolour-1080p-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-1080p-autumn.avif",
+          "bytes": 6177730,
+          "sha256": "fb73ee6312eff8ab8e84330adb80142ed8fea8cb9500f5a6d750a56b1257f6f5"
+        },
+        {
+          "season": "winter",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-ink-watercolour-1080p-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-ink-watercolour-1080p-winter.avif",
+          "bytes": 4175701,
+          "sha256": "75dab070bafafac9829aae8bba5956b6804ed10d2cab3db1f204f5ebff33449c"
+        }
+      ],
+      "mb_year": {
+        "3840x2160": 87.4,
+        "1920x1080": 25.2
       }
     },
     {
@@ -51,8 +183,42 @@
       "resolutions": [
         "1920x1080"
       ],
-      "approx_mb_year": {
-        "1920x1080": 25
+      "packages": [
+        {
+          "season": "spring",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-gouache-1080p-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-gouache-1080p-spring.avif",
+          "bytes": 2889879,
+          "sha256": "b4e2a43741c0ecf83a79861818a042fab984789e56e934237f83ac77261f5ef6"
+        },
+        {
+          "season": "summer",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-gouache-1080p-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-gouache-1080p-summer.avif",
+          "bytes": 3473090,
+          "sha256": "ba6f864bf382af0f0845319755f4a614d3fdc13f04cd04f95363d3b79e783f28"
+        },
+        {
+          "season": "autumn",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-gouache-1080p-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-gouache-1080p-autumn.avif",
+          "bytes": 2712794,
+          "sha256": "448e3b3f8e5b6cad584cc0ccb8c70588cddcb75e88d3eec5acceb55b3cc8d8a4"
+        },
+        {
+          "season": "winter",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-gouache-1080p-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-gouache-1080p-winter.avif",
+          "bytes": 3310524,
+          "sha256": "f0824026b56260e7e41d7d3c89e981fd692753e8277020624a578a4f2d9c4118"
+        }
+      ],
+      "mb_year": {
+        "1920x1080": 12.4
       }
     },
     {
@@ -61,10 +227,49 @@
       "resolutions": [
         "1920x1080"
       ],
-      "approx_mb_year": {
-        "1920x1080": 25
+      "packages": [
+        {
+          "season": "spring",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-loose-watercolour-1080p-spring.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-loose-watercolour-1080p-spring.avif",
+          "bytes": 2016023,
+          "sha256": "e0531b8ec52bd2ff1e4b3659bc28d2850e565d039952bcc2b93426dcccdec89c"
+        },
+        {
+          "season": "summer",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-loose-watercolour-1080p-summer.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-loose-watercolour-1080p-summer.avif",
+          "bytes": 2601334,
+          "sha256": "5df905c36c225463bcff525655b57c2f115b23ea803341dd5d684e7a3db9a98f"
+        },
+        {
+          "season": "autumn",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-loose-watercolour-1080p-autumn.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-loose-watercolour-1080p-autumn.avif",
+          "bytes": 1814953,
+          "sha256": "c7b5388d798a7a87064f1223007a3c7f76354651a7a9973e2b738186b7705bc8"
+        },
+        {
+          "season": "winter",
+          "resolution": "1920x1080",
+          "file": "runes-standing-stones-loose-watercolour-1080p-winter.avif",
+          "url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/runes-standing-stones-loose-watercolour-1080p-winter.avif",
+          "bytes": 1729506,
+          "sha256": "05b304def3deff69e4863d15faec881b36752a309b4aba6a9d2b84f7c72d0bbe"
+        }
+      ],
+      "mb_year": {
+        "1920x1080": 8.2
       }
     }
   ],
-  "downloads": "GitHub release assets of this repo, tag runes-<version>; sizes and sha256 filled in when the packages are built"
+  "downloads": {
+    "release": "runes-scenes-2026.12",
+    "base_url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/",
+    "format": "KDE dynamic wallpaper (plasma-wallpapers-dynamic, solar): one AVIF per season and resolution, 48 frames, XMP plasma:dynamic-wallpaper-solar; built with tools/build_dynamic.py (speed 8, quality 64, 4:4:4)",
+    "note": "Plasma \"Dynamic\" wallpaper plays a file as is; Gladsheim Desktop and the Pictures mode can extract the 48 frames"
+  }
 }
