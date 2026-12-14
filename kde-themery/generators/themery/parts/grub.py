@@ -10,6 +10,11 @@ Output: <out>/grub/<id>/ → /boot/grub2/themes/<id>/ (copied by gladsheim-grub-
   background.jpg          the active background (granite by default) – the sync step copies the chosen one here
   background-granite.jpg, background-stones.jpg   both backgrounds ship with every level
   sel_<pos>.jpg           the chosen-entry bar, cut into nine pieces (GRUB's selected_item_pixmap_style)
+  terminal_box_c.jpg      GRUB's terminal window (shown after Enter while kernel + initramfs load), full screen in
+                          the mean colour of the active background – without it GRUB draws a black box over the menu.
+                          terminal_box_c-granite.jpg / -stones.jpg ship too; the background switch copies both files
+                          (background-<bg>.jpg → background.jpg, terminal_box_c-<bg>.jpg → terminal_box_c.jpg).
+                          The sync step should also set `background_color` in custom.cfg (Gladsheim commit 542de5e).
 Everything is baseline JPEG: Fedora's signed GRUB reads no PNG. The font must exist on the system as
 "Unifont Regular 16" (unicode.pf2 from grub2-common) – the sync step provides it.
 Switch: the boot-look and boot-background files in /etc (settings spec A4).
@@ -75,12 +80,35 @@ def _pieces(bar):
     return out
 
 
-def _theme_txt(e, level):
+def _mean(im):
+    """Mean colour of a picture (what the terminal window is filled with)."""
+    small = im.scaled(1, 1, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+    return QColor(small.pixel(0, 0))
+
+
+def _terminal_box(colour):
+    im = QImage(8, 8, QImage.Format_RGB32)
+    im.fill(colour)
+    return im
+
+
+def _theme_txt(e, level, desk):
     txt = f"""# {e['name']} – KDE-Themery (level {level}). Generated: do not edit by hand.
 desktop-image: "background.jpg"
+desktop-color: "{desk}"
 title-text: ""
 message-font: "Unifont Regular 16"
 terminal-font: "Unifont Regular 16"
+
+# After Enter, while GRUB loads the kernel and initramfs, it shows its terminal window. Without these
+# lines that is a black box over the menu; now it fills the screen in the background's mean colour,
+# with no border, until the boot splash takes over.
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+terminal-box: "terminal_box_*.jpg"
 
 + boot_menu {{
   left = {ITEM['left']}
@@ -135,12 +163,18 @@ def build(spec, out, only=None, preview=False):
         if tdir.exists():
             shutil.rmtree(tdir)
         tdir.mkdir(parents=True)
+        dflt = part.get('default_background', 'granite')
+        means = {}
         for bg in BACKGROUNDS:
-            A.save_jpg(_background(lv, bg), tdir / f'background-{bg}.jpg')
-        shutil.copyfile(tdir / f'background-{part.get("default_background", "granite")}.jpg', tdir / 'background.jpg')
+            img = _background(lv, bg)
+            A.save_jpg(img, tdir / f'background-{bg}.jpg')
+            means[bg] = _mean(A.to_qimage(A.background_array(bg, True)))
+            A.save_jpg(_terminal_box(means[bg]), tdir / f'terminal_box_c-{bg}.jpg', 95)
+        shutil.copyfile(tdir / f'background-{dflt}.jpg', tdir / 'background.jpg')
+        shutil.copyfile(tdir / f'terminal_box_c-{dflt}.jpg', tdir / 'terminal_box_c.jpg')
         for nm, piece in _pieces(_highlight(lv)).items():
             A.save_jpg(piece, tdir / f'sel_{nm}.jpg', 95)
-        (tdir / 'theme.txt').write_text(_theme_txt(e, lv))
+        (tdir / 'theme.txt').write_text(_theme_txt(e, lv, means[dflt].name()))
         if preview:
             pdir = out / 'preview' / 'grub'
             pdir.mkdir(parents=True, exist_ok=True)
