@@ -1,5 +1,5 @@
 """Registry of the parts the generators can build. Each module has build(spec, out, only=None, preview=False)."""
-from . import colours, cursors, decoration, icons, kvantum, plasma, sounds
+from . import colours, cursors, decoration, grub, icons, kvantum, lock, plymouth, plasma, sddm, splash, sounds
 
 PARTS = {
     "sounds": sounds,
@@ -9,4 +9,9 @@ PARTS = {
     "decoration": decoration,
     "kvantum": kvantum,
     "cursors": cursors,
+    "grub": grub,
+    "plymouth": plymouth,
+    "sddm": sddm,
+    "lock": lock,
+    "splash": splash,
 }

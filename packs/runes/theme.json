@@ -261,6 +261,99 @@
         "name": "Runes Stone – {palette} {mode}",
         "comment": "Carved stone pointers with a glowing groove – Runes theme for Gladsheim"
       }
+    },
+    "grub": {
+      "backgrounds": [
+        "granite",
+        "stones"
+      ],
+      "default_background": "granite",
+      "about": "Boot menu (GRUB). Gold, dark only, not per palette. Look and background are /etc settings (settings spec A4).",
+      "std1": {
+        "id": "runes-grub-std1",
+        "name": "Runes – Boot menu (gold logo, solid bar)"
+      },
+      "std2": {
+        "id": "runes-grub-std2",
+        "name": "Runes – Boot menu (glowing gold, smooth)"
+      },
+      "runes": {
+        "id": "runes-grub-runes",
+        "name": "Runes – Boot menu (carved stone, gold groove)"
+      }
+    },
+    "plymouth": {
+      "backgrounds": [
+        "granite",
+        "stones"
+      ],
+      "default_background": "granite",
+      "about": "Boot splash (Plymouth). Gold, not per palette. The background is baked into each theme; the splash switch is only offered if all three are in the initramfs (settings spec A4).",
+      "default": "std2",
+      "std1": {
+        "id": "runes-splash-std1",
+        "name": "Runes – Boot splash (gold logo, dots)"
+      },
+      "std2": {
+        "id": "runes-splash-std2",
+        "name": "Runes – Boot splash (glowing gold, rune ring)"
+      },
+      "runes": {
+        "id": "runes-splash-runes",
+        "name": "Runes – Boot splash (carved stone, rune ring)"
+      }
+    },
+    "sddm": {
+      "backgrounds": [
+        "granite",
+        "stones"
+      ],
+      "default_background": "granite",
+      "about": "Login screen (SDDM). Gold, dark only. Look and background are /etc settings (settings spec A4).",
+      "std1": {
+        "id": "runes-login-std1",
+        "name": "Runes – Login (gold, plain)"
+      },
+      "std2": {
+        "id": "runes-login-std2",
+        "name": "Runes – Login (smooth card, gold groove)"
+      },
+      "runes": {
+        "id": "runes-login-runes",
+        "name": "Runes – Login (granite slab, carved logo)"
+      }
+    },
+    "lock": {
+      "about": "Lock screen. A look-and-feel package that follows the theme colour at run time (one package per level serves every palette). Setting: settings spec A3.",
+      "default": "std1",
+      "std1": {
+        "id": "runes-lock-std1",
+        "name": "Runes – Lock screen (big clock, plain)"
+      },
+      "std2": {
+        "id": "runes-lock-std2",
+        "name": "Runes – Lock screen (smooth card, accent clock)"
+      },
+      "runes": {
+        "id": "runes-lock-runes",
+        "name": "Runes – Lock screen (granite card, carved logo)"
+      }
+    },
+    "splash": {
+      "about": "Splash after login. A look-and-feel package that follows the theme colour at run time. Setting: settings spec A3.",
+      "default": "std2",
+      "std1": {
+        "id": "runes-afterlogin-std1",
+        "name": "Runes – Splash after login (logo, progress bar)"
+      },
+      "std2": {
+        "id": "runes-afterlogin-std2",
+        "name": "Runes – Splash after login (glowing logo, rune ring)"
+      },
+      "runes": {
+        "id": "runes-afterlogin-runes",
+        "name": "Runes – Splash after login (carved logo, rune ring)"
+      }
     }
   }
 }

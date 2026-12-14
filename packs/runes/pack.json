@@ -384,6 +384,86 @@
           "GladsheimSilverLight": "runes-cursor-stone-silver-light"
         }
       }
+    },
+    "grub": {
+      "kind": "grub-theme",
+      "per": "none",
+      "std1": {
+        "id": "runes-grub-std1",
+        "name": "Runes – Boot menu (gold logo, solid bar)"
+      },
+      "std2": {
+        "id": "runes-grub-std2",
+        "name": "Runes – Boot menu (glowing gold, smooth)"
+      },
+      "runes": {
+        "id": "runes-grub-runes",
+        "name": "Runes – Boot menu (carved stone, gold groove)"
+      }
+    },
+    "plymouth": {
+      "kind": "plymouth-script-theme",
+      "per": "none",
+      "std1": {
+        "id": "runes-splash-std1",
+        "name": "Runes – Boot splash (gold logo, dots)"
+      },
+      "std2": {
+        "id": "runes-splash-std2",
+        "name": "Runes – Boot splash (glowing gold, rune ring)"
+      },
+      "runes": {
+        "id": "runes-splash-runes",
+        "name": "Runes – Boot splash (carved stone, rune ring)"
+      }
+    },
+    "sddm": {
+      "kind": "sddm-theme",
+      "per": "none",
+      "std1": {
+        "id": "runes-login-std1",
+        "name": "Runes – Login (gold, plain)"
+      },
+      "std2": {
+        "id": "runes-login-std2",
+        "name": "Runes – Login (smooth card, gold groove)"
+      },
+      "runes": {
+        "id": "runes-login-runes",
+        "name": "Runes – Login (granite slab, carved logo)"
+      }
+    },
+    "lock": {
+      "kind": "plasma-lookandfeel",
+      "per": "none",
+      "std1": {
+        "id": "runes-lock-std1",
+        "name": "Runes – Lock screen (big clock, plain)"
+      },
+      "std2": {
+        "id": "runes-lock-std2",
+        "name": "Runes – Lock screen (smooth card, accent clock)"
+      },
+      "runes": {
+        "id": "runes-lock-runes",
+        "name": "Runes – Lock screen (granite card, carved logo)"
+      }
+    },
+    "splash": {
+      "kind": "plasma-lookandfeel",
+      "per": "none",
+      "std1": {
+        "id": "runes-afterlogin-std1",
+        "name": "Runes – Splash after login (logo, progress bar)"
+      },
+      "std2": {
+        "id": "runes-afterlogin-std2",
+        "name": "Runes – Splash after login (glowing logo, rune ring)"
+      },
+      "runes": {
+        "id": "runes-afterlogin-runes",
+        "name": "Runes – Splash after login (carved logo, rune ring)"
+      }
     }
   }
 }
