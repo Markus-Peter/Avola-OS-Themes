@@ -165,6 +165,70 @@
         "comment": "App symbols carved in stone – Runes theme for Gladsheim ({mode})"
       },
       "std2_pad": 0.72
+    },
+    "decoration": {
+      "version": "0.1.0",
+      "geometry": {
+        "smooth": {
+          "padding": [
+            16,
+            28,
+            22,
+            22
+          ],
+          "border": 2,
+          "title_area": 38,
+          "radius_top": 10,
+          "radius_bottom": 6,
+          "layout": {
+            "title_edge_top": 4,
+            "title_edge_bottom": 4,
+            "title_height": 30,
+            "title_edge_side": 6,
+            "title_border": 6,
+            "button_width": 34,
+            "button_height": 30,
+            "button_spacing": 2
+          }
+        },
+        "stone": {
+          "padding": [
+            14,
+            26,
+            20,
+            20
+          ],
+          "border": 5,
+          "title_area": 38,
+          "radius_top": 10,
+          "radius_bottom": 8,
+          "layout": {
+            "title_edge_top": 4,
+            "title_edge_bottom": 4,
+            "title_height": 30,
+            "title_edge_side": 6,
+            "title_border": 6,
+            "button_width": 34,
+            "button_height": 30,
+            "button_spacing": 2
+          }
+        }
+      },
+      "std1": {
+        "builtin": true
+      },
+      "std2": {
+        "style": "smooth",
+        "id": "runes-smooth-{palette}-{mode}",
+        "name": "Runes Smooth – {palette} {mode}",
+        "comment": "Title bar in the window colour with a glowing groove, glowing glyph buttons, accent hairline – Runes theme for Gladsheim"
+      },
+      "runes": {
+        "style": "stone",
+        "id": "runes-stone-{palette}-{mode}",
+        "name": "Runes Stone – {palette} {mode}",
+        "comment": "Granite title bar with a carved glowing groove, carved stone buttons, granite rim – Runes theme for Gladsheim"
+      }
     }
   }
 }
