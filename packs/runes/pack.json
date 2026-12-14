@@ -271,6 +271,62 @@
           "GladsheimSilverLight": "runes-stone-silver-light"
         }
       }
+    },
+    "kvantum": {
+      "kind": "kvantum-theme",
+      "about": "kvantummanager --set <id> + kdeglobals [KDE] widgetStyle=kvantum; std1: widgetStyle=Breeze",
+      "std1": {
+        "per": "none",
+        "widgetStyle": "Breeze"
+      },
+      "std2": {
+        "per": "palette",
+        "id_pattern": "runes-smooth-{palette}-{mode}",
+        "ids": {
+          "GladsheimDark": "runes-smooth-gladsheim-dark",
+          "GladsheimLight": "runes-smooth-gladsheim-light",
+          "GladsheimAuroraDark": "runes-smooth-aurora-dark",
+          "GladsheimAuroraLight": "runes-smooth-aurora-light",
+          "GladsheimBloodMoonDark": "runes-smooth-bloodmoon-dark",
+          "GladsheimBloodMoonLight": "runes-smooth-bloodmoon-light",
+          "GladsheimCopperDark": "runes-smooth-copper-dark",
+          "GladsheimCopperLight": "runes-smooth-copper-light",
+          "GladsheimEmberDark": "runes-smooth-ember-dark",
+          "GladsheimEmberLight": "runes-smooth-ember-light",
+          "GladsheimGlacierDark": "runes-smooth-glacier-dark",
+          "GladsheimGlacierLight": "runes-smooth-glacier-light",
+          "GladsheimGoldDark": "runes-smooth-gold-dark",
+          "GladsheimGoldLight": "runes-smooth-gold-light",
+          "GladsheimMossDark": "runes-smooth-moss-dark",
+          "GladsheimMossLight": "runes-smooth-moss-light",
+          "GladsheimSilverDark": "runes-smooth-silver-dark",
+          "GladsheimSilverLight": "runes-smooth-silver-light"
+        }
+      },
+      "runes": {
+        "per": "palette",
+        "id_pattern": "runes-stone-{palette}-{mode}",
+        "ids": {
+          "GladsheimDark": "runes-stone-gladsheim-dark",
+          "GladsheimLight": "runes-stone-gladsheim-light",
+          "GladsheimAuroraDark": "runes-stone-aurora-dark",
+          "GladsheimAuroraLight": "runes-stone-aurora-light",
+          "GladsheimBloodMoonDark": "runes-stone-bloodmoon-dark",
+          "GladsheimBloodMoonLight": "runes-stone-bloodmoon-light",
+          "GladsheimCopperDark": "runes-stone-copper-dark",
+          "GladsheimCopperLight": "runes-stone-copper-light",
+          "GladsheimEmberDark": "runes-stone-ember-dark",
+          "GladsheimEmberLight": "runes-stone-ember-light",
+          "GladsheimGlacierDark": "runes-stone-glacier-dark",
+          "GladsheimGlacierLight": "runes-stone-glacier-light",
+          "GladsheimGoldDark": "runes-stone-gold-dark",
+          "GladsheimGoldLight": "runes-stone-gold-light",
+          "GladsheimMossDark": "runes-stone-moss-dark",
+          "GladsheimMossLight": "runes-stone-moss-light",
+          "GladsheimSilverDark": "runes-stone-silver-dark",
+          "GladsheimSilverLight": "runes-stone-silver-light"
+        }
+      }
     }
   }
 }

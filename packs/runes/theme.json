@@ -229,6 +229,21 @@
         "name": "Runes Stone – {palette} {mode}",
         "comment": "Granite title bar with a carved glowing groove, carved stone buttons, granite rim – Runes theme for Gladsheim"
       }
+    },
+    "kvantum": {
+      "std1": {
+        "builtin": true
+      },
+      "std2": {
+        "style": "smooth",
+        "id": "runes-smooth-{palette}-{mode}",
+        "comment": "Runes smooth – carved controls in the palette colours, glowing accent (Runes theme for Gladsheim)"
+      },
+      "runes": {
+        "style": "stone",
+        "id": "runes-stone-{palette}-{mode}",
+        "comment": "Runes stone – granite controls with a glowing accent (Runes theme for Gladsheim)"
+      }
     }
   }
 }
