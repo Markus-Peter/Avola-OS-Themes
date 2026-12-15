@@ -48,7 +48,26 @@ def bell(f, d, v):
     return v * .5 * y * env(n, .002)
 
 
-INSTRUMENTS = {"glass": glass, "marimba": marimba, "stone": stone, "lyre": lyre, "bell": bell}
+def cosmic(f, d, v):
+    """soft space tone: a pure sine with faint detuned octave and fifth partials, slow shimmer"""
+    n = int((d + 2.2) * SR); t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * f * t) + .22 * np.sin(2 * np.pi * f * 2.004 * t + 1) + .08 * np.sin(2 * np.pi * f * 3.01 * t + 2)
+    y *= 1 + .12 * np.sin(2 * np.pi * 5.5 * t)
+    a = np.minimum(1, t / .025) * np.exp(-t / (.55 + d))
+    return v * .8 * y * a * env(n, .001, r=.6)
+
+
+def pulse(f, d, v):
+    """minimal digital blip: a soft triangle, low-passed, very short"""
+    n = int((d + .4) * SR); t = np.arange(n) / SR
+    ph = (f * t) % 1
+    y = 4 * np.abs(ph - .5) - 1
+    y = lp(y, min(6000, f * 5))
+    a = np.minimum(1, t / .003) * np.exp(-t / (.07 + d * .5))
+    return v * y * a * env(n, .001, r=.2)
+
+
+INSTRUMENTS = {"glass": glass, "marimba": marimba, "stone": stone, "lyre": lyre, "bell": bell, "cosmic": cosmic, "pulse": pulse}
 
 
 # ---------------------------------------------------------------- electric guitar

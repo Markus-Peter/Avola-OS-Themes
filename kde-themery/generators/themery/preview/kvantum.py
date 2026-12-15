@@ -40,10 +40,13 @@ def centred(q, r, s, col, size=10):
 
 def sheet(d, tid, conf, out):
     k = K(str(d / f'{tid}.svg'))
-    col = {}
+    col, sec = {}, ''
     for line in open(d / f'{tid}.kvconfig'):
-        if '=' in line and line.split('=')[0].endswith('.color'):
-            a, b = line.strip().split('=', 1); col.setdefault(a, b)
+        line = line.strip()
+        if line.startswith('['):
+            sec = line[1:-1]
+        elif '=' in line and line.split('=')[0].endswith('.color'):
+            a, b = line.split('=', 1); col.setdefault(a, b); col.setdefault(f'{sec}/{a}', b)
     W, H = 1100, 560
     im = QImage(W, H, QImage.Format_ARGB32_Premultiplied); im.fill(QColor(col['window.color']))
     q = QPainter(im); q.setRenderHint(QPainter.Antialiasing); q.setRenderHint(QPainter.SmoothPixmapTransform)
@@ -74,7 +77,7 @@ def sheet(d, tid, conf, out):
     for i, t in enumerate(('New tab', 'Open…', 'Save', 'Quit')):
         y = 216 + i * 32
         if i == 1: k.frame(q, 'menuitem-focused', 586, y, 228, 28, 4)
-        label(q, 600, y + 3, t, col['highlight.text.color'] if i == 1 else tx)
+        label(q, 600, y + 3, t, col.get('MenuItem/text.focus.color', col['highlight.text.color']) if i == 1 else tx)
     label(q, 850, 176, 'Scroll bar', tx, 10, True)
     for i, st in enumerate(('normal', 'focused', 'pressed')):
         k.frame(q, f'scrollbarslider-{st}', 860 + i * 30, 210, 10, 120, 3)
@@ -84,7 +87,7 @@ def sheet(d, tid, conf, out):
         y = 404 + i * 30
         if i == 1: k.frame(q, 'itemview-focused', 34, y, 512, 28, 4)
         if i == 2: k.frame(q, 'itemview-toggled', 34, y, 512, 28, 4)
-        label(q, 48, y + 3, t, col['highlight.text.color'] if i == 2 else col['text.color'])
+        label(q, 48, y + 3, t, col.get('ItemView/text.toggle.color', col['highlight.text.color']) if i == 2 else col['text.color'])
     label(q, 580, 370, 'Tooltip · arrows', tx, 10, True)
     k.frame(q, 'tooltip-normal', 580, 400, 220, 34, 5); label(q, 594, 406, 'Open the selected file', col['tooltip.text.color'])
     for i, a in enumerate(('up', 'down', 'left', 'right', 'plus', 'minus')):

@@ -1,0 +1,44 @@
+{
+  "id": "supernova",
+  "name": "Supernova",
+  "format": 2,
+  "parts": {
+    "colour-maker": {
+      "kind": "themekit",
+      "path": "kde-themery/colour-maker",
+      "presets": "presets.json",
+      "apply": "python3 -m themekit apply <theme dir> --preset <id>|--own <file> --mode dark|light --glow N --transparency N",
+      "own_presets": "<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + \"from\")"
+    },
+    "colours": {
+      "kind": "kde-colour-scheme",
+      "per": "preset-mode",
+      "id": "Supernova<Preset><Mode> (Own presets: Supernova<Own><Preset><Mode>)",
+      "made_by": "colour-maker"
+    },
+    "plasma-style": {
+      "kind": "plasma-desktoptheme",
+      "per": "none",
+      "id": "supernova",
+      "made_by": "colour-maker (glow/transparency baked)"
+    },
+    "decoration": {
+      "kind": "aurorae",
+      "per": "preset-mode",
+      "id": "supernova-<preset>-<mode>",
+      "made_by": "colour-maker"
+    },
+    "kvantum": {
+      "kind": "kvantum-theme",
+      "per": "preset-mode",
+      "id": "supernova-<preset>-<mode>",
+      "made_by": "colour-maker"
+    },
+    "icons": {
+      "kind": "icon-theme",
+      "per": "none",
+      "id": "supernova-folders",
+      "made_by": "colour-maker (accent baked)"
+    }
+  }
+}

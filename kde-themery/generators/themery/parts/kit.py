@@ -1,0 +1,52 @@
+"""Part: everything the colour-maker bakes (style-kit themes, theme.json "style"), for every preset × mode.
+
+The same code runs on the user's machine (kde-themery/colour-maker, `python3 -m themekit apply`), so this part
+is mainly the test and the reference build: build/<pack>/kit/<preset>-<mode>/{color-schemes,plasma,aurorae,kvantum,icons}.
+pack.json gets parts.colours / plasma-style / decoration / kvantum / icons with the id pattern per preset."""
+import json
+import shutil
+import sys
+
+from .. import spec as S
+
+sys.path.insert(0, str(S.GEN.parent / 'colour-maker'))
+from themekit.make import ids, make  # noqa: E402
+
+
+def record(spec, parts):
+    path = spec['_dir'] / 'pack.json'
+    pj = json.loads(path.read_text())
+    pj.setdefault('parts', {}).update(parts)
+    path.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
+
+
+def build(spec, out, only=None, preview=False):
+    presets = json.loads((spec['_dir'] / 'presets.json').read_text())
+    base = out / 'kit'
+    shutil.rmtree(base, ignore_errors=True)
+    n = 0
+    for p in presets:
+        for mode in ('dark', 'light'):
+            if only and p['id'] not in only:
+                continue
+            files, i, r = make(spec['_dir'], p, mode)
+            for area, fs in files.items():
+                for rel, txt in fs.items():
+                    f = base / f'{p["id"]}-{mode}' / area / rel
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    f.write_text(txt)
+            n += 1
+    print(f'[kit] {n} preset variants → {base}', flush=True)
+    t = spec['id']
+    ex = ids(spec, 'PRESET', 'MODE')
+    record(spec, {
+        'colour-maker': {'kind': 'themekit', 'path': 'kde-themery/colour-maker', 'presets': 'presets.json',
+                         'apply': 'python3 -m themekit apply <theme dir> --preset <id>|--own <file> --mode dark|light --glow N --transparency N',
+                         'own_presets': '<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + "from")'},
+        'colours': {'kind': 'kde-colour-scheme', 'per': 'preset-mode', 'id': 'Supernova<Preset><Mode> (Own presets: Supernova<Own><Preset><Mode>)',
+                    'made_by': 'colour-maker'},
+        'plasma-style': {'kind': 'plasma-desktoptheme', 'per': 'none', 'id': t, 'made_by': 'colour-maker (glow/transparency baked)'},
+        'decoration': {'kind': 'aurorae', 'per': 'preset-mode', 'id': f'{t}-<preset>-<mode>', 'made_by': 'colour-maker'},
+        'kvantum': {'kind': 'kvantum-theme', 'per': 'preset-mode', 'id': f'{t}-<preset>-<mode>', 'made_by': 'colour-maker'},
+        'icons': {'kind': 'icon-theme', 'per': 'none', 'id': f'{t}-folders', 'made_by': 'colour-maker (accent baked)'},
+    })

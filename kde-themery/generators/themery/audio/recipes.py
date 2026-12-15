@@ -51,7 +51,10 @@ TONAL["alarm"] = [(t + o, m, d, v) for o in (0, 5, 10) for (t, m, d, v) in TONAL
 def tonal(inst, root, step=.11, room=(1.0, .2)):
     def render(kind):
         notes = [(t * step, root + m, d, v) for t, m, d, v in TONAL[kind]]
-        return D.reverb(D.place(notes, I.INSTRUMENTS[inst]), T=room[0], mix=room[1])
+        T, mix = room
+        if kind == "click":          # the volume click stays short in every recipe
+            T, mix = min(T, .6), min(mix, .12)
+        return D.reverb(D.place(notes, I.INSTRUMENTS[inst]), T=T, mix=mix)
     return render
 
 
@@ -184,6 +187,8 @@ RECIPES = {
     "guitar-crunch": (guitar(9, 5, .2), "Electric guitar, classic crunch, double-tracked."),
     "guitar-high-gain": (guitar(45, 6, .6, room=(.8, .1)), "Electric guitar, high gain, double-tracked."),
     "chant-fifths": (chant_fifths(), "Vowel-only monk chant in fifths over a drone, stone-church reverb."),
+    "cosmic": (tonal("cosmic", 79, step=.13, room=(3.2, .38)), "Soft space tones with a long shimmering echo."),
+    "pulse": (tonal("pulse", 76, step=.075, room=(.5, .1)), "Minimal digital blips, short and dry."),
     "horn-cow": (horn(52, .6, .6, (.7, .1), mountain=True), "Small cow horn (bukkehorn), mountain echo."),
     "horn-lur": (horn(38, .9, 0, (1.6, .2)), "Bronze lur, warm and round."),
     "horn-hall": (horn(33, .7, 0, (3.2, .36, .03), drone=.45), "Deep horn over a low held note, stone-hall reverb."),
