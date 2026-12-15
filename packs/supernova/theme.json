@@ -47,9 +47,7 @@
   },
   "parts": {
     "kit": {},
-    "pointers": {},
-    "wallpaper": {},
-    "startup": {},
-    "sound": {}
+    "kit-extras": {},
+    "kit-startup": {}
   }
 }

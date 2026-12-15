@@ -39,6 +39,57 @@
       "per": "none",
       "id": "supernova-folders",
       "made_by": "colour-maker (accent baked)"
+    },
+    "cursors": {
+      "kind": "xcursor-theme",
+      "per": "preset-mode",
+      "id": "supernova-cursor-<preset>-<mode>",
+      "about": "plasma-apply-cursortheme <id>; own presets use the one of their \"from\" preset"
+    },
+    "wallpaper": {
+      "kind": "plasma-wallpaper-package",
+      "per": "preset",
+      "id": "supernova-shockwave-<preset>",
+      "about": "images/ = light, images_dark/ = dark (Plasma picks by colour scheme); 3840x2160 + 2560x1600 JPEG"
+    },
+    "sounds": {
+      "kind": "freedesktop-sound-theme",
+      "per": "none",
+      "id": "supernova-pulse"
+    },
+    "grub": {
+      "kind": "grub-theme",
+      "per": "preset",
+      "id": "supernova-grub-<preset>",
+      "mode": "dark only",
+      "fonts": [
+        "Adwaita Sans Regular 36",
+        "JetBrains Mono Regular 26"
+      ]
+    },
+    "plymouth": {
+      "kind": "plymouth-script-theme",
+      "per": "preset",
+      "id": "supernova-splash-<preset>",
+      "mode": "dark only"
+    },
+    "sddm": {
+      "kind": "sddm-theme",
+      "per": "preset",
+      "id": "supernova-login-<preset>",
+      "mode": "dark only"
+    },
+    "lock": {
+      "kind": "plasma-lookandfeel",
+      "per": "none",
+      "id": "supernova-lock",
+      "about": "follows the colour scheme; signal unlockRequested(password)"
+    },
+    "splash": {
+      "kind": "plasma-lookandfeel",
+      "per": "none",
+      "id": "supernova-afterlogin",
+      "about": "follows the colour scheme"
     }
   }
 }
