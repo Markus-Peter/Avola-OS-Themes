@@ -1,0 +1,83 @@
+# Build, sign and publish one theme for download (contract: project doc claude/theme-downloads-handover.md).
+# Started by hand (Actions → "Theme release" → Run workflow). The signing step runs in the protected
+# environment "theme-release" (needs Markus's approval); the key is the secret THEME_SIGNING_KEY (Ed25519, OpenSSH format).
+name: Theme release
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Theme to publish (folder in packs/, style-kit themes only: supernova, midgard)"
+        required: true
+      version:
+        description: "Version (empty = the version in packs/<theme>/theme.json)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: theme-index
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: theme-release
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin ffmpeg libxcursor1 libegl1 libgl1 libxkbcommon0 fonts-inter
+          pip install --break-system-packages PySide6 numpy scipy opencv-python-headless Pillow
+
+      - name: Build the theme parts
+        working-directory: kde-themery/generators
+        env:
+          QT_QPA_PLATFORM: offscreen
+          THEME: ${{ inputs.theme }}
+        run: |
+          for part in kit kit-extras kit-startup; do python3 -m themery build "$THEME" --part "$part"; done
+          python3 -m themery.check "$THEME"
+
+      - name: Package
+        working-directory: kde-themery/generators
+        env:
+          THEME: ${{ inputs.theme }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 -m themery.package build "$THEME" ${VERSION:+--version "$VERSION"} --out "$GITHUB_WORKSPACE/out"
+          python3 -m themery.package verify "$GITHUB_WORKSPACE"/out/*.gtheme.tar.gz
+
+      - name: Sign the package
+        env:
+          KEY: ${{ secrets.THEME_SIGNING_KEY }}
+        run: |
+          umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          for f in out/*.gtheme.tar.gz; do ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$f"; done
+          rm -f "$RUNNER_TEMP/key"
+
+      - name: Publish the theme release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pkg=$(ls out/*.gtheme.tar.gz); name=$(basename "$pkg" .gtheme.tar.gz)
+          gh release create "$name" out/"$name".* out/"$name"-card.webp --title "$name" \
+            --notes "Theme $name for Gladsheim. Install it from the Settings applet (Themes → Download)."
+
+      - name: Update and sign the theme list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.THEME_SIGNING_KEY }}
+        working-directory: kde-themery/generators
+        run: |
+          gh release view theme-index >/dev/null 2>&1 || gh release create theme-index --title "Theme list" --notes "index.json: the themes the Settings applet offers."
+          gh release download theme-index -p index.json -D "$RUNNER_TEMP" || true
+          python3 -m themery.package index "https://github.com/${GITHUB_REPOSITORY}/releases/download" \
+            "$GITHUB_WORKSPACE"/out/*.gtheme.tar.gz --merge "$RUNNER_TEMP/index.json" --out "$GITHUB_WORKSPACE/idx"
+          umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$GITHUB_WORKSPACE/idx/index.json"
+          rm -f "$RUNNER_TEMP/key"
+          gh release upload theme-index "$GITHUB_WORKSPACE/idx/index.json" "$GITHUB_WORKSPACE/idx/index.json.sig" --clobber
