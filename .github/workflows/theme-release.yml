@@ -1,12 +1,13 @@
 # Build, sign and publish one theme for download (contract: project doc claude/theme-downloads-handover.md).
-# Started by a version tag on any branch:  git tag release-<theme>-<version> && git push origin release-<theme>-<version>
-#   e.g. release-supernova-2026.12.1 (theme = folder in packs/, version YYYY.MM.N).
+# Started by pushing a release branch  release/<theme>-<version>  (e.g. release/supernova-2026.12.1) made from the
+# commit to publish – or a tag release-<theme>-<version>. Theme = folder in packs/, version YYYY.MM.N.
 # The job runs in the protected environment "theme-release" (Markus approves each run); the key is the secret
 # THEME_SIGNING_KEY (Ed25519, OpenSSH format). The "Run workflow" button works too once this file is on main.
 name: Theme release
 
 on:
   push:
+    branches: ['release/**']
     tags: ['release-*']
   workflow_dispatch:
     inputs:
@@ -38,8 +39,8 @@ jobs:
           IN_VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            rest=${GITHUB_REF_NAME#release-}; version=${rest##*-}; theme=${rest%-*}
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            rest=${GITHUB_REF_NAME#release/}; rest=${rest#release-}; version=${rest##*-}; theme=${rest%-*}
           else
             theme=$IN_THEME; version=$IN_VERSION
           fi
