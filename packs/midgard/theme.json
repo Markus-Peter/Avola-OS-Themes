@@ -5,7 +5,7 @@
   "description": "Earth colours – moss, sand, clay, bark, fjord, heather, lichen, stone. Soft controls, rounded folders, hills under a low moon.",
   "style": {
     "glow_default": 20,
-    "transparency_default": 85,
+    "transparency_default": 15,
     "frames": {
       "radius": 14,
       "line": 1.0

@@ -5,7 +5,7 @@
   "description": "Minimal lines, soft glow, 17 colour presets – an exploding star in a faint nebula.",
   "style": {
     "glow_default": 50,
-    "transparency_default": 80,
+    "transparency_default": 20,
     "tasks_svg": "tasks.svg",
     "frames": {
       "radius": 12,

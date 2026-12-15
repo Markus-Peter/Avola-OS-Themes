@@ -7,12 +7,13 @@ from pathlib import Path
 
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'; os.environ['QT_QUICK_BACKEND'] = 'software'
 from PySide6.QtCore import Property, QAbstractListModel, QModelIndex, QObject, QTimer, QUrl, Signal, Slot  # noqa: E402
-from PySide6.QtGui import QGuiApplication  # noqa: E402
+from PySide6.QtGui import QColor, QGuiApplication  # noqa: E402
 from PySide6.QtQuick import QQuickView  # noqa: E402
 
+_C = (os.environ.get('STUB_COLOURS') or '#F97316,#F5EBE6,#211A17').split(',')   # accent, text, background
 STUB = {'qmldir': 'module org.kde.plasma.core\nsingleton Theme 1.0 Theme.qml\n',
-        'Theme.qml': 'pragma Singleton\nimport QtQuick\nQtObject {\n property color highlightColor: "#F97316"\n'
-                     ' property color textColor: "#F5EBE6"\n property color backgroundColor: "#211A17"\n}\n'}
+        'Theme.qml': 'pragma Singleton\nimport QtQuick\nQtObject {\n property color highlightColor: "%s"\n'
+                     ' property color textColor: "%s"\n property color backgroundColor: "%s"\n}\n' % tuple(_C)}
 
 
 class Sddm(QObject):
@@ -37,7 +38,7 @@ class Sessions(QObject):
     lastIndex = Property(int, lambda s: 0, constant=True)
 
 
-def main(qml, out=None):
+def main(qml, out=None, stage=None):
     app = QGuiApplication([])
     tmp = Path(tempfile.mkdtemp()); d = tmp / 'org' / 'kde' / 'plasma' / 'core'; d.mkdir(parents=True)
     for k, v in STUB.items():
@@ -48,7 +49,7 @@ def main(qml, out=None):
         for line in conf.read_text().splitlines():
             if '=' in line:
                 k, v = line.split('=', 1); cfg[k] = v
-    v = QQuickView(); v.engine().addImportPath(str(tmp))
+    v = QQuickView(); v.engine().addImportPath(str(tmp)); v.setColor(QColor(0, 0, 0, 0))
     objs = [Sddm(v), Users(v), Sessions(v)]
     for n, o in zip(('sddm', 'userModel', 'sessionModel'), objs):
         v.rootContext().setContextProperty(n, o)
@@ -61,6 +62,8 @@ def main(qml, out=None):
         print('ERR', e.toString())
     if v.rootObject() is None:
         print('ERR no root object'); return 1
+    if stage is not None:
+        v.rootObject().setProperty('stage', int(stage))
     v.show()
 
     def done():
@@ -74,4 +77,4 @@ def main(qml, out=None):
 
 
 if __name__ == '__main__':
-    sys.exit(main(*sys.argv[1:3]))
+    sys.exit(main(*sys.argv[1:4]))

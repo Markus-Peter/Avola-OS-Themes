@@ -1,0 +1,53 @@
+{
+  "id": "supernova",
+  "name": "Supernova",
+  "version": "2026.12.1",
+  "description": "Minimal lines, soft glow, 17 colour presets – an exploding star in a faint nebula.",
+  "style": {
+    "glow_default": 50,
+    "transparency_default": 20,
+    "tasks_svg": "tasks.svg",
+    "frames": {
+      "radius": 12,
+      "line": 1.0
+    },
+    "controls": "glow",
+    "border": {
+      "padding": 18,
+      "radius_top": 10,
+      "radius_bottom": 8,
+      "title_height": 30,
+      "title_edge": 4,
+      "button_w": 34,
+      "button_h": 28
+    },
+    "folders": {
+      "shape": "wave",
+      "line": 2.9
+    },
+    "pointer": {
+      "style": "line",
+      "line": 2.0,
+      "contrast": "outside",
+      "contrast_colour": "match"
+    },
+    "startup": {
+      "layout": "watch"
+    },
+    "wallpaper": {
+      "kind": "shockwave",
+      "nebula": 0.55,
+      "bright_stars": 10
+    },
+    "sound": {
+      "recipe": "pulse",
+      "id": "supernova-pulse",
+      "name": "Supernova – Pulse"
+    }
+  },
+  "parts": {
+    "kit": {},
+    "kit-extras": {},
+    "kit-startup": {}
+  }
+}

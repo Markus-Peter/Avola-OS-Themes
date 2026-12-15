@@ -37,6 +37,12 @@ def build(spec, out, only=None, preview=False):
                     f.write_text(txt)
             n += 1
     print(f'[kit] {n} preset variants → {base}', flush=True)
+    # the colour-maker's own copy of the theme settings (used when the shell passes no theme folder) – generated
+    sty = S.GEN.parent / 'colour-maker' / 'styles' / spec['id']
+    shutil.rmtree(sty, ignore_errors=True); sty.mkdir(parents=True)
+    for f in ('theme.json', 'presets.json', json.loads((spec['_dir'] / 'theme.json').read_text())['style'].get('tasks_svg', '')):
+        if f and (spec['_dir'] / f).is_file():
+            shutil.copyfile(spec['_dir'] / f, sty / f)
     t = spec['id']
     ex = ids(spec, 'PRESET', 'MODE')
     record(spec, {

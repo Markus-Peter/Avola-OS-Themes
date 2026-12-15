@@ -1,0 +1,359 @@
+[
+ {
+  "id": "gladsheim",
+  "name": "Gladsheim",
+  "group": "colour",
+  "dark": {
+   "s": "#161B29",
+   "t": "#E3E9F5",
+   "l": "#323C55",
+   "a": "#4C6EF5",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#4C6EF5",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "ember",
+  "name": "Ember",
+  "group": "colour",
+  "dark": {
+   "s": "#1C1614",
+   "t": "#F5EBE6",
+   "l": "#3D322D",
+   "a": "#F97316",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#F97316",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "moss",
+  "name": "Moss",
+  "group": "colour",
+  "dark": {
+   "s": "#121A18",
+   "t": "#E4F1EC",
+   "l": "#2C3B36",
+   "a": "#22C55E",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#22C55E",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "glacier",
+  "name": "Glacier",
+  "group": "colour",
+  "dark": {
+   "s": "#0F172A",
+   "t": "#E2E8F0",
+   "l": "#2C3A52",
+   "a": "#38BDF8",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#38BDF8",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "bloodmoon",
+  "name": "Blood Moon",
+  "group": "colour",
+  "dark": {
+   "s": "#1A1420",
+   "t": "#F1E8F2",
+   "l": "#3A2D42",
+   "a": "#E11D48",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#E11D48",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "copper",
+  "name": "Copper",
+  "group": "colour",
+  "dark": {
+   "s": "#1C1814",
+   "t": "#F4ECE0",
+   "l": "#3C3228",
+   "a": "#F59E0B",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#F59E0B",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "group": "colour",
+  "dark": {
+   "s": "#11182A",
+   "t": "#E6ECF7",
+   "l": "#2D3550",
+   "a": "#2DD4BF",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#2DD4BF",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "gold",
+  "name": "Gold",
+  "group": "gold-silver",
+  "dark": {
+   "s": "#17171A",
+   "t": "#F2EFE6",
+   "l": "#34343A",
+   "a": "#E6C15A",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#E6C15A",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "silver",
+  "name": "Silver",
+  "group": "gold-silver",
+  "dark": {
+   "s": "#17181B",
+   "t": "#EEF1F5",
+   "l": "#33363D",
+   "a": "#C3CBD6",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#C3CBD6",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "neonblue",
+  "name": "Neon blue",
+  "group": "neon",
+  "dark": {
+   "s": "#18181A",
+   "t": "#EEEEF0",
+   "l": "#333338",
+   "a": "#00B3FF",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#00B3FF",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "neonyellow",
+  "name": "Neon yellow",
+  "group": "neon",
+  "dark": {
+   "s": "#18181A",
+   "t": "#EEEEF0",
+   "l": "#333338",
+   "a": "#F5FF3B",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#F5FF3B",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "neongreen",
+  "name": "Neon green",
+  "group": "neon",
+  "dark": {
+   "s": "#18181A",
+   "t": "#EEEEF0",
+   "l": "#333338",
+   "a": "#39FF14",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#39FF14",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "neonmagenta",
+  "name": "Neon magenta",
+  "group": "neon",
+  "dark": {
+   "s": "#18181A",
+   "t": "#EEEEF0",
+   "l": "#333338",
+   "a": "#FF2BD6",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#FF2BD6",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "neonpurple",
+  "name": "Neon purple",
+  "group": "neon",
+  "dark": {
+   "s": "#18181A",
+   "t": "#EEEEF0",
+   "l": "#333338",
+   "a": "#B026FF",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#B026FF",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "grey",
+  "name": "Grey",
+  "group": "neutral",
+  "dark": {
+   "s": "#2C2C2E",
+   "t": "#ECECEC",
+   "l": "#4A4A4F",
+   "a": "#D4D4D8",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#D4D4D8",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "darkgrey",
+  "name": "Dark grey",
+  "group": "neutral",
+  "dark": {
+   "s": "#1F1F21",
+   "t": "#EDEDED",
+   "l": "#3A3A3E",
+   "a": "#FFFFFF",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#4A4E57",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ },
+ {
+  "id": "black",
+  "name": "Black",
+  "group": "neutral",
+  "dark": {
+   "s": "#121214",
+   "t": "#E9E9EC",
+   "l": "#2B2B30",
+   "a": "#E5383B",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#FFFFFF",
+   "t": "#191B21",
+   "l": "#D3D6DD",
+   "a": "#E5383B",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  }
+ }
+]

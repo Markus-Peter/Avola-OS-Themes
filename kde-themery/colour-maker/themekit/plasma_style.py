@@ -39,10 +39,11 @@ def line_svg():
                '<g id="vertical-line">' + rect(40, 0, 1, 32, cls='ColorScheme-Text', o=.16) + '</g>', 80, 40)
 
 
-def files(st, r, transparency=80, tasks_svg=None):
-    """transparency: 0 (solid) .. 100 (very see-through); default 80 -> about 80 % opaque bars."""
-    a_bar = max(.35, 1 - transparency / 100 * .25 - .0)
-    a_pop = max(.6, 1 - transparency / 100 * .08)
+def files(st, r, transparency=20, tasks_svg=None):
+    """transparency = see-through in % (0 solid … 100): bars and dock get 1 - t/100 opacity (at least .35),
+    pop-ups half as see-through (at least .6). Supernova's default 20 → bars 80 % opaque."""
+    a_bar = max(.35, 1 - transparency / 100)
+    a_pop = max(.6, 1 - transparency / 200)
     out = {
         'widgets/panel-background.svg': frame_svg(st, r, a_bar, 'all', HINTS['panel']),
         'dialogs/background.svg': frame_svg(st, r, a_pop, 'top', HINTS['dialog']),

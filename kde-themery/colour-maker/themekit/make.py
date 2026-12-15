@@ -12,6 +12,8 @@ def load_theme(theme_dir):
     d = Path(theme_dir)
     theme = json.loads((d / 'theme.json').read_text())
     presets = json.loads((d / 'presets.json').read_text())
+    if isinstance(presets, dict):
+        presets = presets.get('presets', [])
     return d, theme, presets
 
 
@@ -26,14 +28,15 @@ def ids(theme, preset_id, mode, own=False):
             'plasma': t, 'aurorae': f'{t}-{p}-{mode}', 'kvantum': f'{t}-{p}-{mode}', 'icons': f'{t}-folders'}
 
 
-def make(theme_dir, preset, mode='dark', glow=None, transparency=None, own=False):
-    """preset: an entry of presets.json (or an own preset: same shape, own=True)."""
+def make(theme_dir, preset, mode='dark', glow=None, transparency=None, own=False, names=None):
+    """preset: an entry of presets.json (or an own preset: same shape, own=True).
+    names: ids chosen by the caller (keys colours, plasma, aurorae, kvantum, icons) – they win over the defaults."""
     d, theme, _ = load_theme(theme_dir)
     st = theme.get('style', {})
     glow = st.get('glow_default', 50) if glow is None else glow
-    transparency = st.get('transparency_default', 80) if transparency is None else transparency
+    transparency = st.get('transparency_default', 20) if transparency is None else transparency
     r = roles(preset[mode], glow)
-    i = ids(theme, preset['id'], mode, own)
+    i = {**ids(theme, preset['id'], mode, own), **{k: v for k, v in (names or {}).items() if v}}
     name = f'{theme["name"]} – {preset["name"]} ({mode.title()})'
     tasks = (d / st['tasks_svg']).read_text() if st.get('tasks_svg') and (d / st['tasks_svg']).is_file() else None
     pl = plasma_style.files(st.get('frames', {}), r, transparency, tasks)
