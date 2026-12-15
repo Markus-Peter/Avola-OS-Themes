@@ -54,7 +54,8 @@ def sheet(d, tid, conf, out):
     label(q, 30, 14, 'Buttons: normal · hover · pressed · on · disabled', tx, 10, True)
     for i, st in enumerate(('normal', 'focused', 'pressed', 'toggled', 'disabled')):
         x = 30 + i * 140; k.frame(q, f'button-{st}', x, 44, 124, 34, 4)
-        centred(q, QRectF(x, 44, 124, 34), 'Open', tx if st != 'disabled' else col['disabled.text.color'])
+        centred(q, QRectF(x, 44, 124, 34), 'Open', col['disabled.text.color'] if st == 'disabled' else
+                col.get({'pressed': 'PanelButtonCommand/text.press.color', 'toggled': 'PanelButtonCommand/text.toggle.color'}.get(st, ''), tx))
     label(q, 30, 96, 'Text field: normal · focused', tx, 10, True)
     for i, st in enumerate(('normal', 'focused')):
         x = 30 + i * 260; k.frame(q, f'lineedit-{st}', x, 126, 240, 32, 4)

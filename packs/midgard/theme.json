@@ -1,0 +1,50 @@
+{
+  "id": "midgard",
+  "name": "Midgard",
+  "version": "2026.12.1",
+  "description": "Earth colours – moss, sand, clay, bark, fjord, heather, lichen, stone. Soft controls, rounded folders, hills under a low moon.",
+  "style": {
+    "glow_default": 20,
+    "transparency_default": 85,
+    "frames": {
+      "radius": 14,
+      "line": 1.0
+    },
+    "controls": "soft",
+    "border": {
+      "padding": 18,
+      "radius_top": 12,
+      "radius_bottom": 10,
+      "title_height": 30,
+      "title_edge": 4,
+      "button_w": 34,
+      "button_h": 28
+    },
+    "folders": {
+      "shape": "round",
+      "line": 2.6
+    },
+    "pointer": {
+      "style": "line",
+      "line": 2.0,
+      "contrast": "outside",
+      "contrast_colour": "match"
+    },
+    "startup": {
+      "layout": "watch"
+    },
+    "wallpaper": {
+      "kind": "hills"
+    },
+    "sound": {
+      "recipe": "marimba",
+      "id": "midgard-marimba",
+      "name": "Midgard – Marimba"
+    }
+  },
+  "parts": {
+    "kit": {},
+    "kit-extras": {},
+    "kit-startup": {}
+  }
+}

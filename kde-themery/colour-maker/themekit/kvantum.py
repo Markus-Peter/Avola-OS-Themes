@@ -242,9 +242,10 @@ def build_svg(style, r):
     return svg.text()
 
 
-def kvconfig(name, r, comment):
+def kvconfig(name, r, comment, style='glow'):
     sc = sc_from(r); acc = r['accent']; dark = not r['light']
     gtxt = sc['text']
+    ptxt = r['onAccent'] if style == 'soft' else gtxt          # text on a pressed / toggled button (soft = accent fill)
     return f"""[%General]
 author=Markus (KDE-Themery)
 comment={comment}
@@ -330,8 +331,8 @@ indicator.size=10
 indicator.element=arrow
 text.normal.color={gtxt}
 text.focus.color={gtxt}
-text.press.color={gtxt}
-text.toggle.color={gtxt}
+text.press.color={ptxt}
+text.toggle.color={ptxt}
 text.margin.top=3
 text.margin.bottom=3
 text.margin.left=6
@@ -618,5 +619,5 @@ text.bold=true
 
 def files(name, style, r):
     """-> {relative path: text} for one Kvantum theme folder named `name`."""
-    return {f'{name}/{name}.kvconfig': kvconfig(name, r, f'{name} – made with KDE-Themery'),
+    return {f'{name}/{name}.kvconfig': kvconfig(name, r, f'{name} – made with KDE-Themery', style),
             f'{name}/{name}.svg': build_svg(style, r)}

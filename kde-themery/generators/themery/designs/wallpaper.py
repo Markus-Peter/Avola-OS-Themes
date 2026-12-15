@@ -95,8 +95,55 @@ def draw(kind, surface, accent, light, nebula=0.0, bright=10, view=(0, 0, 1600, 
                   f'stroke-width="{2.2 if hi else 1.3}" opacity="{1 if hi else o:.2f}"{" stroke-dasharray=\"3 9\"" if i > 3 else ""}/>')
         g += (f'<circle cx="{cx}" cy="{cy}" r="9" fill="{core}" filter="url(#s)"/>'
               f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{acc if light else "#FFFFFF"}"/>')
+    elif kind == 'hills':
+        return _hills(surface, accent, light, view)
     else:
         raise ValueError(f'unknown wallpaper kind {kind!r}')
     x, y, w, h = view
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}">{defs}'
             f'<rect width="1600" height="900" fill="{bg}"/>{g}</svg>')
+
+
+def _ridge(rnd, base, amp, waves):
+    """A soft hill line across 1600 px: a sum of a few sines, as a closed path down to the bottom."""
+    ph = [rnd() * 6.28 for _ in waves]
+    pts = []
+    for i in range(0, 161):
+        x = i * 10
+        y = base + sum(a * amp * math.sin(x / 1600 * 6.28 * f + p) for (f, a), p in zip(waves, ph))
+        pts.append(f'{x},{y:.1f}')
+    return 'M0,900 L' + ' L'.join(pts) + ' L1600,900 Z'
+
+
+def _hills(surface, accent, light, view):
+    """Layered hills under a low sun (light) or moon (dark), mist between the layers. Calm and natural."""
+    rnd = Rnd(11)
+    if light:
+        top, horizon = surface, mix(surface, accent, .22)
+        far, near = mix(surface, accent, .30), mix(accent, '#2A2A26', .35)
+        sun, mist = mix(accent, '#FFFFFF', .25), '#FFFFFF'
+    else:
+        top, horizon = mix(surface, '#000000', .45), mix(surface, accent, .28)
+        far, near = mix(surface, accent, .30), mix(surface, '#000000', .35)
+        sun, mist = mix(accent, '#FFFFFF', .7), mix(accent, '#FFFFFF', .5)
+    g = (f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+         f'<stop offset=".62" stop-color="{horizon}"/><stop offset="1" stop-color="{horizon}"/></linearGradient>'
+         f'<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{sun}" stop-opacity=".55"/>'
+         f'<stop offset=".25" stop-color="{sun}" stop-opacity=".18"/><stop offset="1" stop-color="{sun}" stop-opacity="0"/></radialGradient>'
+         f'<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{mist}" stop-opacity="0"/>'
+         f'<stop offset=".5" stop-color="{mist}" stop-opacity="{.22 if light else .10}"/><stop offset="1" stop-color="{mist}" stop-opacity="0"/>'
+         '</linearGradient><filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter></defs>'
+         '<rect width="1600" height="900" fill="url(#sky)"/>')
+    if not light:
+        g += _stars(rnd, 90, '#FFFFFF', False).replace('opacity="', 'opacity=".6" data-o="')
+    g += f'<circle cx="1060" cy="360" r="420" fill="url(#sun)"/><circle cx="1060" cy="360" r="46" fill="{sun}" opacity="{.6 if light else .9}"/>'
+    layers = [(470, 60, ((1, .5), (2.3, .3), (5, .12))), (545, 55, ((1.4, .5), (3, .3), (7, .1))),
+              (620, 50, ((.8, .5), (2.7, .35), (6, .12))), (705, 45, ((1.2, .5), (3.6, .3), (8, .1))),
+              (790, 40, ((1.6, .5), (4, .3), (9, .1)))]
+    for i, (base, amp, waves) in enumerate(layers):
+        col = mix(far, near, i / (len(layers) - 1))
+        g += f'<path d="{_ridge(rnd, base, amp, waves)}" fill="{col}" filter="url(#soft)"/>'
+        if i < len(layers) - 1:
+            g += f'<rect x="0" y="{base - 70}" width="1600" height="200" fill="url(#mist)"/>'
+    x, y, w, h = view
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}">{g}</svg>')
