@@ -58,6 +58,8 @@ jobs:
           umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
           for f in out/*.gtheme.tar.gz; do ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$f"; done
           rm -f "$RUNNER_TEMP/key"
+          for f in out/*.gtheme.tar.gz; do   # the same check the image does – fails if the secret doesn't match keys/allowed_signers
+            ssh-keygen -Y verify -f keys/allowed_signers -I themes@gladsheim -n gladsheim-theme -s "$f.sig" < "$f"; done
 
       - name: Publish the theme release
         env:
@@ -80,4 +82,6 @@ jobs:
           umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
           ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$GITHUB_WORKSPACE/idx/index.json"
           rm -f "$RUNNER_TEMP/key"
+          ssh-keygen -Y verify -f "$GITHUB_WORKSPACE/keys/allowed_signers" -I themes@gladsheim -n gladsheim-theme \
+            -s "$GITHUB_WORKSPACE/idx/index.json.sig" < "$GITHUB_WORKSPACE/idx/index.json"
           gh release upload theme-index "$GITHUB_WORKSPACE/idx/index.json" "$GITHUB_WORKSPACE/idx/index.json.sig" --clobber
