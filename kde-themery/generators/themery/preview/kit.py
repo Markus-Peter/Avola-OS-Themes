@@ -30,7 +30,16 @@ def text(q, r, s, col, px, bold=False, align=Qt.AlignLeft | Qt.AlignVCenter):
     f = QFont('Inter'); f.setPixelSize(px); f.setBold(bold); q.setFont(f); q.setPen(QColor(col)); q.drawText(r, align, s)
 
 
-def desktop(pack, pid, mode, out):
+def _icon(path, size):
+    from PySide6.QtSvg import QSvgRenderer
+    if str(path).endswith('.svg'):
+        im = QImage(size, size, QImage.Format_ARGB32_Premultiplied); im.fill(0)
+        q = QPainter(im); q.setRenderHint(QPainter.Antialiasing); QSvgRenderer(str(path)).render(q); q.end(); return im
+    return QImage(str(path)).scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+
+
+def desktop(pack, pid, mode, out, apps=None):
+    """apps: icon files for the dock (the apps' own icons, as on the real desktop); None = folder icons."""
     pdir = S.ROOT / 'packs' / pack; build = S.ROOT / 'build' / pack
     theme = json.loads((pdir / 'theme.json').read_text())
     preset = next(p for p in json.loads((pdir / 'presets.json').read_text()) if p['id'] == pid)
@@ -50,10 +59,15 @@ def desktop(pack, pid, mode, out):
     text(q, QRectF(16, 0, 300, 34), theme['name'], r['text'], 13, True)
     text(q, QRectF(0, 0, W, 34), '22:44  ·  Tue 15 Dec', r['text'], 13, True, Qt.AlignCenter)
     icons = kit / 'icons' / i['icons'] / 'places'
-    n, cell = 9, 56; dw = n * cell + 28; dx = (W - dw) // 2; dy = H - 80
+    dock = [_icon(a, 40) for a in apps] if apps else [QImage(str(icons / '48' / f'{ic}.svg')) for ic, _ in FOLDERS]
+    n, cell = len(dock), 56; dw = n * cell + 28; dx = (W - dw) // 2; dy = H - 80
     panel.paint(q, dx, dy, dw, 66)
-    for k, (ic, _) in enumerate(FOLDERS):
-        q.drawImage(QRect(dx + 14 + k * cell + 8, dy + 13, 40, 40), QImage(str(icons / '48' / f'{ic}.svg')))
+    for k, ic in enumerate(dock):
+        q.drawImage(QRect(dx + 14 + k * cell + 8, dy + 13, 40, 40), ic)
+        if apps and k in (0, 1, 3):                     # running apps: a small accent mark, the active one (Files) wider
+            q.setPen(Qt.NoPen); c = QColor(r['accent']); q.setBrush(c)
+            w = 16 if k == 1 else 6
+            q.drawRoundedRect(QRectF(dx + 14 + k * cell + cell / 2 - w / 2, dy + 57, w, 3), 1.5, 1.5)
     dec = kit / 'aurorae' / i['aurorae']
     # file window (inactive), right
     fx, fy, fw, fh = 1010, 170, 500, 420
@@ -80,4 +94,4 @@ def desktop(pack, pid, mode, out):
 
 
 if __name__ == '__main__':
-    desktop(*sys.argv[1:5])
+    desktop(*sys.argv[1:5], apps=sys.argv[5:] or None)
