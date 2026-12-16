@@ -84,7 +84,7 @@
       "kind": "plasma-wallpaper-package",
       "per": "preset",
       "id": "midgard-hills-<preset>",
-      "about": "images/ = light, images_dark/ = dark (Plasma picks by colour scheme); 3840x2160 + 2560x1600 JPEG"
+      "about": "images/ = light, images_dark/ = dark (Plasma picks by colour scheme); baseline JPEG, 5120x2880, 3840x2160, 2560x1600, 3440x1440, 5120x1440, 1440x2560 – each screen shape framed on its own"
     },
     "sounds": {
       "kind": "freedesktop-sound-theme",

@@ -49,6 +49,11 @@ def _font(q, px, family='Inter', bold=False):
 def grub_txt(name, c):
     return f'''# {name} – KDE-Themery (style kit, layout "watch"). Generated: do not edit by hand.
 desktop-image: "background.jpg"
+# any screen size: the picture is scaled to cover the screen without stretching (the watch stays round and centred),
+# and the menu and hint are placed in % of the screen
+desktop-image-scale-method: "crop"
+desktop-image-h-align: "center"
+desktop-image-v-align: "center"
 desktop-color: "{c['desktop']}"
 title-text: ""
 message-font: "JetBrains Mono Regular 26"
@@ -62,8 +67,8 @@ terminal-border: "0"
 terminal-box: "terminal_box_*.jpg"
 
 + boot_menu {{
-  left = {G['left']}
-  top = {G['top']}
+  left = 50%-{G['width'] // 2}
+  top = {G['top'] * 100 / H:.0f}%
   width = {G['width']}
   height = {4 * (G['item_h'] + G['spacing'])}
   item_font = "Adwaita Sans Regular 36"
@@ -80,8 +85,8 @@ terminal-box: "terminal_box_*.jpg"
 + label {{
   id = "__timeout__"
   left = 0
-  top = {G['hint_top']}
-  width = 1920
+  top = {G['hint_top'] * 100 / H:.0f}%
+  width = 100%
   align = "center"
   color = "{c['dim']}"
   font = "JetBrains Mono Regular 26"
@@ -115,16 +120,26 @@ PW = 300            # watch size on the splash
 PLY_SCRIPT = r'''# {name} – KDE-Themery (style kit, layout "watch"). Generated: do not edit by hand.
 Window.SetBackgroundTopColor({bg});
 Window.SetBackgroundBottomColor({bg});
+# k: size against a 1080-line screen (the pictures are drawn at 2x, so f = k / 2 scales them)
+k = Window.GetHeight() / 1080;
+if (k < 0.6) k = 0.6;
+if (k > 2) k = 2;
+f = k / 2;
 cx = Window.GetX() + Window.GetWidth() / 2;
-cy = Window.GetY() + Window.GetHeight() / 2 - 40;
+cy = Window.GetY() + Window.GetHeight() / 2 - 40 * k;
 
-base_img = Image("watch.png");
+fun scaled(name) {{
+  img = Image(name);
+  return img.Scale(Math.Int(img.GetWidth() * f + 0.5), Math.Int(img.GetHeight() * f + 0.5));
+}}
+
+base_img = scaled("watch.png");
 base = Sprite(base_img);
 base.SetPosition(cx - base_img.GetWidth() / 2, cy - base_img.GetHeight() / 2, 5);
 
-label_img = Image("label.png");
+label_img = scaled("label.png");
 label = Sprite(label_img);
-label.SetPosition(cx - label_img.GetWidth() / 2, cy + {label_dy}, 5);
+label.SetPosition(cx - label_img.GetWidth() / 2, cy + {label_dy} * k, 5);
 
 {ticks}
 progress = 0;
@@ -144,7 +159,7 @@ Plymouth.SetRefreshFunction(refresh_cb);
 # disk password
 field_img = Image("field.png");
 field = Sprite(field_img); field.SetOpacity(0);
-field.SetPosition(cx - field_img.GetWidth() / 2, cy + {field_dy}, 20);
+field.SetPosition(cx - field_img.GetWidth() / 2, cy + {field_dy} * k, 20);
 dot_img = Image("dot.png");
 prompt = Sprite(); prompt.SetZ(20);
 for (i = 0; i < 32; i++) {{ dots[i] = Sprite(dot_img); dots[i].SetOpacity(0); dots[i].SetZ(21); }}
@@ -153,12 +168,12 @@ fun password_cb(text, bullets) {{
   field.SetOpacity(1);
   label.SetOpacity(0);
   prompt.SetImage(Image.Text(text, {text_rgb}));
-  prompt.SetPosition(cx - prompt.GetImage().GetWidth() / 2, cy + {field_dy} - 34, 20);
+  prompt.SetPosition(cx - prompt.GetImage().GetWidth() / 2, cy + {field_dy} * k - 34, 20);
   prompt.SetOpacity(1);
   n = bullets; if (n > 32) n = 32;
   x0 = cx - field_img.GetWidth() / 2 + 22;
   for (i = 0; i < 32; i++) {{
-    if (i < n) {{ dots[i].SetPosition(x0 + i * 16, cy + {field_dy} + field_img.GetHeight() / 2 - 5, 21); dots[i].SetOpacity(1); }}
+    if (i < n) {{ dots[i].SetPosition(x0 + i * 16, cy + {field_dy} * k + field_img.GetHeight() / 2 - 5, 21); dots[i].SetOpacity(1); }}
     else dots[i].SetOpacity(0);
   }}
 }}
@@ -180,16 +195,17 @@ def _transparent(w, h):
 
 def plymouth(tdir, tid, name, c, preview=None):
     tdir.mkdir(parents=True)
-    n = PW + 40; cx = cy = n / 2
-    im, q = _transparent(n, n); WT.paint(q, cx, cy, PW, c, lit=0); q.end(); A.save_png(im, tdir / 'watch.png')
+    # drawn at 2x; the script scales everything with the screen height (k = height / 1080, 0.6 … 2)
+    n = (PW + 40) * 2; cx = cy = n / 2
+    im, q = _transparent(n, n); WT.paint(q, cx, cy, PW * 2, c, lit=0); q.end(); A.save_png(im, tdir / 'watch.png')
     lines = []
     for i in range(60):                               # one lit tick per sprite, on the same canvas size (simple positions)
-        im, q = _transparent(n, n); WT.paint_tick(q, cx, cy, PW, i, c['accent'], glow=True); q.end()
+        im, q = _transparent(n, n); WT.paint_tick(q, cx, cy, PW * 2, i, c['accent'], glow=True); q.end()
         b = _bbox(im); crop = im.copy(*b); A.save_png(crop, tdir / f'tick-{i:02d}.png')
-        lines.append(f'tick[{i}] = Sprite(Image("tick-{i:02d}.png")); '
-                     f'tick[{i}].SetPosition(cx - {n / 2:g} + {b[0]}, cy - {n / 2:g} + {b[1]}, 6); tick[{i}].SetOpacity(0);')
-    im, q = _transparent(420, 40); _font(q, 20); q.setPen(QColor(c['dim']))
-    q.drawText(QRectF(0, 0, 420, 40), Qt.AlignCenter, 'Starting Gladsheim'); q.end(); A.save_png(im, tdir / 'label.png')
+        lines.append(f'tick[{i}] = Sprite(scaled("tick-{i:02d}.png")); '
+                     f'tick[{i}].SetPosition(cx + ({b[0] - n / 2:g}) * f, cy + ({b[1] - n / 2:g}) * f, 6); tick[{i}].SetOpacity(0);')
+    im, q = _transparent(840, 80); _font(q, 40); q.setPen(QColor(c['dim']))
+    q.drawText(QRectF(0, 0, 840, 80), Qt.AlignCenter, 'Starting Gladsheim'); q.end(); A.save_png(im, tdir / 'label.png')
     im, q = _transparent(560, 52); q.setPen(QColor(c['border'])); q.setBrush(QColor(c['field']))
     q.drawRoundedRect(QRectF(.5, .5, 559, 51), 8, 8); q.end(); A.save_png(im, tdir / 'field.png')
     im, q = _transparent(10, 10); q.setPen(Qt.NoPen); q.setBrush(QColor(c['accent'])); q.drawEllipse(QRectF(0, 0, 10, 10)); q.end()
@@ -258,7 +274,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 110
         Watch {
-            width: 420
+            width: Math.round(root.height * 0.39)     // 420 px on a 1080-line screen, scales with the screen
             anchors.verticalCenter: parent.verticalCenter
             hands: true
             accent: root.accent; textColor: root.textColor; dimColor: root.dimColor; face: config.desktop
@@ -359,7 +375,7 @@ Item {
         anchors.centerIn: parent
         spacing: 22
         Watch {
-            width: 460
+            width: Math.round(root.height * 0.42)     // 460 px at 1080 lines
             anchors.horizontalCenter: parent.horizontalCenter
             hands: true
             accent: root.accent; textColor: root.textColor; dimColor: root.dimColor; face: PlasmaCore.Theme.backgroundColor
@@ -408,7 +424,7 @@ Rectangle {
     onTargetChanged: lit = target
 
     Watch {
-        width: 320
+        width: Math.round(root.height * 0.30)         // 320 px at 1080 lines
         anchors.centerIn: parent
         lit: root.lit
         accent: PlasmaCore.Theme.highlightColor
