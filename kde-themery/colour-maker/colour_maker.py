@@ -4,7 +4,7 @@
   python3 -I colour_maker.py --input job.json --out ~/.local/share [--theme-dir DIR]
 
 job.json: {"theme", "preset", "name", "own", "slug", "from", "mode", "colours": {s,t,l,a,w,e}, "glow", "transparency",
-           "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir"}
+           "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
 Writes color-schemes/, aurorae/themes/, Kvantum/, plasma/desktoptheme/, icons/ (folder icons, accent baked) under --out
 and prints one JSON line: ids, "icons", "wallpaper" (absolute path of the pre-made picture of the "from" preset, if
 installed) and "roles". Standard library only; works with -I (adds its own folder to the path)."""
@@ -35,19 +35,28 @@ def find_theme(job, arg):
     raise SystemExit(f'colour-maker: no theme.json/presets.json for theme {job["theme"]!r}')
 
 
-def find_wallpaper(theme, theme_dir, frm, mode, out):
+def find_wallpaper(theme, theme_dir, frm, mode, out, screen=None):
+    """(picture, package folder) of the "from" preset's wallpaper, or (None, None).
+    The package holds one picture per screen shape; the picture returned is the one closest to `screen`
+    ([w, h], default 16:9), largest first. Setting the whole package lets Plasma pick per screen."""
     kind = theme.get('style', {}).get('wallpaper', {}).get('kind')
     if not kind:
-        return None
+        return None, None
     pkg = f'{theme["id"]}-{kind}-{frm}'
     sub = 'images_dark' if mode == 'dark' else 'images'
+    want = (screen[0] / screen[1]) if screen and len(screen) == 2 and screen[1] else 16 / 9
     for base in (Path(out) / 'wallpapers', Path(theme_dir) / 'wallpapers', Path('/usr/share/wallpapers')):
         d = base / pkg / 'contents' / sub
-        if d.is_dir():
-            pics = sorted(d.glob('*.jpg'), key=lambda p: -int(p.stem.split('x')[0]) if 'x' in p.stem else 0)
-            if pics:
-                return str(pics[0].resolve())
-    return None
+        pics = []
+        for p in d.glob('*.jpg') if d.is_dir() else ():
+            try:
+                w, h = map(int, p.stem.split('x'))
+            except ValueError:
+                continue
+            pics.append((abs(w / h - want), -w, p))
+        if pics:
+            return str(sorted(pics)[0][2].resolve()), str((base / pkg).resolve())
+    return None, None
 
 
 def main(argv=None):
@@ -87,9 +96,9 @@ def main(argv=None):
         res = {'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
                'kvantum_dir': str(dest['kvantum'] / i['kvantum']), 'icons': i['icons'],
                'roles': {k: (r['glowColour'] if k == 'glow' else r[k]) for k in ROLE_KEYS}}
-        w = find_wallpaper(theme, td, frm, mode, out)
+        w, wp = find_wallpaper(theme, td, frm, mode, out, job.get('screen'))
         if w:
-            res['wallpaper'] = w
+            res['wallpaper'] = w; res['wallpaper_package'] = wp
         print(json.dumps(res))
         return 0
     except SystemExit:
