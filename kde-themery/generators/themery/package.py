@@ -111,7 +111,7 @@ def build(pack, version=None, out=None):
             'features': features,
             'requires_features': ['presets', 'colour-maker'],
             'controls': theme.get('controls', ['presets', 'mode', 'glow', 'transparency', 'unlock']),
-            'requires': {'engine': '>=1', 'plasma': '>=6.0', 'colour_maker': f'>={themekit.__version__}'},
+            'requires': {'engine': '>=1', 'plasma': '>=6.0', 'colour_maker': '>=' + str(theme.get('colour_maker_min', '1'))},
             'parts': parts, 'system_parts': system, 'image_only': image_only,
             'presets': len(presets), 'default_preset': presets[0]['id'],
             'extras': [],

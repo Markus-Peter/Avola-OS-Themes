@@ -1,7 +1,7 @@
 {
   "id": "midgard",
   "name": "Midgard",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "Earth colours – moss, sand, clay, bark, fjord, heather, lichen, stone. Soft controls, rounded folders, hills under a low moon.",
   "style": {
     "glow_default": 20,
@@ -40,11 +40,22 @@
       "recipe": "marimba",
       "id": "midgard-marimba",
       "name": "Midgard – Marimba"
-    }
+    },
+    "panels_default": 15
   },
   "parts": {
     "kit": {},
     "kit-extras": {},
     "kit-startup": {}
-  }
+  },
+  "controls": [
+    "presets",
+    "mode",
+    "glow",
+    "transparency",
+    "panels",
+    "buttons",
+    "unlock"
+  ],
+  "colour_maker_min": "1"
 }

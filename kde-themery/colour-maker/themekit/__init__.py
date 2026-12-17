@@ -5,4 +5,4 @@ Standard library only, so the Gladsheim engine can run it on a user's machine. G
 text files: the KDE colour scheme, the Plasma style, the window border (Aurorae), the app controls (Kvantum) and the
 folder icons. The build-time generators call the same code for every preset, so one code path serves both.
 """
-__version__ = "1"
+__version__ = "2"   # 2: job key "panels" (bar & dock see-through, no minimum)

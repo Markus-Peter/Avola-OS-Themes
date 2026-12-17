@@ -1,4 +1,4 @@
-"""One call for everything a preset bakes: make(theme_dir, preset, mode, glow, transparency) -> {area: {path: text}}.
+"""One call for everything a preset bakes: make(theme_dir, preset, mode, glow, transparency, …, panels) -> {area: {path: text}}.
 Areas: 'color-schemes', 'plasma', 'aurorae', 'kvantum', 'icons' – the caller decides where they go."""
 import json
 import re
@@ -28,18 +28,19 @@ def ids(theme, preset_id, mode, own=False):
             'plasma': t, 'aurorae': f'{t}-{p}-{mode}', 'kvantum': f'{t}-{p}-{mode}', 'icons': f'{t}-folders'}
 
 
-def make(theme_dir, preset, mode='dark', glow=None, transparency=None, own=False, names=None):
+def make(theme_dir, preset, mode='dark', glow=None, transparency=None, own=False, names=None, panels=None):
     """preset: an entry of presets.json (or an own preset: same shape, own=True).
     names: ids chosen by the caller (keys colours, plasma, aurorae, kvantum, icons) – they win over the defaults."""
     d, theme, _ = load_theme(theme_dir)
     st = theme.get('style', {})
     glow = st.get('glow_default', 50) if glow is None else glow
     transparency = st.get('transparency_default', 20) if transparency is None else transparency
+    panels = st.get('panels_default') if panels is None else panels      # None → bars follow transparency (v1 rule)
     r = roles(preset[mode], glow)
     i = {**ids(theme, preset['id'], mode, own), **{k: v for k, v in (names or {}).items() if v}}
     name = f'{theme["name"]} – {preset["name"]} ({mode.title()})'
     tasks = (d / st['tasks_svg']).read_text() if st.get('tasks_svg') and (d / st['tasks_svg']).is_file() else None
-    pl = plasma_style.files(st.get('frames', {}), r, transparency, tasks)
+    pl = plasma_style.files(st.get('frames', {}), r, transparency, tasks, panels)
     pl['metadata.json'] = plasma_style.metadata(i['plasma'], theme['name'])
     out = {
         'color-schemes': {f'{i["colours"]}.colors': kde_colors.scheme(name, r)},

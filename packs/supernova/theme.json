@@ -1,7 +1,7 @@
 {
   "id": "supernova",
   "name": "Supernova",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": "Minimal lines, soft glow, 17 colour presets – an exploding star in a faint nebula.",
   "style": {
     "glow_default": 50,
@@ -43,11 +43,22 @@
       "recipe": "pulse",
       "id": "supernova-pulse",
       "name": "Supernova – Pulse"
-    }
+    },
+    "panels_default": 20
   },
   "parts": {
     "kit": {},
     "kit-extras": {},
     "kit-startup": {}
-  }
+  },
+  "controls": [
+    "presets",
+    "mode",
+    "glow",
+    "transparency",
+    "panels",
+    "buttons",
+    "unlock"
+  ],
+  "colour_maker_min": "1"
 }

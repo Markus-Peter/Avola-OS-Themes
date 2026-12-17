@@ -23,12 +23,14 @@ def _glow_layers(r, where, strength_scale=1.0):
     return [(kind, at, t, dict(**cls, o=min(1, o * k))) for at, t, o in bands]
 
 
-def frame_svg(st, r, alpha, glow_where, hint, edge=True):
+def frame_svg(st, r, alpha, glow_where, hint, edge=True, fade=1.0):
+    """fade (0 … 1): outline and glow strength – the panels' see-through fades them with the background."""
     R, B = st.get('radius', 12), max(st.get('radius', 12), 14)
     layers = [('fill', dict(cls='ColorScheme-Background', o=alpha))]
-    if edge:
-        layers.append(('band', .5, st.get('line', 1.0), dict(cls='ColorScheme-Text', o=.16)))
-    layers += _glow_layers(r, glow_where)
+    if edge and fade > 0:
+        layers.append(('band', .5, st.get('line', 1.0), dict(cls='ColorScheme-Text', o=.16 * fade)))
+    if fade > 0:
+        layers += _glow_layers(r, glow_where, fade)
     parts = frame(R, B, layers)
     parts += hints(B * 2 + 24 + 3 * 20 + 10, hint)
     return doc('\n'.join(parts), 200, 220)
@@ -39,13 +41,20 @@ def line_svg():
                '<g id="vertical-line">' + rect(40, 0, 1, 32, cls='ColorScheme-Text', o=.16) + '</g>', 80, 40)
 
 
-def files(st, r, transparency=20, tasks_svg=None):
-    """transparency = see-through in % (0 solid … 100): bars and dock get 1 - t/100 opacity (at least .35),
-    pop-ups half as see-through (at least .6). Supernova's default 20 → bars 80 % opaque."""
-    a_bar = max(.35, 1 - transparency / 100)
+def files(st, r, transparency=20, tasks_svg=None, panels=None):
+    """transparency = see-through of pop-ups, menus and cards in % (0 solid … 100): 1 - t/200 opacity (at least .6).
+    panels = see-through of the top bar and the dock in % (0 … 100, no minimum: 100 = no background at all; the
+    outline and the glow fade with it). panels=None → the old rule: bars follow transparency (at least .35).
+    widgets/ is what Plasma uses for Translucent panels; solid/widgets/panel-background.svg (fully opaque) for Opaque."""
+    if panels is None:
+        a_bar, fade = max(.35, 1 - transparency / 100), 1.0
+    else:
+        p = min(100, max(0, panels))
+        a_bar = fade = 1 - p / 100
     a_pop = max(.6, 1 - transparency / 200)
     out = {
-        'widgets/panel-background.svg': frame_svg(st, r, a_bar, 'all', HINTS['panel']),
+        'widgets/panel-background.svg': frame_svg(st, r, a_bar, 'all', HINTS['panel'], fade=fade),
+        'solid/widgets/panel-background.svg': frame_svg(st, r, 1.0, 'all', HINTS['panel']),
         'dialogs/background.svg': frame_svg(st, r, a_pop, 'top', HINTS['dialog']),
         'widgets/background.svg': frame_svg(st, r, a_pop, None, HINTS['dialog']),
         'widgets/tooltip.svg': frame_svg(st, r, 1.0, None, HINTS['tooltip']),

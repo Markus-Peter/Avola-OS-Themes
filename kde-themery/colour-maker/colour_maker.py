@@ -4,7 +4,7 @@
   python3 -I colour_maker.py --input job.json --out ~/.local/share [--theme-dir DIR]
 
 job.json: {"theme", "preset", "name", "own", "slug", "from", "mode", "colours": {s,t,l,a,w,e}, "glow", "transparency",
-           "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
+           optional "panels" (0..100, bar & dock see-through – colour-maker 2), "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
 Writes color-schemes/, aurorae/themes/, Kvantum/, plasma/desktoptheme/, icons/ (folder icons, accent baked) under --out
 and prints one JSON line: ids, "icons", "wallpaper" (absolute path of the pre-made picture of the "from" preset, if
 installed) and "roles". Standard library only; works with -I (adds its own folder to the path)."""
@@ -18,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import themekit  # noqa: E402
 from themekit.make import load_theme, make  # noqa: E402
 
 ROLE_KEYS = ('desktop', 'bar', 'card', 'window', 'field', 'text', 'dim', 'border', 'hairline', 'accent', 'glow', 'onAccent',
@@ -82,7 +83,8 @@ def main(argv=None):
         ids = job.get('ids') or {}
         names = {'colours': ids.get('colorscheme'), 'plasma': ids.get('plasma'), 'aurorae': ids.get('aurorae'),
                  'kvantum': ids.get('kvantum'), 'icons': ids.get('icons')}
-        files, i, r = make(td, preset, mode, job.get('glow'), job.get('transparency'), bool(job.get('own')), names)
+        files, i, r = make(td, preset, mode, job.get('glow'), job.get('transparency'), bool(job.get('own')), names,
+                          job.get('panels'))
         out = Path(os.path.expanduser(a.out))
         dest = {'color-schemes': out / 'color-schemes', 'plasma': out / 'plasma' / 'desktoptheme',
                 'aurorae': out / 'aurorae' / 'themes', 'kvantum': out / 'Kvantum', 'icons': out / 'icons'}
@@ -93,7 +95,7 @@ def main(argv=None):
                 shutil.rmtree(dest[area] / top, ignore_errors=True)
             for rel, txt in fs.items():
                 f = dest[area] / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(txt)
-        res = {'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
+        res = {'version': themekit.__version__, 'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
                'kvantum_dir': str(dest['kvantum'] / i['kvantum']), 'icons': i['icons'],
                'roles': {k: (r['glowColour'] if k == 'glow' else r[k]) for k in ROLE_KEYS}}
         w, wp = find_wallpaper(theme, td, frm, mode, out, job.get('screen'))
