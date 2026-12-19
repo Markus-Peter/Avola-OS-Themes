@@ -108,6 +108,11 @@ def main():
         icon = (f'<rect x="0" y="0" width="128" height="128" rx="28" fill="{sq}"/>'
                 f'<g transform="translate(64 64) scale(1.2) translate(-50 -53)">' + DOOR.format(**c) + '</g>')
         (OUT / f'avola-icon-{mode}.svg').write_text(svg((0, 0, 128, 128), icon, 'Avola OS'))
+    # Secure Boot boot menu: GRUB may load no font file there, so its fixed text is a picture (Inter, as paths)
+    hint = 'Up/Down to choose  ·  Enter to start'
+    hd, hb, _ = glyphs(inter, hint, 16, base=16)
+    (OUT / 'grub-sb-hint.svg').write_text(svg((hb[0] - 2, hb[1] - 2, hb[2] - hb[0] + 4, hb[3] - hb[1] + 4),
+                                              f'<path d="{hd}" fill="#6B6E76"/>', hint))
     print(f'wrote {OUT.relative_to(ROOT)}/')
 
 

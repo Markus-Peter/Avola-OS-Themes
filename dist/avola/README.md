@@ -8,7 +8,7 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `logo/*.svg` | `/usr/share/avola/logo/` | Logo, logo + tagline, mark (Doorway) and app icon; dark and light |
 | `logo/hicolor/` | `/usr/share/icons/hicolor/` | `avola-os.png` app icon, 16–512 px |
 | `logo/png/` | `/usr/share/avola/logo/` | Logo PNGs for About pages (48 px and 96 px tall) |
-| `grub/avola/` | `/usr/share/grub/themes/avola/` (+ `GRUB_THEME`) | Boot menu, layout A |
+| `grub/avola/` | `/usr/share/grub/themes/avola/` (+ `GRUB_THEME`) | Boot menu, layout A; `theme-sb.txt` + `logo-sb.jpg` + `hint-sb.jpg` = the Secure Boot version (built-in font, 1024×768) |
 | `plymouth/avola/` | `/usr/share/plymouth/themes/avola/` | Boot splash, layout A (`plymouth-set-default-theme avola`) |
 | `sddm/avola/` | `/usr/share/sddm/themes/avola/` | Login, layout A (`[Theme] Current=avola`) |
 | `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
