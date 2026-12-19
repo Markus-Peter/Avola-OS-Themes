@@ -1,0 +1,16 @@
+{
+ "KPackageStructure": "Plasma/LookAndFeel",
+ "KPlugin": {
+  "Id": "avola-afterlogin",
+  "Name": "Avola OS \u2013 splash after login",
+  "Description": "Avola OS splash after login: the logo and a gold line, like the boot splash",
+  "Authors": [
+   {
+    "Name": "Markus-Peter"
+   }
+  ],
+  "License": "MIT",
+  "Version": "1.0"
+ },
+ "X-Plasma-APIMinimum": "6.0"
+}

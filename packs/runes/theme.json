@@ -324,22 +324,6 @@
         "name": "Runes – Login (granite slab, carved logo)"
       }
     },
-    "lock": {
-      "about": "Lock screen. A look-and-feel package that follows the theme colour at run time (one package per level serves every palette). Setting: settings spec A3.",
-      "default": "std1",
-      "std1": {
-        "id": "runes-lock-std1",
-        "name": "Runes – Lock screen (big clock, plain)"
-      },
-      "std2": {
-        "id": "runes-lock-std2",
-        "name": "Runes – Lock screen (smooth card, accent clock)"
-      },
-      "runes": {
-        "id": "runes-lock-runes",
-        "name": "Runes – Lock screen (granite card, carved logo)"
-      }
-    },
     "splash": {
       "about": "Splash after login. A look-and-feel package that follows the theme colour at run time. Setting: settings spec A3.",
       "default": "std2",

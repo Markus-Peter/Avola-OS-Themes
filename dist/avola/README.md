@@ -12,6 +12,7 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `plymouth/avola/` | `/usr/share/plymouth/themes/avola/` | Boot splash, layout A (`plymouth-set-default-theme avola`) |
 | `sddm/avola/` | `/usr/share/sddm/themes/avola/` | Login, layout A (`[Theme] Current=avola`) |
 | `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
+| `lookandfeel/avola-afterlogin/` | `/usr/share/plasma/look-and-feel/avola-afterlogin/` | Splash after login (`ksplashrc` `[KSplash] Theme=avola-afterlogin`) |
 | `image-wallpapers` | `/usr/share/avola/image-wallpapers` | their order for the shell's ◀ ▶ arrows |
 
 Boot menu fonts: GRUB needs these as `.pf2` in the theme folder or `/boot/grub2/fonts/`

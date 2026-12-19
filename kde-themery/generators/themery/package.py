@@ -5,7 +5,7 @@
   python3 -m themery.package verify <package> …                         (the engine's checks after the signature)
 
 Contract: project doc claude/theme-downloads-handover.md. Style-kit themes (Supernova, Midgard) only for now; the
-package holds pictures, colours and settings – never program code (QML only in lock/ and splash/ packages, as before).
+package holds pictures, colours and settings – never program code (QML only in splash/ and sddm/ packages; no lock screens since Plasma 6.1).
 The colour-maker that bakes the colours lives in the image (/usr/share/avola/colour-maker), not in the package.
 Signing is not done here: the release workflow signs <file> → <file>.sig and index.json → index.json.sig."""
 import argparse

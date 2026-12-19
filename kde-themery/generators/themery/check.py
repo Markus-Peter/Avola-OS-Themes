@@ -95,14 +95,14 @@ def run(pack):
     rec('Colour contrast, every preset × mode', len(presets) * 2, bad, ', '.join(f'{k} ≥ {v:.1f}' for k, v in worst.items()))
     # QML
     shot = Path(__file__).resolve().parent / 'preview' / 'qmlcheck.py'
-    q = [next(b.glob('sddm/*/Main.qml'), None), next(b.glob('lock/*/contents/lockscreen/LockScreen.qml'), None),
+    q = [next(b.glob('sddm/*/Main.qml'), None),
          next(b.glob('splash/*/contents/splash/Splash.qml'), None)]
     bad = []
     for f in [x for x in q if x]:
         p = subprocess.run([sys.executable, str(shot), str(f)], capture_output=True, text=True, timeout=60)
         if p.returncode or 'ERR' in p.stdout:
             bad.append(f'{f.relative_to(b)}: {(p.stdout + p.stderr).strip()[:200]}')
-    rec('QML loads in Qt Quick (SDDM, lock, splash)', len([x for x in q if x]), bad, 'with stand-ins for sddm/userModel and PlasmaCore.Theme')
+    rec('QML loads in Qt Quick (SDDM, splash)', len([x for x in q if x]), bad, 'with stand-ins for sddm/userModel and PlasmaCore.Theme')
     (b / 'check.json').write_text(json.dumps(res, indent=1, ensure_ascii=False))
     for x in res:
         print(f"{'OK ' if not x['failed'] else 'BAD'} {x['check']}: {x['files']} checked, {x['failed']} failed {x['note']}")

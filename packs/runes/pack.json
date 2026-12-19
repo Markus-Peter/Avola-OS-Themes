@@ -433,22 +433,6 @@
         "name": "Runes – Login (granite slab, carved logo)"
       }
     },
-    "lock": {
-      "kind": "plasma-lookandfeel",
-      "per": "none",
-      "std1": {
-        "id": "runes-lock-std1",
-        "name": "Runes – Lock screen (big clock, plain)"
-      },
-      "std2": {
-        "id": "runes-lock-std2",
-        "name": "Runes – Lock screen (smooth card, accent clock)"
-      },
-      "runes": {
-        "id": "runes-lock-runes",
-        "name": "Runes – Lock screen (granite card, carved logo)"
-      }
-    },
     "splash": {
       "kind": "plasma-lookandfeel",
       "per": "none",

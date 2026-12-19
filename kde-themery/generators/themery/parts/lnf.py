@@ -1,4 +1,7 @@
-"""Part: lock screen and splash after login – a Plasma look-and-feel package that follows the theme colour.
+"""Part: splash after login (the lock-screen code below is kept only for reference: Plasma 6.1+ loads no lock screen
+from themes – KDE moved it into the shell package in April 2024; no part builds it any more).
+
+Was: lock screen and splash after login – a Plasma look-and-feel package that follows the theme colour.
 
 Levels (theme.json parts.lock / parts.splash):
   lock:   std1 big clock, plain field (default) · std2 smooth card, accent clock, glowing logo · runes granite card, carved logo

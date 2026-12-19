@@ -62,12 +62,6 @@
       "id": "midgard-login-<preset>",
       "mode": "dark only"
     },
-    "lock": {
-      "kind": "plasma-lookandfeel",
-      "per": "none",
-      "id": "midgard-lock",
-      "about": "follows the colour scheme; signal unlockRequested(password)"
-    },
     "splash": {
       "kind": "plasma-lookandfeel",
       "per": "none",

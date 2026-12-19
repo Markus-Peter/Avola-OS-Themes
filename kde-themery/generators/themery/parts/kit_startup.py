@@ -8,7 +8,6 @@ are dark only, as in Runes). After login the packages follow the running colour 
   plymouth/<theme>-splash-<preset>/  Plymouth script theme: the watch's ticks light up with the boot progress,
                                      "Starting Avola" below; disk-password prompt
   sddm/<theme>-login-<preset>/       SDDM theme (Qt 6 QML): the watch shows the time, user + password beside it
-  lock/<theme>-lock/                 Look-and-Feel lock screen: the watch with the time, the date, the password
   splash/<theme>-afterlogin/         Look-and-Feel splash: the ticks light up as Plasma starts
 """
 import json
@@ -353,63 +352,6 @@ def sddm(tdir, tid, name, c):
 
 # ------------------------------------------------------------------ Look-and-Feel: lock screen and splash after login
 
-LOCK_QML = r'''import QtQuick 2.15
-import QtQuick.Controls 2.15
-import org.kde.plasma.core as PlasmaCore
-
-// Lock screen – style kit, layout "watch". Follows the running colour scheme.
-Item {
-    id: root
-    anchors.fill: parent
-    readonly property color accent: PlasmaCore.Theme.highlightColor
-    readonly property color textColor: PlasmaCore.Theme.textColor
-    readonly property color dimColor: Qt.tint(PlasmaCore.Theme.textColor, Qt.rgba(PlasmaCore.Theme.backgroundColor.r,
-                                              PlasmaCore.Theme.backgroundColor.g, PlasmaCore.Theme.backgroundColor.b, 0.45))
-
-    // emitted on Enter – the lock screen's authenticator checks it (same contract as the Runes lock screen)
-    signal unlockRequested(string password)
-
-    Rectangle { anchors.fill: parent; color: PlasmaCore.Theme.backgroundColor; opacity: 0.35 }
-
-    Column {
-        anchors.centerIn: parent
-        spacing: 22
-        Watch {
-            width: Math.round(root.height * 0.42)     // 460 px at 1080 lines
-            anchors.horizontalCenter: parent.horizontalCenter
-            hands: true
-            accent: root.accent; textColor: root.textColor; dimColor: root.dimColor; face: PlasmaCore.Theme.backgroundColor
-        }
-        Text {
-            id: day
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: root.dimColor; font.pixelSize: 20
-            Timer { interval: 30000; running: true; repeat: true; triggeredOnStart: true
-                    onTriggered: day.text = Qt.formatDate(new Date(), "dddd, d MMMM") }
-        }
-        TextField {
-            id: password
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 340; height: 48
-            echoMode: TextInput.Password
-            placeholderText: "Password…"
-            placeholderTextColor: root.dimColor
-            color: root.textColor
-            font.pixelSize: 16; leftPadding: 16
-            focus: true
-            opacity: activeFocus || text.length ? 1 : 0.6
-            background: Rectangle {
-                radius: 8
-                color: Qt.rgba(PlasmaCore.Theme.backgroundColor.r, PlasmaCore.Theme.backgroundColor.g, PlasmaCore.Theme.backgroundColor.b, 0.85)
-                border.width: password.activeFocus ? 1.5 : 1
-                border.color: password.activeFocus ? root.accent : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.25)
-            }
-            onAccepted: { root.unlockRequested(text); text = ""; }
-        }
-    }
-}
-'''
-
 SPLASH_QML = r'''import QtQuick 2.15
 import org.kde.plasma.core as PlasmaCore
 
@@ -438,13 +380,13 @@ Rectangle {
 
 
 def lnf(tdir, pid, name, kind):
-    sub = 'lockscreen' if kind == 'lock' else 'splash'
+    sub = 'splash'
     (tdir / 'contents' / sub).mkdir(parents=True)
-    (tdir / 'contents' / sub / ('LockScreen.qml' if kind == 'lock' else 'Splash.qml')).write_text(LOCK_QML if kind == 'lock' else SPLASH_QML)
+    (tdir / 'contents' / sub / 'Splash.qml').write_text(SPLASH_QML)
     (tdir / 'contents' / sub / 'Watch.qml').write_text(WT.WATCH_QML)
     (tdir / 'metadata.json').write_text(json.dumps({
         'KPackageStructure': 'Plasma/LookAndFeel',
-        'KPlugin': {'Id': pid, 'Name': name, 'Description': f'{"Lock screen" if kind == "lock" else "Splash after login"} '
+        'KPlugin': {'Id': pid, 'Name': name, 'Description': 'Splash after login '
                     '(the watch) – KDE-Themery', 'Authors': [{'Name': 'Markus-Peter'}], 'License': 'MIT', 'Version': '0.1.0'},
         'X-Plasma-APIMinimum': '6.0'}, indent=4) + '\n')
 
@@ -474,16 +416,17 @@ def build(spec, out, only=None, preview=False):
                 plymouth(d, d.name, nm, c, pv / f'plymouth-{p["id"]}.png' if preview else None)
             else:
                 sddm(d, d.name, nm, c)
-    for kind, pid, nm in (('lock', f'{tid}-lock', f'{tn} lock screen'), ('splash', f'{tid}-afterlogin', f'{tn} splash')):
+    # no lock screen part: Plasma 6.1+ loads no lock screen from themes (KDE moved it into the shell package, April 2024) – the lock screen is KDE's own, in the theme's colours and wallpaper.
+    for kind, pid, nm in (('splash', f'{tid}-afterlogin', f'{tn} splash'),):
         d = out / kind / pid; shutil.rmtree(d, ignore_errors=True); lnf(d, pid, nm, kind)
-    print(f'[kit-startup] {len(presets)} presets × grub/plymouth/sddm + lock + splash in {time.time() - t0:.0f} s', flush=True)
+    print(f'[kit-startup] {len(presets)} presets × grub/plymouth/sddm + splash in {time.time() - t0:.0f} s', flush=True)
     path = spec['_dir'] / 'pack.json'; pj = json.loads(path.read_text())
-    pj.setdefault('parts', {}).update({
+    pj.setdefault('parts', {}).pop('lock', None)
+    pj['parts'].update({
         'grub': {'kind': 'grub-theme', 'per': 'preset', 'id': f'{tid}-grub-<preset>', 'mode': 'dark only',
                  'fonts': ['Adwaita Sans Regular 36', 'JetBrains Mono Regular 26']},
         'plymouth': {'kind': 'plymouth-script-theme', 'per': 'preset', 'id': f'{tid}-splash-<preset>', 'mode': 'dark only'},
         'sddm': {'kind': 'sddm-theme', 'per': 'preset', 'id': f'{tid}-login-<preset>', 'mode': 'dark only'},
-        'lock': {'kind': 'plasma-lookandfeel', 'per': 'none', 'id': f'{tid}-lock', 'about': 'follows the colour scheme; signal unlockRequested(password)'},
         'splash': {'kind': 'plasma-lookandfeel', 'per': 'none', 'id': f'{tid}-afterlogin', 'about': 'follows the colour scheme'},
     })
     path.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
