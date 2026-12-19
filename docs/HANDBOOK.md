@@ -301,3 +301,16 @@ The logo, boot menu, boot splash and default login belong to the **image**. Them
   - tagline: Quiet;
   - boot menu, boot splash and login: layout A;
   - wallpapers (`tools/avola_wallpapers.py`): Arches, Gold thread, Ripples, Folded light – dark + light, 5 screen shapes.
+
+---
+
+## 12. Glow – the same for every theme (colour-maker 3, Markus 19 Dec 2026)
+
+Every kit theme's panel glow is **light bleeding**, the same as Avola's own panels (shell `avola-glow`):
+- It is dense in the accent colour right at the panel's edge and thins out to nothing.
+- Its reach is `intensity` × 7.5 mm (45 px at scale 1).
+- `glow` < 0 gives the same falloff in black; 0 gives no glow.
+
+It is drawn as the panel frame's `shadow-*` pieces (`themekit/plasma_style.py` → `bleed()`), so it lies outside the panel. Pop-ups get a soft black shadow.
+
+Job keys: `glow`, `intensity` (default `style.intensity_default`, else 35) and `radius` (px; default: the style's own radius). Future themes get this automatically, because every theme's panel style comes from the colour-maker.

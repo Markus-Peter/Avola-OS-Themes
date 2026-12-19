@@ -4,7 +4,8 @@
   python3 -I colour_maker.py --input job.json --out ~/.local/share [--theme-dir DIR]
 
 job.json: {"theme", "preset", "name", "own", "slug", "from", "mode", "colours": {s,t,l,a,w,e}, "glow", "transparency",
-           optional "panels" (0..100, bar & dock see-through – colour-maker 2), "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
+           optional "panels" (0..100, bar & dock see-through – colour-maker 2), optional "intensity" (0..100, how far the
+           glow bleeds out, up to 7.5 mm) and "radius" (px, panel corners) – colour-maker 3, "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
 Writes color-schemes/, aurorae/themes/, Kvantum/, plasma/desktoptheme/, icons/ (folder icons, accent baked) under --out
 and prints one JSON line: ids, "icons", "wallpaper" (absolute path of the pre-made picture of the "from" preset, if
 installed) and "roles". Standard library only; works with -I (adds its own folder to the path)."""
@@ -92,7 +93,7 @@ def main(argv=None):
         names = {'colours': ids.get('colorscheme'), 'plasma': ids.get('plasma'), 'aurorae': ids.get('aurorae'),
                  'kvantum': ids.get('kvantum'), 'icons': ids.get('icons')}
         files, i, r = make(td, preset, mode, job.get('glow'), job.get('transparency'), bool(job.get('own')), names,
-                          job.get('panels'))
+                          job.get('panels'), job.get('intensity'), job.get('radius'))
         out = Path(os.path.expanduser(a.out))
         dest = {'color-schemes': out / 'color-schemes', 'plasma': out / 'plasma' / 'desktoptheme',
                 'aurorae': out / 'aurorae' / 'themes', 'kvantum': out / 'Kvantum', 'icons': out / 'icons'}
