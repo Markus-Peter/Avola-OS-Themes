@@ -11,6 +11,6 @@ Starhaven = planned Arch/Omarchy spin). Gladsheim was the KDE edition's old name
   a desktop *applies* them belongs in that desktop's repo
   (e.g. `Markus-Peter/Avola-OS-KDE-Shell` → `avola-theme`).
 - The Valhalla icon sets are not to be brought back; the look starts fresh.
-- Signing still uses namespace `gladsheim-theme` / identity `themes@gladsheim` until the image's
-  key line allows `avola-theme` (then switch the workflow and keys/README.md).
+- Signing: namespace `avola-theme`, identity `themes@avola` (image 45.20261219.4 and later; the key line
+  still allows the old `gladsheim-theme` for older files).
 - Working rules: explain before pushing, push only after Markus's OK.

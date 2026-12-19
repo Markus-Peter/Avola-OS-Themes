@@ -81,10 +81,10 @@ jobs:
           KEY: ${{ secrets.THEME_SIGNING_KEY }}
         run: |
           umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
-          for f in out/*.gtheme.tar.gz; do ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$f"; done
+          for f in out/*.gtheme.tar.gz; do ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n avola-theme "$f"; done
           rm -f "$RUNNER_TEMP/key"
           for f in out/*.gtheme.tar.gz; do   # the same check the image does – fails if the secret doesn't match keys/allowed_signers
-            ssh-keygen -Y verify -f keys/allowed_signers -I themes@gladsheim -n gladsheim-theme -s "$f.sig" < "$f"; done
+            ssh-keygen -Y verify -f keys/allowed_signers -I themes@avola -n avola-theme -s "$f.sig" < "$f"; done
 
       - name: Publish the theme release
         env:
@@ -92,7 +92,7 @@ jobs:
         run: |
           pkg=$(ls out/*.gtheme.tar.gz); name=$(basename "$pkg" .gtheme.tar.gz)
           gh release create "$name" out/"$name".* out/"$name"-card.webp --title "$name" \
-            --notes "Theme $name for Avola. Install it from the Settings applet (Themes → Download)."
+            --notes "Theme $name for Avola OS. Install it from the Settings applet (Themes → Download)."
 
       - name: Update and sign the theme list
         env:
@@ -105,8 +105,8 @@ jobs:
           python3 -m themery.package index "https://github.com/${GITHUB_REPOSITORY}/releases/download" \
             "$GITHUB_WORKSPACE"/out/*.gtheme.tar.gz --merge "$RUNNER_TEMP/index.json" --out "$GITHUB_WORKSPACE/idx"
           umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
-          ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n gladsheim-theme "$GITHUB_WORKSPACE/idx/index.json"
+          ssh-keygen -Y sign -f "$RUNNER_TEMP/key" -n avola-theme "$GITHUB_WORKSPACE/idx/index.json"
           rm -f "$RUNNER_TEMP/key"
-          ssh-keygen -Y verify -f "$GITHUB_WORKSPACE/keys/allowed_signers" -I themes@gladsheim -n gladsheim-theme \
+          ssh-keygen -Y verify -f "$GITHUB_WORKSPACE/keys/allowed_signers" -I themes@avola -n avola-theme \
             -s "$GITHUB_WORKSPACE/idx/index.json.sig" < "$GITHUB_WORKSPACE/idx/index.json"
           gh release upload theme-index "$GITHUB_WORKSPACE/idx/index.json" "$GITHUB_WORKSPACE/idx/index.json.sig" --clobber
