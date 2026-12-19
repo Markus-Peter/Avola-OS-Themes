@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Avola OS
+Description=Avola OS boot splash: the logo and a gold progress line
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/avola
+ScriptFile=/usr/share/plymouth/themes/avola/avola.script

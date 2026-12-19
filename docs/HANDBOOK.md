@@ -280,3 +280,23 @@ nine palettes – the accent colour comes from the halo of the Runes Plasma
 style shining through the cut. Section 6 stays the format for palette-coloured
 icon themes.
 
+
+---
+
+## 11. Avola OS start-up look – `branding/avola/` → `dist/avola/`
+
+The distro family is **Avola OS** ("A Vault Of Lovely Apps", renamed 19 Dec 2026; Gladsheim = the KDE edition).
+The logo, boot menu, boot splash and default login belong to the **image**. Themes can't change them, except the login.
+
+| Step | Command | Needs |
+|---|---|---|
+| Logo drawings (only when the logo changes) | `python3 tools/avola_logo.py --fonts <dir>` → `branding/avola/*.svg` | fontTools, Yellowtail + Inter fonts |
+| Everything for the image | `python3 tools/avola.py [--preview]` → `dist/avola/` | PySide6 (Qt 6 + QtSvg) |
+
+- `tools/generate.py` leaves `dist/avola/` alone, and its `--check` ignores it.
+- Run `tools/avola.py` by hand after changing `branding/avola/` or the script, and commit `dist/avola/` with it. Same input gives byte-identical output.
+- `dist/avola/README.md` says where each folder goes in the image, and which GRUB fonts the image must make.
+- The picks are recorded in the project doc `claude/avola-startup-and-logo.md`:
+  - logo: Doorway + Yellowtail "Avola" + Inter "OS", in gold;
+  - tagline: Quiet;
+  - boot menu, boot splash and login: layout A.

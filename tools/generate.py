@@ -14,6 +14,7 @@ Every palette has a dark and a light variant. For each one this writes:
 
 <Id> is the name without spaces + Dark/Light, e.g. GladsheimDark, GladsheimEmberLight.
 Only the standard library; same input → byte-identical output.
+dist/avola/ is not made here: tools/avola.py makes it (it needs Qt), and this script leaves it alone.
 """
 import json
 import sys
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAL = ROOT / "palettes"
 DIST = ROOT / "dist"
+OWN = lambda rel: not rel.startswith("avola/")    # dist/avola/ belongs to tools/avola.py
 
 
 # --- colour helpers ---------------------------------------------------------
@@ -226,7 +228,7 @@ def main():
     if "--check" in sys.argv:
         bad = [k for k, v in files.items() if not (DIST / k).is_file() or (DIST / k).read_text() != v]
         extra = [str(f.relative_to(DIST)) for f in DIST.rglob("*") if f.is_file()
-                 and str(f.relative_to(DIST)) not in files]
+                 and OWN(f.relative_to(DIST).as_posix()) and str(f.relative_to(DIST)) not in files]
         if bad or extra:
             print("dist/ is out of date – run: python3 tools/generate.py", file=sys.stderr)
             for k in bad + extra:
@@ -236,6 +238,9 @@ def main():
         return
     if DIST.exists():
         for f in sorted(DIST.rglob("*"), reverse=True):
+            rel = f.relative_to(DIST).as_posix()
+            if rel == "avola" or not OWN(rel):
+                continue
             f.unlink() if f.is_file() else f.rmdir()
     for k, v in files.items():
         (DIST / k).parent.mkdir(parents=True, exist_ok=True)
