@@ -1,4 +1,4 @@
-RUNES - STANDING-STONES WALLPAPER KIT (Gladsheim-KDE, Runes theme)
+RUNES - STANDING-STONES WALLPAPER KIT (Avola-KDE, Runes theme)
 ===================================================================
 
 What it makes

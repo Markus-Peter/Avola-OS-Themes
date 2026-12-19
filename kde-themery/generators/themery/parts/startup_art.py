@@ -26,7 +26,7 @@ GOLD = '#E8C35A'                  # pre-login gold (settings spec rule 3)
 GOLD_DARK = '#9A7414'             # gold on light backgrounds
 RUNES_OK = (0, 1, 2, 3, 4, 5, 6, 7)   # indices into RUNES below – see the rune list (no right-wing history)
 SCENE_STONES = S.ROOT / 'packs' / 'runes' / 'scenes' / 'standing-stones' / 'previews' / 'winter-2200-ink-watercolour.jpg'
-LOGO_SVG = (S.ROOT / 'branding' / 'gladsheim-logo-yggdrasil.svg').read_text()
+LOGO_SVG = (S.ROOT / 'branding' / 'yggdrasil-logo.svg').read_text()
 RUNE_NAMES = ('fehu', 'uruz', 'jera', 'ansuz', 'raido', 'kaunan', 'gebo', 'wunjo')
 
 # simple rune strokes in a unit box (x 0..1, y 0..1) – same drawings as the mock-ups
@@ -56,7 +56,7 @@ def mix(a, b, t):
                   round(a.blue() + (b.blue() - a.blue()) * t))
 
 
-def pal(slug='gladsheim', mode='dark'):
+def pal(slug='avola', mode='dark'):
     """Colours of the boot/login parts: the palette's own dark colours (the gold replaces the accent)."""
     return json.loads((S.ROOT / 'palettes' / f'{slug}.json').read_text())[mode]
 

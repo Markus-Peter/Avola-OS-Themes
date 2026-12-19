@@ -120,11 +120,11 @@ def sheets(spec, out):
         if not e or e.get('builtin'):
             continue
         if e['style'] == 'smooth':
-            for slug, m in (('gladsheim', 'dark'), ('gold', 'dark'), ('gladsheim', 'light'), ('moss', 'light')):
+            for slug, m in (('avola', 'dark'), ('gold', 'dark'), ('avola', 'light'), ('moss', 'light')):
                 jobs.append((out / 'plasma' / e['id'], pal(slug, m), wall[m], ic(m), f"{e['id']}-{slug}-{m}"))
         else:
             for m, ids in e['ids'].items():
-                jobs.append((out / 'plasma' / ids['id'], pal('gladsheim', m), wall[m], ic(m), f"{ids['id']}-gladsheim-{m}"))
+                jobs.append((out / 'plasma' / ids['id'], pal('avola', m), wall[m], ic(m), f"{ids['id']}-avola-{m}"))
     for d, p, w, icons, name in jobs:
         mock(d, p, w, icons, 'top', pdir / f'{name}.png')
         print(f"[plasma] preview {name}", flush=True)

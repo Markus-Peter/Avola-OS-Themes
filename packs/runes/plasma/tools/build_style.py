@@ -161,7 +161,7 @@ def build(out, strength, version='0.1.0'):
         open(f'{d}/widgets/line.svg', 'w').write(line_svg(dark))
         shutil.copy(TASKS_SVG, f'{d}/widgets/tasks.svg')
         json.dump({'KPlugin': {'Id': tid, 'Name': name,
-                   'Description': f'Granite stone with a carved, glowing border – part of the Runes theme for Gladsheim-KDE ({mode}). Everything not drawn here comes from Breeze.',
+                   'Description': f'Granite stone with a carved, glowing border – part of the Runes theme for Avola-KDE ({mode}). Everything not drawn here comes from Breeze.',
                    'Authors': [{'Name': 'Markus'}], 'Version': version, 'License': 'LicenseRef-TBD', 'Website': 'https://github.com/Markus-Peter/themes'},
                    'X-Plasma-API-Minimum-Version': '6.0'}, open(f'{d}/metadata.json', 'w'), indent=2)
         print(tid, sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs) // 1024, 'KB')

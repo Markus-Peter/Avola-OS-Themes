@@ -102,7 +102,7 @@ def sheets(spec, out):
         e = cfg.get(lv)
         if not e or e.get('builtin'):
             continue
-        for slug, m in (('gladsheim', 'dark'), ('gold', 'dark'), ('gladsheim', 'light'), ('moss', 'light')):
+        for slug, m in (('avola', 'dark'), ('gold', 'dark'), ('avola', 'light'), ('moss', 'light')):
             tid = e['id'].format(palette=slug, mode=m); d = out / 'kvantum' / tid
             if d.exists():
                 sheet(d, tid, None, pdir / f'{tid}.png'); print(f"[kvantum] preview {tid}", flush=True)

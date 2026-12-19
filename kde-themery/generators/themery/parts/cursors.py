@@ -246,7 +246,7 @@ def sheets(spec, out, grans):
         e = cfg.get(lv)
         if not e or e.get('builtin'):
             continue
-        for slug, m in (('gladsheim', 'dark'), ('gold', 'dark'), ('gladsheim', 'light'), ('moss', 'light')):
+        for slug, m in (('avola', 'dark'), ('gold', 'dark'), ('avola', 'light'), ('moss', 'light')):
             pal = json.loads((S.ROOT / 'palettes' / f'{slug}.json').read_text())[m]; dark = m == 'dark'
             if e['style'] == 'stone' and m not in grans:
                 grans[m] = DE.granite_pixmap(spec['parts']['plasma']['runes']['stone'][m], dark, 1.0)

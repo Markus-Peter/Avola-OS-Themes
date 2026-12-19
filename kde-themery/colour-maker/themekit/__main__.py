@@ -1,4 +1,4 @@
-"""themekit command line – what the Gladsheim engine calls.
+"""themekit command line – what the Avola engine calls.
 
   python3 -m themekit list  THEME_DIR
   python3 -m themekit apply THEME_DIR (--preset ID | --own FILE) [--mode dark|light] [--glow -100..100]

@@ -1,9 +1,9 @@
 {
  "slug": "bloodmoon",
  "title": "Blood Moon",
- "name": "Gladsheim Blood Moon",
+ "name": "Avola Blood Moon",
  "dark": {
-  "name": "Gladsheim Blood Moon Dark",
+  "name": "Avola Blood Moon Dark",
   "neutral_tint": "#7A6E80",
   "bg_color": "#1A1420",
   "primary_container_bg": "#2A2030",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Blood Moon Light",
+  "name": "Avola Blood Moon Light",
   "neutral_tint": "#8C8A90",
   "bg_color": "#FDEFF2",
   "primary_container_bg": "#FFFFFF",

@@ -219,7 +219,7 @@ METADATA = '''{{
     "KPlugin": {{
         "Id": "{id}",
         "Name": "{name}",
-        "Description": "Gladsheim lock screen and splash ({look}) – KDE-Themery",
+        "Description": "Avola lock screen and splash ({look}) – KDE-Themery",
         "Authors": [{{ "Name": "Markus-Peter" }}],
         "License": "MIT",
         "Version": "0.1.0"
@@ -303,7 +303,7 @@ def _preview(level, part="splash"):
         q.setPen(QPen(QColor('#5B6B8F'), 1.2)); q.drawRoundedRect(QRectF(A.W / 2 - 170, 560, 340, 46), 7, 7)
         q.end()
         return im
-    bg = QColor(A.pal('gladsheim', 'dark')['bg_color'])
+    bg = QColor(A.pal('avola', 'dark')['bg_color'])
     q.fillRect(im.rect(), bg)
     if level == 'runes':
         q.drawTiledPixmap(im.rect(), A.granite_pixmap(True))

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "status": "in progress",
   "requires": {
-    "gladsheim-kde": ">=0.1"
+    "avola-kde": ">=0.1"
   },
   "parts": {
     "icons": {
@@ -105,112 +105,112 @@
       },
       "schemes": [
         {
-          "palette": "gladsheim",
+          "palette": "avola",
           "mode": "dark",
-          "standard": "GladsheimDark",
-          "theme-text": "GladsheimDarkThemeText"
+          "standard": "AvolaDark",
+          "theme-text": "AvolaDarkThemeText"
         },
         {
-          "palette": "gladsheim",
+          "palette": "avola",
           "mode": "light",
-          "standard": "GladsheimLight",
-          "theme-text": "GladsheimLightThemeText"
+          "standard": "AvolaLight",
+          "theme-text": "AvolaLightThemeText"
         },
         {
           "palette": "aurora",
           "mode": "dark",
-          "standard": "GladsheimAuroraDark",
-          "theme-text": "GladsheimAuroraDarkThemeText"
+          "standard": "AvolaAuroraDark",
+          "theme-text": "AvolaAuroraDarkThemeText"
         },
         {
           "palette": "aurora",
           "mode": "light",
-          "standard": "GladsheimAuroraLight",
-          "theme-text": "GladsheimAuroraLightThemeText"
+          "standard": "AvolaAuroraLight",
+          "theme-text": "AvolaAuroraLightThemeText"
         },
         {
           "palette": "bloodmoon",
           "mode": "dark",
-          "standard": "GladsheimBloodMoonDark",
-          "theme-text": "GladsheimBloodMoonDarkThemeText"
+          "standard": "AvolaBloodMoonDark",
+          "theme-text": "AvolaBloodMoonDarkThemeText"
         },
         {
           "palette": "bloodmoon",
           "mode": "light",
-          "standard": "GladsheimBloodMoonLight",
-          "theme-text": "GladsheimBloodMoonLightThemeText"
+          "standard": "AvolaBloodMoonLight",
+          "theme-text": "AvolaBloodMoonLightThemeText"
         },
         {
           "palette": "copper",
           "mode": "dark",
-          "standard": "GladsheimCopperDark",
-          "theme-text": "GladsheimCopperDarkThemeText"
+          "standard": "AvolaCopperDark",
+          "theme-text": "AvolaCopperDarkThemeText"
         },
         {
           "palette": "copper",
           "mode": "light",
-          "standard": "GladsheimCopperLight",
-          "theme-text": "GladsheimCopperLightThemeText"
+          "standard": "AvolaCopperLight",
+          "theme-text": "AvolaCopperLightThemeText"
         },
         {
           "palette": "ember",
           "mode": "dark",
-          "standard": "GladsheimEmberDark",
-          "theme-text": "GladsheimEmberDarkThemeText"
+          "standard": "AvolaEmberDark",
+          "theme-text": "AvolaEmberDarkThemeText"
         },
         {
           "palette": "ember",
           "mode": "light",
-          "standard": "GladsheimEmberLight",
-          "theme-text": "GladsheimEmberLightThemeText"
+          "standard": "AvolaEmberLight",
+          "theme-text": "AvolaEmberLightThemeText"
         },
         {
           "palette": "glacier",
           "mode": "dark",
-          "standard": "GladsheimGlacierDark",
-          "theme-text": "GladsheimGlacierDarkThemeText"
+          "standard": "AvolaGlacierDark",
+          "theme-text": "AvolaGlacierDarkThemeText"
         },
         {
           "palette": "glacier",
           "mode": "light",
-          "standard": "GladsheimGlacierLight",
-          "theme-text": "GladsheimGlacierLightThemeText"
+          "standard": "AvolaGlacierLight",
+          "theme-text": "AvolaGlacierLightThemeText"
         },
         {
           "palette": "gold",
           "mode": "dark",
-          "standard": "GladsheimGoldDark",
-          "theme-text": "GladsheimGoldDarkThemeText"
+          "standard": "AvolaGoldDark",
+          "theme-text": "AvolaGoldDarkThemeText"
         },
         {
           "palette": "gold",
           "mode": "light",
-          "standard": "GladsheimGoldLight",
-          "theme-text": "GladsheimGoldLightThemeText"
+          "standard": "AvolaGoldLight",
+          "theme-text": "AvolaGoldLightThemeText"
         },
         {
           "palette": "moss",
           "mode": "dark",
-          "standard": "GladsheimMossDark",
-          "theme-text": "GladsheimMossDarkThemeText"
+          "standard": "AvolaMossDark",
+          "theme-text": "AvolaMossDarkThemeText"
         },
         {
           "palette": "moss",
           "mode": "light",
-          "standard": "GladsheimMossLight",
-          "theme-text": "GladsheimMossLightThemeText"
+          "standard": "AvolaMossLight",
+          "theme-text": "AvolaMossLightThemeText"
         },
         {
           "palette": "silver",
           "mode": "dark",
-          "standard": "GladsheimSilverDark",
-          "theme-text": "GladsheimSilverDarkThemeText"
+          "standard": "AvolaSilverDark",
+          "theme-text": "AvolaSilverDarkThemeText"
         },
         {
           "palette": "silver",
           "mode": "light",
-          "standard": "GladsheimSilverLight",
-          "theme-text": "GladsheimSilverLightThemeText"
+          "standard": "AvolaSilverLight",
+          "theme-text": "AvolaSilverLightThemeText"
         }
       ]
     },
@@ -227,48 +227,48 @@
         "per": "palette",
         "id_pattern": "runes-smooth-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-smooth-gladsheim-dark",
-          "GladsheimLight": "runes-smooth-gladsheim-light",
-          "GladsheimAuroraDark": "runes-smooth-aurora-dark",
-          "GladsheimAuroraLight": "runes-smooth-aurora-light",
-          "GladsheimBloodMoonDark": "runes-smooth-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-smooth-bloodmoon-light",
-          "GladsheimCopperDark": "runes-smooth-copper-dark",
-          "GladsheimCopperLight": "runes-smooth-copper-light",
-          "GladsheimEmberDark": "runes-smooth-ember-dark",
-          "GladsheimEmberLight": "runes-smooth-ember-light",
-          "GladsheimGlacierDark": "runes-smooth-glacier-dark",
-          "GladsheimGlacierLight": "runes-smooth-glacier-light",
-          "GladsheimGoldDark": "runes-smooth-gold-dark",
-          "GladsheimGoldLight": "runes-smooth-gold-light",
-          "GladsheimMossDark": "runes-smooth-moss-dark",
-          "GladsheimMossLight": "runes-smooth-moss-light",
-          "GladsheimSilverDark": "runes-smooth-silver-dark",
-          "GladsheimSilverLight": "runes-smooth-silver-light"
+          "AvolaDark": "runes-smooth-avola-dark",
+          "AvolaLight": "runes-smooth-avola-light",
+          "AvolaAuroraDark": "runes-smooth-aurora-dark",
+          "AvolaAuroraLight": "runes-smooth-aurora-light",
+          "AvolaBloodMoonDark": "runes-smooth-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-smooth-bloodmoon-light",
+          "AvolaCopperDark": "runes-smooth-copper-dark",
+          "AvolaCopperLight": "runes-smooth-copper-light",
+          "AvolaEmberDark": "runes-smooth-ember-dark",
+          "AvolaEmberLight": "runes-smooth-ember-light",
+          "AvolaGlacierDark": "runes-smooth-glacier-dark",
+          "AvolaGlacierLight": "runes-smooth-glacier-light",
+          "AvolaGoldDark": "runes-smooth-gold-dark",
+          "AvolaGoldLight": "runes-smooth-gold-light",
+          "AvolaMossDark": "runes-smooth-moss-dark",
+          "AvolaMossLight": "runes-smooth-moss-light",
+          "AvolaSilverDark": "runes-smooth-silver-dark",
+          "AvolaSilverLight": "runes-smooth-silver-light"
         }
       },
       "runes": {
         "per": "palette",
         "id_pattern": "runes-stone-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-stone-gladsheim-dark",
-          "GladsheimLight": "runes-stone-gladsheim-light",
-          "GladsheimAuroraDark": "runes-stone-aurora-dark",
-          "GladsheimAuroraLight": "runes-stone-aurora-light",
-          "GladsheimBloodMoonDark": "runes-stone-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-stone-bloodmoon-light",
-          "GladsheimCopperDark": "runes-stone-copper-dark",
-          "GladsheimCopperLight": "runes-stone-copper-light",
-          "GladsheimEmberDark": "runes-stone-ember-dark",
-          "GladsheimEmberLight": "runes-stone-ember-light",
-          "GladsheimGlacierDark": "runes-stone-glacier-dark",
-          "GladsheimGlacierLight": "runes-stone-glacier-light",
-          "GladsheimGoldDark": "runes-stone-gold-dark",
-          "GladsheimGoldLight": "runes-stone-gold-light",
-          "GladsheimMossDark": "runes-stone-moss-dark",
-          "GladsheimMossLight": "runes-stone-moss-light",
-          "GladsheimSilverDark": "runes-stone-silver-dark",
-          "GladsheimSilverLight": "runes-stone-silver-light"
+          "AvolaDark": "runes-stone-avola-dark",
+          "AvolaLight": "runes-stone-avola-light",
+          "AvolaAuroraDark": "runes-stone-aurora-dark",
+          "AvolaAuroraLight": "runes-stone-aurora-light",
+          "AvolaBloodMoonDark": "runes-stone-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-stone-bloodmoon-light",
+          "AvolaCopperDark": "runes-stone-copper-dark",
+          "AvolaCopperLight": "runes-stone-copper-light",
+          "AvolaEmberDark": "runes-stone-ember-dark",
+          "AvolaEmberLight": "runes-stone-ember-light",
+          "AvolaGlacierDark": "runes-stone-glacier-dark",
+          "AvolaGlacierLight": "runes-stone-glacier-light",
+          "AvolaGoldDark": "runes-stone-gold-dark",
+          "AvolaGoldLight": "runes-stone-gold-light",
+          "AvolaMossDark": "runes-stone-moss-dark",
+          "AvolaMossLight": "runes-stone-moss-light",
+          "AvolaSilverDark": "runes-stone-silver-dark",
+          "AvolaSilverLight": "runes-stone-silver-light"
         }
       }
     },
@@ -283,48 +283,48 @@
         "per": "palette",
         "id_pattern": "runes-smooth-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-smooth-gladsheim-dark",
-          "GladsheimLight": "runes-smooth-gladsheim-light",
-          "GladsheimAuroraDark": "runes-smooth-aurora-dark",
-          "GladsheimAuroraLight": "runes-smooth-aurora-light",
-          "GladsheimBloodMoonDark": "runes-smooth-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-smooth-bloodmoon-light",
-          "GladsheimCopperDark": "runes-smooth-copper-dark",
-          "GladsheimCopperLight": "runes-smooth-copper-light",
-          "GladsheimEmberDark": "runes-smooth-ember-dark",
-          "GladsheimEmberLight": "runes-smooth-ember-light",
-          "GladsheimGlacierDark": "runes-smooth-glacier-dark",
-          "GladsheimGlacierLight": "runes-smooth-glacier-light",
-          "GladsheimGoldDark": "runes-smooth-gold-dark",
-          "GladsheimGoldLight": "runes-smooth-gold-light",
-          "GladsheimMossDark": "runes-smooth-moss-dark",
-          "GladsheimMossLight": "runes-smooth-moss-light",
-          "GladsheimSilverDark": "runes-smooth-silver-dark",
-          "GladsheimSilverLight": "runes-smooth-silver-light"
+          "AvolaDark": "runes-smooth-avola-dark",
+          "AvolaLight": "runes-smooth-avola-light",
+          "AvolaAuroraDark": "runes-smooth-aurora-dark",
+          "AvolaAuroraLight": "runes-smooth-aurora-light",
+          "AvolaBloodMoonDark": "runes-smooth-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-smooth-bloodmoon-light",
+          "AvolaCopperDark": "runes-smooth-copper-dark",
+          "AvolaCopperLight": "runes-smooth-copper-light",
+          "AvolaEmberDark": "runes-smooth-ember-dark",
+          "AvolaEmberLight": "runes-smooth-ember-light",
+          "AvolaGlacierDark": "runes-smooth-glacier-dark",
+          "AvolaGlacierLight": "runes-smooth-glacier-light",
+          "AvolaGoldDark": "runes-smooth-gold-dark",
+          "AvolaGoldLight": "runes-smooth-gold-light",
+          "AvolaMossDark": "runes-smooth-moss-dark",
+          "AvolaMossLight": "runes-smooth-moss-light",
+          "AvolaSilverDark": "runes-smooth-silver-dark",
+          "AvolaSilverLight": "runes-smooth-silver-light"
         }
       },
       "runes": {
         "per": "palette",
         "id_pattern": "runes-stone-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-stone-gladsheim-dark",
-          "GladsheimLight": "runes-stone-gladsheim-light",
-          "GladsheimAuroraDark": "runes-stone-aurora-dark",
-          "GladsheimAuroraLight": "runes-stone-aurora-light",
-          "GladsheimBloodMoonDark": "runes-stone-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-stone-bloodmoon-light",
-          "GladsheimCopperDark": "runes-stone-copper-dark",
-          "GladsheimCopperLight": "runes-stone-copper-light",
-          "GladsheimEmberDark": "runes-stone-ember-dark",
-          "GladsheimEmberLight": "runes-stone-ember-light",
-          "GladsheimGlacierDark": "runes-stone-glacier-dark",
-          "GladsheimGlacierLight": "runes-stone-glacier-light",
-          "GladsheimGoldDark": "runes-stone-gold-dark",
-          "GladsheimGoldLight": "runes-stone-gold-light",
-          "GladsheimMossDark": "runes-stone-moss-dark",
-          "GladsheimMossLight": "runes-stone-moss-light",
-          "GladsheimSilverDark": "runes-stone-silver-dark",
-          "GladsheimSilverLight": "runes-stone-silver-light"
+          "AvolaDark": "runes-stone-avola-dark",
+          "AvolaLight": "runes-stone-avola-light",
+          "AvolaAuroraDark": "runes-stone-aurora-dark",
+          "AvolaAuroraLight": "runes-stone-aurora-light",
+          "AvolaBloodMoonDark": "runes-stone-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-stone-bloodmoon-light",
+          "AvolaCopperDark": "runes-stone-copper-dark",
+          "AvolaCopperLight": "runes-stone-copper-light",
+          "AvolaEmberDark": "runes-stone-ember-dark",
+          "AvolaEmberLight": "runes-stone-ember-light",
+          "AvolaGlacierDark": "runes-stone-glacier-dark",
+          "AvolaGlacierLight": "runes-stone-glacier-light",
+          "AvolaGoldDark": "runes-stone-gold-dark",
+          "AvolaGoldLight": "runes-stone-gold-light",
+          "AvolaMossDark": "runes-stone-moss-dark",
+          "AvolaMossLight": "runes-stone-moss-light",
+          "AvolaSilverDark": "runes-stone-silver-dark",
+          "AvolaSilverLight": "runes-stone-silver-light"
         }
       }
     },
@@ -340,48 +340,48 @@
         "per": "palette",
         "id_pattern": "runes-cursor-glow-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-cursor-glow-gladsheim-dark",
-          "GladsheimLight": "runes-cursor-glow-gladsheim-light",
-          "GladsheimAuroraDark": "runes-cursor-glow-aurora-dark",
-          "GladsheimAuroraLight": "runes-cursor-glow-aurora-light",
-          "GladsheimBloodMoonDark": "runes-cursor-glow-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-cursor-glow-bloodmoon-light",
-          "GladsheimCopperDark": "runes-cursor-glow-copper-dark",
-          "GladsheimCopperLight": "runes-cursor-glow-copper-light",
-          "GladsheimEmberDark": "runes-cursor-glow-ember-dark",
-          "GladsheimEmberLight": "runes-cursor-glow-ember-light",
-          "GladsheimGlacierDark": "runes-cursor-glow-glacier-dark",
-          "GladsheimGlacierLight": "runes-cursor-glow-glacier-light",
-          "GladsheimGoldDark": "runes-cursor-glow-gold-dark",
-          "GladsheimGoldLight": "runes-cursor-glow-gold-light",
-          "GladsheimMossDark": "runes-cursor-glow-moss-dark",
-          "GladsheimMossLight": "runes-cursor-glow-moss-light",
-          "GladsheimSilverDark": "runes-cursor-glow-silver-dark",
-          "GladsheimSilverLight": "runes-cursor-glow-silver-light"
+          "AvolaDark": "runes-cursor-glow-avola-dark",
+          "AvolaLight": "runes-cursor-glow-avola-light",
+          "AvolaAuroraDark": "runes-cursor-glow-aurora-dark",
+          "AvolaAuroraLight": "runes-cursor-glow-aurora-light",
+          "AvolaBloodMoonDark": "runes-cursor-glow-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-cursor-glow-bloodmoon-light",
+          "AvolaCopperDark": "runes-cursor-glow-copper-dark",
+          "AvolaCopperLight": "runes-cursor-glow-copper-light",
+          "AvolaEmberDark": "runes-cursor-glow-ember-dark",
+          "AvolaEmberLight": "runes-cursor-glow-ember-light",
+          "AvolaGlacierDark": "runes-cursor-glow-glacier-dark",
+          "AvolaGlacierLight": "runes-cursor-glow-glacier-light",
+          "AvolaGoldDark": "runes-cursor-glow-gold-dark",
+          "AvolaGoldLight": "runes-cursor-glow-gold-light",
+          "AvolaMossDark": "runes-cursor-glow-moss-dark",
+          "AvolaMossLight": "runes-cursor-glow-moss-light",
+          "AvolaSilverDark": "runes-cursor-glow-silver-dark",
+          "AvolaSilverLight": "runes-cursor-glow-silver-light"
         }
       },
       "runes": {
         "per": "palette",
         "id_pattern": "runes-cursor-stone-{palette}-{mode}",
         "ids": {
-          "GladsheimDark": "runes-cursor-stone-gladsheim-dark",
-          "GladsheimLight": "runes-cursor-stone-gladsheim-light",
-          "GladsheimAuroraDark": "runes-cursor-stone-aurora-dark",
-          "GladsheimAuroraLight": "runes-cursor-stone-aurora-light",
-          "GladsheimBloodMoonDark": "runes-cursor-stone-bloodmoon-dark",
-          "GladsheimBloodMoonLight": "runes-cursor-stone-bloodmoon-light",
-          "GladsheimCopperDark": "runes-cursor-stone-copper-dark",
-          "GladsheimCopperLight": "runes-cursor-stone-copper-light",
-          "GladsheimEmberDark": "runes-cursor-stone-ember-dark",
-          "GladsheimEmberLight": "runes-cursor-stone-ember-light",
-          "GladsheimGlacierDark": "runes-cursor-stone-glacier-dark",
-          "GladsheimGlacierLight": "runes-cursor-stone-glacier-light",
-          "GladsheimGoldDark": "runes-cursor-stone-gold-dark",
-          "GladsheimGoldLight": "runes-cursor-stone-gold-light",
-          "GladsheimMossDark": "runes-cursor-stone-moss-dark",
-          "GladsheimMossLight": "runes-cursor-stone-moss-light",
-          "GladsheimSilverDark": "runes-cursor-stone-silver-dark",
-          "GladsheimSilverLight": "runes-cursor-stone-silver-light"
+          "AvolaDark": "runes-cursor-stone-avola-dark",
+          "AvolaLight": "runes-cursor-stone-avola-light",
+          "AvolaAuroraDark": "runes-cursor-stone-aurora-dark",
+          "AvolaAuroraLight": "runes-cursor-stone-aurora-light",
+          "AvolaBloodMoonDark": "runes-cursor-stone-bloodmoon-dark",
+          "AvolaBloodMoonLight": "runes-cursor-stone-bloodmoon-light",
+          "AvolaCopperDark": "runes-cursor-stone-copper-dark",
+          "AvolaCopperLight": "runes-cursor-stone-copper-light",
+          "AvolaEmberDark": "runes-cursor-stone-ember-dark",
+          "AvolaEmberLight": "runes-cursor-stone-ember-light",
+          "AvolaGlacierDark": "runes-cursor-stone-glacier-dark",
+          "AvolaGlacierLight": "runes-cursor-stone-glacier-light",
+          "AvolaGoldDark": "runes-cursor-stone-gold-dark",
+          "AvolaGoldLight": "runes-cursor-stone-gold-light",
+          "AvolaMossDark": "runes-cursor-stone-moss-dark",
+          "AvolaMossLight": "runes-cursor-stone-moss-light",
+          "AvolaSilverDark": "runes-cursor-stone-silver-dark",
+          "AvolaSilverLight": "runes-cursor-stone-silver-light"
         }
       }
     },

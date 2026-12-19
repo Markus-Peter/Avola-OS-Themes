@@ -1,9 +1,9 @@
 {
  "slug": "gold",
  "title": "Gold",
- "name": "Gladsheim Gold",
+ "name": "Avola Gold",
  "dark": {
-  "name": "Gladsheim Gold Dark",
+  "name": "Avola Gold Dark",
   "neutral_tint": "#7A7466",
   "bg_color": "#17150F",
   "primary_container_bg": "#24211A",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Gold Light",
+  "name": "Avola Gold Light",
   "neutral_tint": "#8C8778",
   "bg_color": "#FBF8EE",
   "primary_container_bg": "#FFFFFF",

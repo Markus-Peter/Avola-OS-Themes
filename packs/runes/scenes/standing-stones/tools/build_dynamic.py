@@ -7,7 +7,7 @@ kdynamicwallpaperbuilder writes: an AVIF image sequence (8-bit, 4:4:4) whose XMP
 plasma:dynamic-wallpaper-solar = base64(JSON list of {CrossFade, Time, Index, Elevation, Azimuth}).
 Time = fraction of the day; Elevation/Azimuth = where the sun stood for that picture (48.2 N, local solar
 time, the same sun the Blender scene used), so Plasma shows the picture that matches the real sun at the
-user's location, and by time of day where no location is set. Gladsheim Desktop reads the same file."""
+user's location, and by time of day where no location is set. Avola Desktop reads the same file."""
 import os, sys, re, json, math, base64, argparse
 from PIL import Image
 

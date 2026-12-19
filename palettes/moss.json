@@ -1,9 +1,9 @@
 {
  "slug": "moss",
  "title": "Moss",
- "name": "Gladsheim Moss",
+ "name": "Avola Moss",
  "dark": {
-  "name": "Gladsheim Moss Dark",
+  "name": "Avola Moss Dark",
   "neutral_tint": "#6C7B76",
   "bg_color": "#121A18",
   "primary_container_bg": "#1F2B27",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Moss Light",
+  "name": "Avola Moss Light",
   "neutral_tint": "#888C8C",
   "bg_color": "#F0FBF4",
   "primary_container_bg": "#FFFFFF",

@@ -8,7 +8,7 @@ from cursmock import rune
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCore import QByteArray
 
-LOGO = open('/home/claude/themes/branding/gladsheim-logo-yggdrasil.svg').read()
+LOGO = open('/home/claude/themes/branding/yggdrasil-logo.svg').read()
 YGG = '/home/claude/themes/packs/runes/scenes/yggdrasil/'
 
 def logo(q, c, size, col, glow=0.0):
@@ -104,7 +104,7 @@ def grub(level, out):
     if level == 'std1': logo(q, c, 170, acc)
     elif level == 'std2': logo(q, c, 170, acc, 1.0); logo(q, c, 170, mix(acc, '#ffffff', .3).name())
     else: carved_logo(q, c, 190, mode, acc)
-    entries = ['Gladsheim 45.20261213 (ostree:0)', 'Gladsheim 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
+    entries = ['Avola 45.20261213 (ostree:0)', 'Avola 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
     box = QRectF(W / 2 - 430, 380, 860, 64 * len(entries) + 40)
     if level == 'std2': slab(q, box, mode, 16, True, False)
     if level == 'runes': slab(q, box, mode, 16, True, True)
@@ -134,7 +134,7 @@ def plymouth(level, out):
     else:
         q.drawTiledPixmap(QRectF(0, 0, W, H), granite(True)); q.fillRect(QRectF(0, 0, W, H), QColor(0, 0, 0, 120))
         carved_logo(q, c, 220, mode, acc); rune_ring(q, c, 200, acc, 5.3, 16, 2.2)
-    text(q, QRectF(0, H - 110, W, 30), 'Gladsheim', pal['neutral_tint'], 13, True, Qt.AlignCenter)
+    text(q, QRectF(0, H - 110, W, 30), 'Avola', pal['neutral_tint'], 13, True, Qt.AlignCenter)
     q.end(); im.save(out)
 
 # ---------------------------------------------------------------- 3 login (SDDM)

@@ -92,7 +92,7 @@ jobs:
         run: |
           pkg=$(ls out/*.gtheme.tar.gz); name=$(basename "$pkg" .gtheme.tar.gz)
           gh release create "$name" out/"$name".* out/"$name"-card.webp --title "$name" \
-            --notes "Theme $name for Gladsheim. Install it from the Settings applet (Themes → Download)."
+            --notes "Theme $name for Avola. Install it from the Settings applet (Themes → Download)."
 
       - name: Update and sign the theme list
         env:

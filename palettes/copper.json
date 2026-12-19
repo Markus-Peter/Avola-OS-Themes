@@ -1,9 +1,9 @@
 {
  "slug": "copper",
  "title": "Copper",
- "name": "Gladsheim Copper",
+ "name": "Avola Copper",
  "dark": {
-  "name": "Gladsheim Copper Dark",
+  "name": "Avola Copper Dark",
   "neutral_tint": "#7C7368",
   "bg_color": "#1C1814",
   "primary_container_bg": "#2B241D",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Copper Light",
+  "name": "Avola Copper Light",
   "neutral_tint": "#8E8C8A",
   "bg_color": "#FEF8EE",
   "primary_container_bg": "#FFFFFF",

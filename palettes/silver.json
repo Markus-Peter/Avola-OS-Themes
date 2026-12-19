@@ -1,9 +1,9 @@
 {
  "slug": "silver",
  "title": "Silver",
- "name": "Gladsheim Silver",
+ "name": "Avola Silver",
  "dark": {
-  "name": "Gladsheim Silver Dark",
+  "name": "Avola Silver Dark",
   "neutral_tint": "#737985",
   "bg_color": "#15171B",
   "primary_container_bg": "#21242A",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Silver Light",
+  "name": "Avola Silver Light",
   "neutral_tint": "#8A8E96",
   "bg_color": "#F4F6F8",
   "primary_container_bg": "#FFFFFF",

@@ -1,9 +1,9 @@
 {
  "slug": "ember",
  "title": "Ember",
- "name": "Gladsheim Ember",
+ "name": "Avola Ember",
  "dark": {
-  "name": "Gladsheim Ember Dark",
+  "name": "Avola Ember Dark",
   "neutral_tint": "#7D736E",
   "bg_color": "#1C1614",
   "primary_container_bg": "#2B2320",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Ember Light",
+  "name": "Avola Ember Light",
   "neutral_tint": "#8E8A8A",
   "bg_color": "#FFF5EF",
   "primary_container_bg": "#FFFFFF",

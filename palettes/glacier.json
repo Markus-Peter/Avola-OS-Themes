@@ -1,9 +1,9 @@
 {
  "slug": "glacier",
  "title": "Glacier",
- "name": "Gladsheim Glacier",
+ "name": "Avola Glacier",
  "dark": {
-  "name": "Gladsheim Glacier Dark",
+  "name": "Avola Glacier Dark",
   "neutral_tint": "#6C7789",
   "bg_color": "#0F172A",
   "primary_container_bg": "#1E293B",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Glacier Light",
+  "name": "Avola Glacier Light",
   "neutral_tint": "#878B94",
   "bg_color": "#F1FAFF",
   "primary_container_bg": "#FFFFFF",

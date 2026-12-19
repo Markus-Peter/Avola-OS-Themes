@@ -59,7 +59,7 @@
         "id": "runes-smooth",
         "name": "Runes Smooth",
         "style": "smooth",
-        "description": "Smooth carved panel with a glowing groove, pop-ups with an accent glow – colours from the colour scheme, works with every palette, dark and light. Part of the Runes theme for Gladsheim-KDE."
+        "description": "Smooth carved panel with a glowing groove, pop-ups with an accent glow – colours from the colour scheme, works with every palette, dark and light. Part of the Runes theme for Avola-KDE."
       },
       "runes": {
         "style": "stone",
@@ -99,7 +99,7 @@
             ]
           }
         },
-        "description": "Granite stone with a carved, glowing border – part of the Runes theme for Gladsheim-KDE ({mode}). Everything not drawn here comes from Breeze."
+        "description": "Granite stone with a carved, glowing border – part of the Runes theme for Avola-KDE ({mode}). Everything not drawn here comes from Breeze."
       }
     },
     "icons": {
@@ -149,7 +149,7 @@
             "name": "Runes Symbols Light"
           }
         },
-        "comment": "App symbols carved without the stone – Runes theme for Gladsheim ({mode})"
+        "comment": "App symbols carved without the stone – Runes theme for Avola ({mode})"
       },
       "runes": {
         "style": "stone",
@@ -163,7 +163,7 @@
             "name": "Runes Light"
           }
         },
-        "comment": "App symbols carved in stone – Runes theme for Gladsheim ({mode})"
+        "comment": "App symbols carved in stone – Runes theme for Avola ({mode})"
       },
       "std2_pad": 0.72
     },
@@ -222,13 +222,13 @@
         "style": "smooth",
         "id": "runes-smooth-{palette}-{mode}",
         "name": "Runes Smooth – {palette} {mode}",
-        "comment": "Title bar in the window colour with a glowing groove, glowing glyph buttons, accent hairline – Runes theme for Gladsheim"
+        "comment": "Title bar in the window colour with a glowing groove, glowing glyph buttons, accent hairline – Runes theme for Avola"
       },
       "runes": {
         "style": "stone",
         "id": "runes-stone-{palette}-{mode}",
         "name": "Runes Stone – {palette} {mode}",
-        "comment": "Granite title bar with a carved glowing groove, carved stone buttons, granite rim – Runes theme for Gladsheim"
+        "comment": "Granite title bar with a carved glowing groove, carved stone buttons, granite rim – Runes theme for Avola"
       }
     },
     "kvantum": {
@@ -238,12 +238,12 @@
       "std2": {
         "style": "smooth",
         "id": "runes-smooth-{palette}-{mode}",
-        "comment": "Runes smooth – carved controls in the palette colours, glowing accent (Runes theme for Gladsheim)"
+        "comment": "Runes smooth – carved controls in the palette colours, glowing accent (Runes theme for Avola)"
       },
       "runes": {
         "style": "stone",
         "id": "runes-stone-{palette}-{mode}",
-        "comment": "Runes stone – granite controls with a glowing accent (Runes theme for Gladsheim)"
+        "comment": "Runes stone – granite controls with a glowing accent (Runes theme for Avola)"
       }
     },
     "cursors": {
@@ -254,13 +254,13 @@
         "style": "glow",
         "id": "runes-cursor-glow-{palette}-{mode}",
         "name": "Runes Glow – {palette} {mode}",
-        "comment": "Glass pointers with a glowing outline – Runes theme for Gladsheim"
+        "comment": "Glass pointers with a glowing outline – Runes theme for Avola"
       },
       "runes": {
         "style": "stone",
         "id": "runes-cursor-stone-{palette}-{mode}",
         "name": "Runes Stone – {palette} {mode}",
-        "comment": "Carved stone pointers with a glowing groove – Runes theme for Gladsheim"
+        "comment": "Carved stone pointers with a glowing groove – Runes theme for Avola"
       }
     },
     "grub": {

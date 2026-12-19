@@ -10,7 +10,7 @@ app = QGuiApplication([])
 T = '/home/claude/themes/packs/runes'
 sys.path.insert(0, T + '/plasma/tools')
 import build_style as BS
-PAL = json.load(open('/home/claude/themes/palettes/gladsheim.json'))
+PAL = json.load(open('/home/claude/themes/palettes/avola.json'))
 PV = T + '/scenes/standing-stones/previews/'
 WALL = {'dark': PV + 'winter-2200-ink-watercolour.jpg', 'light': PV + 'summer-1400-ink-watercolour.jpg'}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'); os.makedirs(OUT, exist_ok=True)

@@ -6,7 +6,7 @@
 
 Contract: project doc claude/theme-downloads-handover.md. Style-kit themes (Supernova, Midgard) only for now; the
 package holds pictures, colours and settings – never program code (QML only in lock/ and splash/ packages, as before).
-The colour-maker that bakes the colours lives in the image (/usr/share/gladsheim/colour-maker), not in the package.
+The colour-maker that bakes the colours lives in the image (/usr/share/avola/colour-maker), not in the package.
 Signing is not done here: the release workflow signs <file> → <file>.sig and index.json → index.json.sig."""
 import argparse
 import datetime as dt

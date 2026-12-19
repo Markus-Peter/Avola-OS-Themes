@@ -61,7 +61,7 @@ def sheets(spec, out):
         e = cfg.get(lv)
         if not e or e.get('builtin'):
             continue
-        for slug, m in (('gladsheim', 'dark'), ('gold', 'dark'), ('gladsheim', 'light'), ('ember', 'light')):
+        for slug, m in (('avola', 'dark'), ('gold', 'dark'), ('avola', 'light'), ('ember', 'light')):
             tid = e['id'].format(palette=slug, mode=m); d = out / 'aurorae' / tid
             if not d.exists():
                 continue

@@ -5,7 +5,7 @@ Levels (theme.json parts.grub):
   std2  – glowing gold logo, smooth panel with a gold groove, chosen entry with a dark bar and a gold glow edge
   runes – logo carved into a granite stone, granite panel with a gold groove, the same chosen-entry bar
 
-Output: <out>/grub/<id>/ → /boot/grub2/themes/<id>/ (copied by gladsheim-grub-sync)
+Output: <out>/grub/<id>/ → /boot/grub2/themes/<id>/ (copied by avola-grub-sync)
   theme.txt               the menu layout (positions are absolute px for a 1920×1080 screen)
   background.jpg          the active background (granite by default) – the sync step copies the chosen one here
   background-granite.jpg, background-stones.jpg   both backgrounds ship with every level
@@ -14,7 +14,7 @@ Output: <out>/grub/<id>/ → /boot/grub2/themes/<id>/ (copied by gladsheim-grub-
                           the mean colour of the active background – without it GRUB draws a black box over the menu.
                           terminal_box_c-granite.jpg / -stones.jpg ship too; the background switch copies both files
                           (background-<bg>.jpg → background.jpg, terminal_box_c-<bg>.jpg → terminal_box_c.jpg).
-                          The sync step should also set `background_color` in custom.cfg (Gladsheim commit 542de5e).
+                          The sync step should also set `background_color` in custom.cfg (image commit 542de5e).
 Everything is baseline JPEG: Fedora's signed GRUB reads no PNG. The font must exist on the system as
 "Unifont Regular 16" (unicode.pf2 from grub2-common) – the sync step provides it.
 Switch: the boot-look and boot-background files in /etc (settings spec A4).
@@ -32,7 +32,7 @@ KIND = 'grub-theme'
 BACKGROUNDS = ('granite', 'stones')
 BOX = QRectF(A.W / 2 - 430, 380, 860, 64 * 3 + 40)          # the entries panel
 ITEM = dict(left=560, top=400, width=800, height=54, spacing=10)   # GRUB geometry of the entries (same as BOX)
-ENTRIES = ['Gladsheim 45.20261213 (ostree:0)', 'Gladsheim 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
+ENTRIES = ['Avola 45.20261213 (ostree:0)', 'Avola 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
 K = 12                                                       # corner size of the nine highlight pieces
 
 

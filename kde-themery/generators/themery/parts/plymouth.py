@@ -140,7 +140,7 @@ def _script(tid, level):
 
 
 def _plymouth(tid, level, name):
-    return (f'[Plymouth Theme]\nName={name}\nDescription=Gladsheim boot splash ({level}), made with KDE-Themery\n'
+    return (f'[Plymouth Theme]\nName={name}\nDescription=Avola boot splash ({level}), made with KDE-Themery\n'
             f'ModuleName=script\n\n[script]\nImageDir=/usr/share/plymouth/themes/{tid}\n'
             f'ScriptFile=/usr/share/plymouth/themes/{tid}/{tid}.script\n')
 

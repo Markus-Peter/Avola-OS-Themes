@@ -284,7 +284,7 @@ def _conf(level, e):
 def _metadata(tid, name, level):
     return ('[SddmGreeterTheme]\n'
             f'Name={name}\n'
-            f'Description=Gladsheim login screen ({level}) – KDE-Themery\n'
+            f'Description=Avola login screen ({level}) – KDE-Themery\n'
             'Author=Markus-Peter\n'
             'License=MIT\n'
             'Version=0.1.0\n'

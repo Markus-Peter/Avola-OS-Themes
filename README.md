@@ -1,11 +1,11 @@
 # themes
 
 Colour themes for Markus's image builds – one source, usable by every desktop
-and distro (Gladsheim/KDE now; others later).
+and distro (Avola/KDE now; others later).
 
 | Theme | Dark accent | Dark background | Light background |
 |---|---|---|---|
-| **Gladsheim** (default, blue) | `#4C6EF5` | `#161B29` | `#EEF0FF` |
+| **Avola** (default, blue) | `#4C6EF5` | `#161B29` | `#EEF0FF` |
 | Ember | `#F97316` | `#1C1614` | `#FFF5EF` |
 | Moss | `#22C55E` | `#121A18` | `#F0FBF4` |
 | Glacier | `#38BDF8` | `#0F172A` | `#F1FAFF` |
@@ -24,7 +24,7 @@ Formats, folders and how a change reaches an image: **[docs/HANDBOOK.md](docs/HA
 |---|---|
 | `palettes/<slug>.json` | **the source**: one theme, dark + light |
 | `palettes/DEFAULT` | slug of the default theme |
-| `branding/gladsheim-logo-yggdrasil.svg` | the Yggdrasil logo (boot menu, boot splash, OS logo); colour = `currentColor` |
+| `branding/yggdrasil-logo.svg` | the Yggdrasil logo (boot menu, boot splash, OS logo); colour = `currentColor` |
 | `tools/generate.py` | turns the palettes into `dist/` (standard library only) |
 | `dist/kde/*.colors` | KDE colour schemes |
 | `dist/konsole/*.colorscheme` | Konsole terminal colours |

@@ -11,7 +11,7 @@ for s in ('gold', 'silver'):
     p = json.load(open(f'/home/claude/themes/palettes/{s}.json')); PAL[s + '-dark'] = p['dark']; PAL[s + '-light'] = p['light']
     PAL[s + '-dark'].setdefault('palette', {}); PAL[s + '-light'].setdefault('palette', {})
 GOLD = '#E8C35A'
-# the boot/login parts use a fixed gold "palette": Gladsheim dark colours with a gold accent
+# the boot/login parts use a fixed gold "palette": Avola dark colours with a gold accent
 PAL['bootgold'] = dict(PAL['dark'], accent=GOLD)
 
 # ---------------------------------------------------------------- backgrounds
@@ -51,7 +51,7 @@ def grub(level, bg, out):
     if level == 'std1': logo(q, c, 170, acc)
     elif level == 'std2': logo(q, c, 170, acc, 1.0); logo(q, c, 170, mix(acc, '#ffffff', .3).name())
     else: carved_logo(q, c, 190, 'bootgold', acc)
-    entries = ['Gladsheim 45.20261213 (ostree:0)', 'Gladsheim 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
+    entries = ['Avola 45.20261213 (ostree:0)', 'Avola 45.20261206 (ostree:1)', 'UEFI Firmware Settings']
     box = QRectF(W / 2 - 430, 380, 860, 64 * len(entries) + 40)
     if level == 'std1':
         q.setPen(Qt.NoPen); q.setBrush(QColor(0, 0, 0, 110)); q.drawRoundedRect(box, 14, 14)
@@ -79,7 +79,7 @@ def plymouth(level, bg, out):
         logo(q, c, 200, acc, 1.0); logo(q, c, 200, mix(acc, '#ffffff', .3).name()); rune_ring(q, c, 175, acc, 5.3, 16, 2.2)
     else:
         carved_logo(q, c, 220, 'bootgold', acc); rune_ring(q, c, 200, acc, 5.3, 16, 2.2)
-    text(q, QRectF(0, H - 110, W, 30), 'Gladsheim', '#b9b29f', 13, True, Qt.AlignCenter)
+    text(q, QRectF(0, H - 110, W, 30), 'Avola', '#b9b29f', 13, True, Qt.AlignCenter)
     q.end(); im.save(out)
 
 # ---------------------------------------------------------------- 3 login, gold

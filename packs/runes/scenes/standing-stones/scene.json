@@ -270,6 +270,6 @@
     "release": "runes-scenes-2026.12",
     "base_url": "https://github.com/Markus-Peter/themes/releases/download/runes-scenes-2026.12/",
     "format": "KDE dynamic wallpaper (plasma-wallpapers-dynamic, solar): one AVIF per season and resolution, 48 frames, XMP plasma:dynamic-wallpaper-solar; built with tools/build_dynamic.py (speed 8, quality 64, 4:4:4)",
-    "note": "Plasma \"Dynamic\" wallpaper plays a file as is; Gladsheim Desktop and the Pictures mode can extract the 48 frames"
+    "note": "Plasma \"Dynamic\" wallpaper plays a file as is; Avola Desktop and the Pictures mode can extract the 48 frames"
   }
 }

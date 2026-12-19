@@ -561,7 +561,7 @@ def wallpapers():
         (d / 'metadata.json').write_text(json.dumps({'KPlugin': {
             'Id': f'avola-{kind}', 'Name': f'Avola – {AW.NAMES[kind]}', 'Authors': [{'Name': 'Markus-Peter'}],
             'License': 'CC-BY-SA-4.0', 'Description': 'Avola OS wallpaper (dark and light)'}}, indent=1) + '\n')
-    # the order the shell's ◀ ▶ arrows step through (shell: /usr/share/gladsheim/image-wallpapers, one id per line)
+    # the order the shell's ◀ ▶ arrows step through (shell: /usr/share/avola/image-wallpapers, one id per line)
     (OUT / 'image-wallpapers').write_text(''.join(f'avola-{k}\n' for k in AW.KINDS))
 
 
@@ -581,7 +581,7 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `plymouth/avola/` | `/usr/share/plymouth/themes/avola/` | Boot splash, layout A (`plymouth-set-default-theme avola`) |
 | `sddm/avola/` | `/usr/share/sddm/themes/avola/` | Login, layout A (`[Theme] Current=avola`) |
 | `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
-| `image-wallpapers` | `/usr/share/gladsheim/image-wallpapers` | their order for the shell's ◀ ▶ arrows |
+| `image-wallpapers` | `/usr/share/avola/image-wallpapers` | their order for the shell's ◀ ▶ arrows |
 
 Boot menu fonts: GRUB needs these as `.pf2` in the theme folder or `/boot/grub2/fonts/`
 (`grub2-mkfont -s <size> -o … AdwaitaSans-Regular.ttf`; bold from AdwaitaSans-Bold, or Inter as a stand-in):
@@ -600,7 +600,7 @@ def preview():
     q = QPainter(im); q.setRenderHint(QPainter.Antialiasing)
     q.drawImage(W // 2 - pic.width() // 2, H // 2 + GRUB['logo_top'], pic)
     left = W // 2 - (pic.width() // 2 - _GRUB_DOOR[0])
-    for i, e in enumerate(['Avola OS Gladsheim 26.12.18 alpha (ostree:0)', 'Avola OS Gladsheim 26.12.17 alpha (ostree:1)',
+    for i, e in enumerate(['Avola OS Avola 26.12.18 alpha (ostree:0)', 'Avola OS Avola 26.12.17 alpha (ostree:1)',
                            'UEFI Firmware Settings']):
         f = QFont('Inter'); f.setPixelSize(30); f.setWeight(QFont.Bold if i == 0 else QFont.Normal); q.setFont(f)
         q.setPen(QColor(GOLD if i == 0 else ENTRY))

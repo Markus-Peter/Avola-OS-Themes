@@ -58,7 +58,7 @@ def build():
             tiles.append((a['name'], cv2.resize(big, (96, 96), interpolation=cv2.INTER_AREA)))
         dirs = ','.join(f'{z}x{z}/apps' for z in SIZES)
         txt = (f"[Icon Theme]\nName=Runes {'Dark' if dark else 'Light'}\n"
-               f"Comment=App symbols carved in stone – Runes theme for Gladsheim ({VERSION})\n"
+               f"Comment=App symbols carved in stone – Runes theme for Avola ({VERSION})\n"
                f"Inherits={'breeze-dark' if dark else 'breeze'},hicolor\nDirectories={dirs}\n\n")
         txt += ''.join(f'[{z}x{z}/apps]\nSize={z}\nContext=Applications\nType=Fixed\n\n' for z in SIZES)
         open(f'{base}/index.theme', 'w').write(txt)

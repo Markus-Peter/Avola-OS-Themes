@@ -1,9 +1,9 @@
 {
  "slug": "aurora",
  "title": "Aurora",
- "name": "Gladsheim Aurora",
+ "name": "Avola Aurora",
  "dark": {
-  "name": "Gladsheim Aurora Dark",
+  "name": "Avola Aurora Dark",
   "neutral_tint": "#6E758A",
   "bg_color": "#11182A",
   "primary_container_bg": "#1F2638",
@@ -17,7 +17,7 @@
   "palette": {}
  },
  "light": {
-  "name": "Gladsheim Aurora Light",
+  "name": "Avola Aurora Light",
   "neutral_tint": "#888C94",
   "bg_color": "#F0FCFB",
   "primary_container_bg": "#FFFFFF",

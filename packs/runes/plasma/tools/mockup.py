@@ -1,5 +1,5 @@
 """Preview the Runes Plasma style the way KDE draws it: every frame element is rendered by QtSvg (the renderer KSvg
-uses), corners at their size, edges and centre tiled – like KSvg's FrameSvg. Colours come from the gladsheim palette.
+uses), corners at their size, edges and centre tiled – like KSvg's FrameSvg. Colours come from the avola palette.
 python3 mockup.py <style_dir> <dark|light> <top|bottom> <out.png>"""
 import os, sys, json, glob
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
@@ -10,7 +10,7 @@ app = QGuiApplication([])
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..', '..')
-PAL = json.load(open(os.path.join(ROOT, 'palettes', 'gladsheim.json')))
+PAL = json.load(open(os.path.join(ROOT, 'palettes', 'avola.json')))
 W, H = 1600, 900
 ICONS = os.path.join(HERE, '..', '..', 'icons', 'kde-test', 'icons', 'runes-{}-test', '48x48', 'apps')
 # wallpapers behind the mock-up: set RUNES_WALL_DARK / RUNES_WALL_LIGHT, default = the scene previews

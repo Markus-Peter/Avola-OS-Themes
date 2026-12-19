@@ -1,7 +1,7 @@
 # Themes handbook – where everything goes and in what format
 
 For the **Themes** project: making colour themes, logos, wallpapers, icons and
-cursors for Markus's image builds **Gladsheim** (Fedora Atomic, KDE Plasma) and
+cursors for Markus's image builds **Avola** (Fedora Atomic, KDE Plasma) and
 **Starhaven** (planned: Arch-based, immutable, Omarchy/Hyprland).
 State: 2026-12-08. Sections marked **(planned)** describe a format agreed in
 advance that no build reads yet.
@@ -13,8 +13,8 @@ advance that no build reads yet.
 | Repo (GitHub, owner `Markus-Peter`) | Role |
 |---|---|
 | **`themes`** – this repo | **The single source of every theme asset.** Distro- and desktop-neutral. |
-| `Gladsheim` | The Fedora KDE image. Pins a commit of `themes` and installs it. |
-| `Gladsheim-KDE-shell` | How KDE *applies* a theme (`gladsheim-theme`, layouts, switches). Defines no colours. |
+| `Avola` | The Fedora KDE image. Pins a commit of `themes` and installs it. |
+| `Avola-OS-KDE-Shell` | How KDE *applies* a theme (`avola-theme`, layouts, switches). Defines no colours. |
 | `Starhaven` (not created yet) | The Arch/Omarchy image. Will pin `themes` the same way. |
 
 **Golden rule:** a colour, logo, wallpaper or icon exists **once**, here.
@@ -27,7 +27,7 @@ desktop's own repo, not here.
 2. Run `python3 tools/generate.py` and commit source **and** `dist/` together.
    The CI (`.github/workflows/check.yml`) fails if `dist/` doesn't match.
 3. Push (only after Markus's OK).
-4. Bump the pin in the image repo: `Gladsheim/build_files/versions.env` →
+4. Bump the pin in the image repo: `Avola/build_files/versions.env` →
    `THEMES_COMMIT=<full commit hash>`. That push starts an image build (~15 min).
 5. On the machine: `sudo bootc upgrade && systemctl reboot`.
 
@@ -45,7 +45,7 @@ themes/
 ├── palettes/<slug>.json      ← SOURCE: one theme (dark + light)
 ├── palettes/DEFAULT          ← slug of the default theme (one line)
 ├── branding/                 ← SOURCE: logos (SVG, single colour)
-│   └── gladsheim-logo-yggdrasil.svg
+│   └── yggdrasil-logo.svg
 ├── wallpapers/               ← SOURCE (planned): wallpaper designs
 ├── icons/                    ← SOURCE (planned): app icon drawings
 ├── cursors/                  ← SOURCE (planned): cursor drawings
@@ -61,13 +61,13 @@ themes/
 ```
 
 Names: **slug** = lowercase, no spaces (`bloodmoon`); **mode** = `dark` |
-`light`; **Id** = display name without spaces (`GladsheimBloodMoonDark`).
+`light`; **Id** = display name without spaces (`AvolaBloodMoonDark`).
 
 ---
 
 ## 3. Palettes – `palettes/<slug>.json` (in use)
 
-Nine themes exist: `gladsheim` (blue, **default**), `ember`, `moss`,
+Nine themes exist: `avola` (blue, **default**), `ember`, `moss`,
 `glacier`, `bloodmoon`, `copper`, `aurora` – the Valhalla colours, renamed –
 plus `gold` and `silver` (added 2026-12-13).
 To add a theme: copy a file, change `slug` (= file name), names and colours,
@@ -81,9 +81,9 @@ All colours are `"#RRGGBB"` (6 hex digits; case doesn't matter).
 {
   "slug": "bloodmoon",                 // = file name, lowercase, no spaces
   "title": "Blood Moon",               // short name for menus
-  "name": "Gladsheim Blood Moon",      // full name
+  "name": "Avola Blood Moon",      // full name
   "dark": {                            // REQUIRED – every key below
-    "name": "Gladsheim Blood Moon Dark",   // → Id GladsheimBloodMoonDark
+    "name": "Avola Blood Moon Dark",   // → Id AvolaBloodMoonDark
     "bg_color": "#1A1420",             // window background
     "primary_container_bg": "#2A2030", // buttons, cards, popovers
     "secondary_container_bg": "#3A2D42", // hover, alternate rows, borders
@@ -127,24 +127,24 @@ All colours are `"#RRGGBB"` (6 hex digits; case doesn't matter).
 **Readability targets** (please keep when designing): `FG` on `BG` ≥ 7:1,
 `DIM` on `BG` ≥ 3:1, `ACCENT` must be clearly visible on `BG`/`CARD`.
 
-### Where Gladsheim uses them today
+### Where Avola uses them today
 
-| Generated file | Gladsheim puts it in | Used by |
+| Generated file | Avola puts it in | Used by |
 |---|---|---|
 | `dist/kde/*.colors` | `/usr/share/color-schemes/` | Plasma + all KDE/Qt apps |
-| `dist/konsole/*.colorscheme` | `/usr/share/konsole/` | Konsole (profile "Gladsheim") |
+| `dist/konsole/*.colorscheme` | `/usr/share/konsole/` | Konsole (profile "Avola") |
 | `dist/gtk/<slug>-<mode>/*.css` | copied per user into `~/.config/gtk-{3,4}.0/gtk.css` (marked block) | GTK3/GTK4/libadwaita apps, Flatpaks |
-| `dist/env/*.env` | `/usr/share/gladsheim/themes/env/` | `gladsheim-theme`, login-screen colours, scripts |
-| whole `dist/` | `/usr/share/gladsheim/themes/` | `gladsheim-theme list/set` |
+| `dist/env/*.env` | `/usr/share/avola/themes/env/` | `avola-theme`, login-screen colours, scripts |
+| whole `dist/` | `/usr/share/avola/themes/` | `avola-theme list/set` |
 | default dark scheme | `/etc/xdg/kdeglobals` | colours before the first login |
 
-User command on Gladsheim: `gladsheim-theme set <slug> [dark|light]`.
+User command on Avola: `avola-theme set <slug> [dark|light]`.
 
 ---
 
 ## 4. Logos – `branding/` (in use)
 
-`branding/gladsheim-logo-yggdrasil.svg` – the Yggdrasil ring. Markus loves it:
+`branding/yggdrasil-logo.svg` – the Yggdrasil ring. Markus loves it:
 it is the boot logo and the OS logo. **Keep it as it is** unless he asks.
 
 Rules for any logo here:
@@ -154,14 +154,14 @@ Rules for any logo here:
 - Must still read at 32 px and at 1100 px.
 - Name: `<project>-logo-<name>.svg`.
 
-Where Gladsheim uses the Yggdrasil logo:
+Where Avola uses the Yggdrasil logo:
 
 | Place | How it's drawn |
 |---|---|
-| GRUB boot menu | `gladsheim-grub-sync` renders it at **every boot** to a **baseline JPEG** (Fedora's signed GRUB reads no PNG), 220 px, on the menu background |
+| GRUB boot menu | `avola-grub-sync` renders it at **every boot** to a **baseline JPEG** (Fedora's signed GRUB reads no PNG), 220 px, on the menu background |
 | Boot splash (Plymouth) | white, 240 px PNG, in the initramfs |
 | Login screen (SDDM astronaut theme) | as the user icon (tinted `WALL_HALO`), and large + faint (16 %) on the backdrop |
-| OS logo (`os-release` `LOGO=gladsheim-logo`) | `/usr/share/icons/hicolor/scalable/apps/gladsheim-logo.svg` |
+| OS logo (`os-release` `LOGO=avola-logo`) | `/usr/share/icons/hicolor/scalable/apps/avola-logo.svg` |
 
 A Starhaven logo would go here as `starhaven-logo-<name>.svg`.
 
@@ -169,7 +169,7 @@ A Starhaven logo would go here as `starhaven-logo-<name>.svg`.
 
 ## 5. Wallpapers – `wallpapers/` (planned)
 
-Not built yet. The login backdrop is currently drawn during the Gladsheim build
+Not built yet. The login backdrop is currently drawn during the Avola build
 (radial gradient `WALL_GLOW` → `WALL_OUTER` + faint Yggdrasil). Agreed format
 for designed wallpapers:
 
@@ -200,7 +200,7 @@ decision). Agreed format:
   `org.mozilla.firefox`, `org.kde.dolphin`, `md.obsidian.Obsidian`). One drawing
   can serve several names.
 - **Output:** per theme a freedesktop icon theme
-  `dist/icons/Gladsheim-<Title>/` (`index.theme` + `scalable/apps/*.svg`),
+  `dist/icons/Avola-<Title>/` (`index.theme` + `scalable/apps/*.svg`),
   `Inherits=breeze-dark,hicolor` so anything not drawn falls back cleanly.
 - **Lessons from Valhalla:** check the *real* `Icon=` names of installed apps
   (Flatpaks use their app id; Claude Desktop's desktop file is
@@ -214,7 +214,7 @@ decision). Agreed format:
 ## 7. Cursors – `cursors/` (planned)
 
 Source SVGs with `@EDGE@ @DETAIL@` (palette `cursor` block) plus `@ACCENT@`;
-built into an Xcursor theme per palette (`dist/cursors/Gladsheim-<Title>/`).
+built into an Xcursor theme per palette (`dist/cursors/Avola-<Title>/`).
 Lesson from Valhalla: animated (busy) cursors need every frame rendered.
 
 ---
@@ -245,11 +245,11 @@ there may be KDE-only.
 
 ## 10. Theme packs – `packs/<name>/` (in progress, first pack: Runes)
 
-Decided 2026-12-13: Gladsheim-KDE separates the **engine** (`Gladsheim-KDE-shell`:
-panel widgets, the wallpaper plugin Gladsheim Desktop, `gladsheim-theme`, the
+Decided 2026-12-13: Avola-KDE separates the **engine** (`Avola-OS-KDE-Shell`:
+panel widgets, the wallpaper plugin Avola Desktop, `avola-theme`, the
 theme manager) from the **looks**. A *theme pack* is a complete look – icons,
 Plasma style, scenes (wallpapers), later cursors, sounds, login and boot – that
-users download on demand from Gladsheim Settings. All packs live in this repo,
+users download on demand from Avola Settings. All packs live in this repo,
 one folder each; the nine palettes stay shared by every pack.
 
 ```
@@ -265,7 +265,7 @@ Rules:
   standing-stones scene: 4 seasons × 48 pictures per set) are built into
   packages and uploaded as **GitHub release assets**, tagged per pack:
   `<name>-<version>` (e.g. `runes-1.0.0`). `scene.json` lists the sets,
-  resolutions, sizes and – once built – checksums. Gladsheim Settings reads it
+  resolutions, sizes and – once built – checksums. Avola Settings reads it
   and shows the **set selection table** (set, resolution, whole year or one
   season, size, installed or not).
 - Masters (lossless renders) stay with Markus as the backup.
@@ -285,7 +285,7 @@ icon themes.
 
 ## 11. Avola OS start-up look – `branding/avola/` → `dist/avola/`
 
-The distro family is **Avola OS** ("A Vault Of Lovely Apps", renamed 19 Dec 2026; Gladsheim = the KDE edition).
+The distro family is **Avola OS** ("A Vault Of Lovely Apps", renamed 19 Dec 2026; the KDE edition is Avola OS KDE – "Gladsheim" is retired).
 The logo, boot menu, boot splash and default login belong to the **image**. Themes can't change them, except the login.
 
 | Step | Command | Needs |

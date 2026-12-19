@@ -6,7 +6,7 @@ are dark only, as in Runes). After login the packages follow the running colour 
   grub/<theme>-grub-<preset>/        GRUB theme: the watch (all ticks dim) above the entries; baseline JPEGs only;
                                      fonts "Adwaita Sans Regular 36" + "JetBrains Mono Regular 26" (the image ships them)
   plymouth/<theme>-splash-<preset>/  Plymouth script theme: the watch's ticks light up with the boot progress,
-                                     "Starting Gladsheim" below; disk-password prompt
+                                     "Starting Avola" below; disk-password prompt
   sddm/<theme>-login-<preset>/       SDDM theme (Qt 6 QML): the watch shows the time, user + password beside it
   lock/<theme>-lock/                 Look-and-Feel lock screen: the watch with the time, the date, the password
   splash/<theme>-afterlogin/         Look-and-Feel splash: the ticks light up as Plasma starts
@@ -24,7 +24,7 @@ from . import startup_art as A
 from themekit.roles import roles
 
 W, H = 1920, 1080
-ENTRIES = ['Gladsheim 45.20261215 (ostree:0)', 'Gladsheim 45.20261214 (ostree:1)', 'UEFI Firmware Settings']
+ENTRIES = ['Avola 45.20261215 (ostree:0)', 'Avola 45.20261214 (ostree:1)', 'UEFI Firmware Settings']
 G = dict(watch_c=(960, 330), watch=330, left=690, top=575, width=600, item_h=60, spacing=6, hint_top=985)
 
 
@@ -205,7 +205,7 @@ def plymouth(tdir, tid, name, c, preview=None):
         lines.append(f'tick[{i}] = Sprite(scaled("tick-{i:02d}.png")); '
                      f'tick[{i}].SetPosition(cx + ({b[0] - n / 2:g}) * f, cy + ({b[1] - n / 2:g}) * f, 6); tick[{i}].SetOpacity(0);')
     im, q = _transparent(840, 80); _font(q, 40); q.setPen(QColor(c['dim']))
-    q.drawText(QRectF(0, 0, 840, 80), Qt.AlignCenter, 'Starting Gladsheim'); q.end(); A.save_png(im, tdir / 'label.png')
+    q.drawText(QRectF(0, 0, 840, 80), Qt.AlignCenter, 'Starting Avola'); q.end(); A.save_png(im, tdir / 'label.png')
     im, q = _transparent(560, 52); q.setPen(QColor(c['border'])); q.setBrush(QColor(c['field']))
     q.drawRoundedRect(QRectF(.5, .5, 559, 51), 8, 8); q.end(); A.save_png(im, tdir / 'field.png')
     im, q = _transparent(10, 10); q.setPen(Qt.NoPen); q.setBrush(QColor(c['accent'])); q.drawEllipse(QRectF(0, 0, 10, 10)); q.end()
@@ -219,7 +219,7 @@ def plymouth(tdir, tid, name, c, preview=None):
         f'[script]\nImageDir=/usr/share/plymouth/themes/{tid}\nScriptFile=/usr/share/plymouth/themes/{tid}/{tid}.script\n')
     if preview:
         im, q = _canvas(c); WT.paint(q, W / 2, H / 2 - 40, PW, c, lit=38)
-        _font(q, 20); q.setPen(QColor(c['dim'])); q.drawText(QRectF(0, H / 2 - 40 + PW / 2 + 50, W, 40), Qt.AlignHCenter, 'Starting Gladsheim')
+        _font(q, 20); q.setPen(QColor(c['dim'])); q.drawText(QRectF(0, H / 2 - 40 + PW / 2 + 50, W, 40), Qt.AlignHCenter, 'Starting Avola')
         q.end(); A.save_png(im, preview)
 
 

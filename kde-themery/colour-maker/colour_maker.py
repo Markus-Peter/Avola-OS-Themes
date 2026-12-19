@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Colour-maker entry point for the Gladsheim shell (interface: claude/kde-shell-handover-supernova.md, 5a).
+"""Colour-maker entry point for the Avola shell (interface: claude/kde-shell-handover-supernova.md, 5a).
 
   python3 -I colour_maker.py --input job.json --out ~/.local/share [--theme-dir DIR]
 
@@ -27,13 +27,17 @@ ROLE_KEYS = ('desktop', 'bar', 'card', 'window', 'field', 'text', 'dim', 'border
 
 def find_theme(job, arg):
     cands = [arg, job.get('theme_dir')]
-    if os.environ.get('GLADSHEIM_THEMES_DIR'):
-        cands.append(os.path.join(os.environ['GLADSHEIM_THEMES_DIR'], job['theme']))
+    for var in ('AVOLA_THEMES_DIR', 'GLADSHEIM_THEMES_DIR'):     # the old name until every shell has switched
+        if os.environ.get(var):
+            cands.append(os.path.join(os.environ[var], job['theme']))
     cands.append(HERE / 'styles' / job['theme'])
     for c in cands:
         if c and (Path(c) / 'theme.json').is_file() and (Path(c) / 'presets.json').is_file():
             return Path(c)
     raise SystemExit(f'colour-maker: no theme.json/presets.json for theme {job["theme"]!r}')
+
+
+RENAMED = {'gladsheim': 'avola', 'avola': 'gladsheim'}   # Supernova's preset, renamed 19 Dec 2026
 
 
 def find_wallpaper(theme, theme_dir, frm, mode, out, screen=None):
@@ -73,6 +77,10 @@ def main(argv=None):
         _, theme, presets = load_theme(td)
         frm = job.get('from') or job.get('preset')
         base = next((p for p in presets if p['id'] == frm), None)
+        if base is None and frm in RENAMED:       # a preset id saved before the Avola rename, or an older theme
+            alt = next((p for p in presets if p['id'] == RENAMED[frm]), None)
+            if alt:
+                base, frm = alt, RENAMED[frm]
         cols = dict((base or {}).get(mode, {}))
         cols.update(job.get('colours') or {})
         missing = [k for k in 'stla' if k not in cols]
