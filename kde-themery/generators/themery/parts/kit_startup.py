@@ -12,6 +12,7 @@ are dark only, as in Runes). After login the packages follow the running colour 
 """
 import json
 import shutil
+from pathlib import Path
 import time
 
 from PySide6.QtCore import QRectF, Qt
@@ -375,14 +376,40 @@ Rectangle {
                                                                PlasmaCore.Theme.backgroundColor.b, 0.45))
         face: PlasmaCore.Theme.backgroundColor
     }
+
+    // the Avola logo, small at the bottom – on every theme's splash (Markus 20 Dec 2026, option C); never recoloured:
+    // the dark-background or light-background version by the colour scheme's background
+    readonly property bool darkBg: (0.299 * color.r + 0.587 * color.g + 0.114 * color.b) < 0.5
+    Image {
+        source: root.darkBg ? "images/avola-logo-dark.svg" : "images/avola-logo-light.svg"
+        height: Math.round(root.height * 0.034)          // 37 px at 1080 lines
+        width: Math.round(height * @LOGO_RATIO@)
+        sourceSize.height: height * 2; sourceSize.width: width * 2
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom; anchors.bottomMargin: Math.round(root.height * 0.06)
+        opacity: 0.9
+        smooth: true
+    }
 }
 '''
 
 
+BRANDING = Path(__file__).resolve().parents[4] / 'branding' / 'avola'
+
+
+def _ratio(svg):
+    import re
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1).split()
+    return float(vb[2]) / float(vb[3])
+
+
 def lnf(tdir, pid, name, kind):
     sub = 'splash'
-    (tdir / 'contents' / sub).mkdir(parents=True)
-    (tdir / 'contents' / sub / 'Splash.qml').write_text(SPLASH_QML)
+    (tdir / 'contents' / sub / 'images').mkdir(parents=True)
+    for m in ('dark', 'light'):
+        shutil.copyfile(BRANDING / f'avola-logo-{m}.svg', tdir / 'contents' / sub / 'images' / f'avola-logo-{m}.svg')
+    ratio = _ratio((BRANDING / 'avola-logo-dark.svg').read_text())
+    (tdir / 'contents' / sub / 'Splash.qml').write_text(SPLASH_QML.replace('@LOGO_RATIO@', f'{ratio:.4f}'))
     (tdir / 'contents' / sub / 'Watch.qml').write_text(WT.WATCH_QML)
     (tdir / 'metadata.json').write_text(json.dumps({
         'KPackageStructure': 'Plasma/LookAndFeel',

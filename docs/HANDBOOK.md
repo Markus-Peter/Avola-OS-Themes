@@ -314,3 +314,11 @@ Every kit theme's panel glow is **light bleeding**, the same as Avola's own pane
 It is drawn as the panel frame's `shadow-*` pieces (`themekit/plasma_style.py` → `bleed()`), so it lies outside the panel. Pop-ups get a soft black shadow.
 
 Job keys: `glow`, `intensity` (default `style.intensity_default`, else 35) and `radius` (px; default: the style's own radius). Future themes get this automatically, because every theme's panel style comes from the colour-maker.
+
+---
+
+## 13. Splash after login – every theme, with the Avola logo (Markus 20 Dec 2026, option C)
+KDE's splash (the KDE/Plasma logo) never shows.
+- **Avola** uses `avola-afterlogin` (`dist/avola/lookandfeel/`).
+- **Every kit theme** brings its own `<theme>-afterlogin` (Look-and-Feel package, `contents/splash/`), with the small **Avola logo at the bottom**. The kit copies `branding/avola/avola-logo-{dark,light}.svg` in, and the splash picks the version by the colour scheme's background. It is never recoloured.
+- **The shell** switches the splash with the theme. A theme without one falls back to `avola-afterlogin`.
