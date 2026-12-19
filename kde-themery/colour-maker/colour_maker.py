@@ -45,10 +45,14 @@ def find_wallpaper(theme, theme_dir, frm, mode, out, screen=None):
     """(picture, package folder) of the "from" preset's wallpaper, or (None, None).
     The package holds one picture per screen shape; the picture returned is the one closest to `screen`
     ([w, h], default 16:9), largest first. Setting the whole package lets Plasma pick per screen."""
-    kind = theme.get('style', {}).get('wallpaper', {}).get('kind')
-    if not kind:
-        return None, None
-    pkg = f'{theme["id"]}-{kind}-{frm}'
+    acc = theme.get('style', {}).get('wallpapers')
+    if acc:                                     # accent wallpapers: one package per design, the first is the default
+        pkg = f'{theme["id"]}-{acc["kinds"][0]}'
+    else:
+        kind = theme.get('style', {}).get('wallpaper', {}).get('kind')
+        if not kind:
+            return None, None
+        pkg = f'{theme["id"]}-{kind}-{frm}'
     sub = 'images_dark' if mode == 'dark' else 'images'
     want = (screen[0] / screen[1]) if screen and len(screen) == 2 and screen[1] else 16 / 9
     for base in (Path(out) / 'wallpapers', Path(theme_dir) / 'wallpapers', Path('/usr/share/wallpapers')):
@@ -110,6 +114,14 @@ def main(argv=None):
         w, wp = find_wallpaper(theme, td, frm, mode, out, job.get('screen'))
         if w:
             res['wallpaper'] = w; res['wallpaper_package'] = wp
+        acc = theme.get('style', {}).get('wallpapers')
+        if acc:                                 # colour-maker 3: all of the theme's wallpapers, in order (◀ ▶)
+            res['wallpapers'] = []
+            for k in acc['kinds']:
+                for base in (out / 'wallpapers', Path(td) / 'wallpapers', Path('/usr/share/wallpapers')):
+                    if (base / f'{theme["id"]}-{k}' / 'metadata.json').is_file():
+                        res['wallpapers'].append(str((base / f'{theme["id"]}-{k}').resolve())); break
+            res['wallpaper_format'] = acc.get('format', 'accent-layer-1')
         print(json.dumps(res))
         return 0
     except SystemExit:

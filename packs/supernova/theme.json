@@ -34,17 +34,20 @@
     "startup": {
       "layout": "watch"
     },
-    "wallpaper": {
-      "kind": "shockwave",
-      "nebula": 0.55,
-      "bright_stars": 10
-    },
     "sound": {
       "recipe": "pulse",
       "id": "supernova-pulse",
       "name": "Supernova – Pulse"
     },
-    "panels_default": 20
+    "panels_default": 20,
+    "wallpapers": {
+      "format": "accent-layer-1",
+      "kinds": [
+        "shockwave",
+        "eclipse",
+        "pulsar"
+      ]
+    }
   },
   "parts": {
     "kit": {},

@@ -47,10 +47,23 @@ def desktop(pack, pid, mode, out, apps=None):
     pal = {'text_tint': r['text'], 'primary_container_bg': r['window'], 'accent': r['accent'], 'neutral_tint': r['dim']}
     im = QImage(W, H, QImage.Format_ARGB32_Premultiplied)
     q = QPainter(im); q.setRenderHint(QPainter.Antialiasing); q.setRenderHint(QPainter.SmoothPixmapTransform)
-    wk = theme['style']['wallpaper']['kind']
-    wall = build / 'wallpapers' / f'{theme["id"]}-{wk}-{pid}' / 'contents' / ('images' if mode == 'light' else 'images_dark') / '3840x2160.jpg'
-    if wall.exists():
+    sub = 'images' if mode == 'light' else 'images_dark'
+    if theme['style'].get('wallpapers'):        # accent wallpaper: base + accent × layer, as the shell's plugin does
+        import cv2, numpy as np
+        d = build / 'wallpapers' / f'{theme["id"]}-{theme["style"]["wallpapers"]["kinds"][0]}' / 'contents'
+        wall = d / sub / '3840x2160.jpg'
+        if wall.exists():
+            b = cv2.imread(str(wall)).astype(np.float32); l = cv2.imread(str(d / 'accent' / mode / '3840x2160.jpg'), 0).astype(np.float32)[..., None] / 255
+            a = QColor(r['accent']); acc = np.array([a.blue(), a.green(), a.red()], np.float32)
+            pic = np.ascontiguousarray(np.clip(b + acc * l, 0, 255).astype(np.uint8)); hh, ww = pic.shape[:2]
+            q.drawImage(QRect(0, 0, W, H), QImage(pic.data, ww, hh, ww * 3, QImage.Format_BGR888).copy())
+    else:
+        wk = theme['style']['wallpaper']['kind']
+        wall = build / 'wallpapers' / f'{theme["id"]}-{wk}-{pid}' / 'contents' / sub / '3840x2160.jpg'
+    if wall.exists() and not theme['style'].get('wallpapers'):
         q.drawImage(QRect(0, 0, W, H), QImage(str(wall)))
+    elif wall.exists():
+        pass
     else:
         q.fillRect(0, 0, W, H, QColor(r['desktop']))
     pl = kit / 'plasma' / i['plasma']

@@ -4,6 +4,9 @@ Own presets use the pieces of their "from" preset.
 
 theme.json style.pointer   → <out>/cursors/<theme>-cursor-<preset>-<mode>/   (Xcursor theme)
 theme.json style.wallpaper → <out>/wallpapers/<theme>-<kind>-<preset>/     (Plasma wallpaper package, images + images_dark)
+theme.json style.wallpapers (accent wallpapers, colour-maker 3+) → <out>/wallpapers/<theme>-<kind>/ – one package per design for
+           every colour: images/ + images_dark/ = the neutral base, accent/light|dark/ = the grey accent layer, scene.json
+           = format + the watch (see designs.accent_walls). Replaces the per-preset pictures.
 theme.json style.sound     → <out>/sounds/<id>/                             (freedesktop sound theme)
 """
 import json
@@ -24,6 +27,7 @@ from ..audio import dsp as D  # noqa: E402
 from ..audio import recipes as R  # noqa: E402
 from ..designs import pointer as P  # noqa: E402
 from ..designs import wallpaper as WP  # noqa: E402
+from ..designs import accent_walls as AW  # noqa: E402
 from . import cursors as CU  # noqa: E402
 from themekit.roles import roles  # noqa: E402
 
@@ -86,7 +90,51 @@ def _render_wall(job):
             cv2.imwrite(str(dst), pic, [cv2.IMWRITE_JPEG_QUALITY, 90, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
 
 
+def _accent_job(job):
+    kind, mode, group, d = job                       # render the first size of a screen shape, scale the others
+    w, h = map(int, group[0].split('x'))
+    base, layer, watch = AW.draw(kind, mode, w, h)
+    sub = 'images' if mode == 'light' else 'images_dark'
+    at = {}
+    for sz in group:
+        tw, th = map(int, sz.split('x')); f = tw / w
+        b = base if (tw, th) == (w, h) else cv2.resize(base, (tw, th), interpolation=cv2.INTER_AREA)
+        l = layer if (tw, th) == (w, h) else cv2.resize(layer, (tw, th), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(d / 'contents' / sub / f'{sz}.jpg'), b, [cv2.IMWRITE_JPEG_QUALITY, 90, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
+        cv2.imwrite(str(d / 'contents' / 'accent' / mode / f'{sz}.jpg'), l, [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
+        at[sz] = [round(watch['cx'] * f, 1), round(watch['cy'] * f, 1), round(watch['r'] * f, 1)]
+    return kind, mode, at, watch['stars']
+
+
+def accent_wallpapers(theme, out):
+    tid = theme['id']; kinds = theme['style']['wallpapers']['kinds']; jobs = []
+    for kind in kinds:
+        d = out / 'wallpapers' / f'{tid}-{kind}'; shutil.rmtree(d, ignore_errors=True)
+        for mode, sub in (('light', 'images'), ('dark', 'images_dark')):
+            (d / 'contents' / sub).mkdir(parents=True); (d / 'contents' / 'accent' / mode).mkdir(parents=True)
+            jobs += [(kind, mode, g, d) for g in WALL_GROUPS]
+    with ThreadPoolExecutor(2) as ex:
+        res = list(ex.map(_accent_job, jobs))
+    for kind in kinds:
+        d = out / 'wallpapers' / f'{tid}-{kind}'
+        at = {}; stars = True
+        for k, mode, a, st in res:
+            if k == kind:
+                at.update(a); stars = st                 # the watch sits in the same place in dark and light
+        (d / 'contents' / 'scene.json').write_text(json.dumps({
+            'format': 'accent-layer-1',
+            'about': 'picture = base (images/, images_dark/) + accent colour × layer (accent/<mode>/, grey 0…255 = 0…1); '
+                     'watch: centre x, y and radius R in px of each picture size (hands and hour stars measured in R)',
+            'name': AW.NAMES[kind], 'watch': {'stars_default': stars, 'at': at}}, indent=1) + '\n')
+        (d / 'metadata.json').write_text(json.dumps({'KPlugin': {
+            'Id': f'{tid}-{kind}', 'Name': f'{theme["name"]} – {AW.NAMES[kind]}', 'Authors': [{'Name': 'Markus'}],
+            'License': 'LicenseRef-TBD', 'Description': 'Accent wallpaper made with KDE-Themery (base + accent layer)'}}, indent=1) + '\n')
+    print(f'[kit-extras] accent wallpapers: {len(kinds)} designs × 2 modes × {sum(len(g) for g in WALL_GROUPS)} sizes', flush=True)
+
+
 def wallpapers(theme, presets, out, only):
+    if theme['style'].get('wallpapers'):
+        return accent_wallpapers(theme, out)
     st = theme['style']['wallpaper']; tid = theme['id']; jobs = []
     for p in presets:
         if only and p['id'] not in only:
@@ -139,14 +187,22 @@ def build(spec, out, only=None, preview=False):
         wallpapers(theme, presets, out, only)
     if 'sound' in what:
         sound(theme, out, preview)
-    tid = theme['id']; ws = theme['style']['wallpaper']
+    tid = theme['id']; ws = theme['style'].get('wallpaper', {})
     path = spec['_dir'] / 'pack.json'; pj = json.loads(path.read_text())
+    if theme['style'].get('wallpapers'):
+        wp_part = {'kind': 'plasma-wallpaper-package', 'per': 'design', 'format': 'accent-layer-1',
+                   'ids': [f'{tid}-{k}' for k in theme['style']['wallpapers']['kinds']],
+                   'about': 'one package per design for every colour: images/ + images_dark/ = neutral base, '
+                            'accent/<mode>/ = grey accent layer, contents/scene.json = format + watch; the shell\'s Avola '
+                            'Desktop plugin adds accent × layer live – KDE\'s picture wallpaper shows the base alone'}
+    else:
+        wp_part = {'kind': 'plasma-wallpaper-package', 'per': 'preset', 'id': f'{tid}-{ws.get("kind")}-<preset>',
+                   'about': 'images/ = light, images_dark/ = dark (Plasma picks by colour scheme); baseline JPEG, '
+                            + ', '.join(sz for g in WALL_GROUPS for sz in g) + ' – each screen shape framed on its own'}
     pj.setdefault('parts', {}).update({
         'cursors': {'kind': CU.KIND, 'per': 'preset-mode', 'id': f'{tid}-cursor-<preset>-<mode>',
                     'about': 'plasma-apply-cursortheme <id>; own presets use the one of their "from" preset'},
-        'wallpaper': {'kind': 'plasma-wallpaper-package', 'per': 'preset', 'id': f'{tid}-{ws["kind"]}-<preset>',
-                      'about': 'images/ = light, images_dark/ = dark (Plasma picks by colour scheme); baseline JPEG, '
-                               + ', '.join(sz for g in WALL_GROUPS for sz in g) + ' – each screen shape framed on its own'},
+        'wallpaper': wp_part,
         'sounds': {'kind': 'freedesktop-sound-theme', 'per': 'none', 'id': theme['style']['sound']['id']},
     })
     path.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
