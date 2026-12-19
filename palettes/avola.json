@@ -4,119 +4,97 @@
  "name": "Avola",
  "dark": {
   "name": "Avola Dark",
-  "neutral_tint": "#5B6B8F",
-  "bg_color": "#161B29",
-  "primary_container_bg": "#222A3D",
-  "secondary_container_bg": "#323C55",
-  "text_tint": "#E3E9F5",
-  "accent": "#4C6EF5",
+  "neutral_tint": "#8B8E96",
+  "bg_color": "#14161B",
+  "primary_container_bg": "#1C1E24",
+  "secondary_container_bg": "#2A2C33",
+  "text_tint": "#E9E9EC",
+  "accent": "#E6C15A",
   "success": "#7FB38A",
-  "warning": "#F6C453",
-  "destructive": "#E07A5F",
-  "window_hint": "#7C3AED",
-  "palette": {
-   "accent_blue": "#4C6EF5",
-   "accent_indigo": "#6366F1",
-   "accent_purple": "#7C3AED",
-   "accent_yellow": "#F6C453",
-   "ext_blue": "#4C6EF5",
-   "ext_purple": "#7C3AED",
-   "ext_indigo": "#6366F1",
-   "ext_yellow": "#F6C453"
-  }
+  "warning": "#F29E4C",
+  "destructive": "#E5484D",
+  "window_hint": "#E6C15A",
+  "palette": {}
  },
  "light": {
   "name": "Avola Light",
-  "neutral_tint": "#8A90A8",
-  "bg_color": "#EEF0FF",
+  "neutral_tint": "#6B6E76",
+  "bg_color": "#F4F4F6",
   "primary_container_bg": "#FFFFFF",
-  "secondary_container_bg": "#DFE3F7",
-  "text_tint": "#1B1F2E",
-  "accent": "#4C6EF5",
+  "secondary_container_bg": "#E6E6EA",
+  "text_tint": "#17181B",
+  "accent": "#B08A1E",
   "success": "#2F7D4A",
-  "warning": "#9A6B00",
-  "destructive": "#B23A2A",
-  "window_hint": "#7C3AED",
-  "palette": {
-   "accent_blue": "#4C6EF5",
-   "accent_indigo": "#4F46E5",
-   "accent_purple": "#7C3AED",
-   "accent_yellow": "#B7861A"
-  }
+  "warning": "#A65C00",
+  "destructive": "#B42A33",
+  "window_hint": "#B08A1E",
+  "palette": {}
  },
  "accents_dark": [
   [
-   "Blue",
-   "#4c6ef5"
+   "Avola gold",
+   "#e6c15a"
   ],
   [
-   "Indigo",
-   "#6366f1"
+   "Royal blue",
+   "#2556c9"
   ],
   [
-   "Violet",
-   "#7c3aed"
+   "Emerald",
+   "#1f9d6b"
   ],
   [
-   "Gold",
-   "#f6c453"
+   "Crimson",
+   "#c8323c"
   ],
   [
-   "Slate",
-   "#8a90a8"
-  ],
-  [
-   "Frost",
-   "#a9b8fb"
+   "Bright silver",
+   "#cfd4da"
   ]
  ],
  "accents_light": [
   [
-   "Blue",
-   "#4c6ef5"
+   "Avola gold",
+   "#b08a1e"
   ],
   [
-   "Indigo",
-   "#4f46e5"
+   "Royal blue",
+   "#2556c9"
   ],
   [
-   "Violet",
-   "#7c3aed"
+   "Emerald",
+   "#1f9d6b"
   ],
   [
-   "Gold",
-   "#b7861a"
+   "Crimson",
+   "#c8323c"
   ],
   [
-   "Slate",
-   "#5b6178"
-  ],
-  [
-   "Frost",
-   "#6b7fd7"
+   "Bright silver",
+   "#6b7280"
   ]
  ],
  "icons": {
-  "main": "#4c6ef5",
-  "end": "#7c3aed",
-  "mark": "#f6c453",
-  "shadow": "#1b1f2e",
-  "body": "#2a2d3a",
-  "edge": "#3a3f52"
+  "main": "#e6c15a",
+  "end": "#b08a1e",
+  "mark": "#fbefc8",
+  "shadow": "#0e0f13",
+  "body": "#1c1e24",
+  "edge": "#2a2c33"
  },
  "cursor": {
-  "edge": "#eef0ff",
-  "detail": "#1b1f2e"
+  "edge": "#e9e9ec",
+  "detail": "#0e0f13"
  },
  "wallpaper": {
-  "glow": "#2f2a6e",
-  "mid": "#191d33",
-  "outer": "#11141f",
-  "halo": "#f6c453",
+  "glow": "#2a2410",
+  "mid": "#15171c",
+  "outer": "#0e0f13",
+  "halo": "#e6c15a",
   "halo_opacity": 0.07
  },
  "avatar": {
-  "disc": "#1b1f2e",
-  "logo": "#f6c453"
+  "disc": "#0e0f13",
+  "logo": "#e6c15a"
  }
 }
