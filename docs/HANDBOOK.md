@@ -299,4 +299,5 @@ The logo, boot menu, boot splash and default login belong to the **image**. Them
 - The picks are recorded in the project doc `claude/avola-startup-and-logo.md`:
   - logo: Doorway + Yellowtail "Avola" + Inter "OS", in gold;
   - tagline: Quiet;
-  - boot menu, boot splash and login: layout A.
+  - boot menu, boot splash and login: layout A;
+  - wallpapers (`tools/avola_wallpapers.py`): Arches, Gold thread, Ripples, Folded light – dark + light, 5 screen shapes.

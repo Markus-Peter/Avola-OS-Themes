@@ -15,7 +15,10 @@ tools/generate.py, which is standard library only and leaves dist/avola/ alone.
   dist/avola/plymouth/avola/  Plymouth script theme: logo + tagline, a thin gold line fills with the boot progress;
                           disk-password field
   dist/avola/sddm/avola/  SDDM theme (Qt 6 QML, layout A): logo + tagline, user, password, session, clock, power row
+  dist/avola/wallpapers/avola-<kind>/  four Plasma wallpaper packages (Arches, Gold thread, Ripples, Folded light),
+                          each light (images/) and dark (images_dark/), one picture per screen shape
 """
+import json
 import os
 import shutil
 import sys
@@ -27,6 +30,7 @@ from PySide6.QtGui import QColor, QFont, QGuiApplication, QImage, QPainter  # no
 from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
 SRC = ROOT / 'branding' / 'avola'
 OUT = ROOT / 'dist' / 'avola'
 PREVIEW = ROOT / 'build' / 'avola-preview'
@@ -538,6 +542,27 @@ def sddm():
         'Theme-Id=avola\nTheme-API=2.0\nQtVersion=6\n')
 
 
+# ------------------------------------------------------------------ wallpapers
+
+WALL_SIZES = ('3840x2160', '2560x1600', '3440x1440', '5120x1440', '1440x2560')   # 16:9, 16:10, 21:9, 32:9, portrait
+
+
+def wallpapers():
+    import cv2
+    import avola_wallpapers as AW
+    for kind in AW.KINDS:
+        d = OUT / 'wallpapers' / f'avola-{kind}'
+        for mode, sub in (('light', 'images'), ('dark', 'images_dark')):
+            (d / 'contents' / sub).mkdir(parents=True)
+            for sz in WALL_SIZES:
+                w, h = map(int, sz.split('x'))
+                ok, buf = cv2.imencode('.jpg', AW.draw(kind, mode, w, h), [cv2.IMWRITE_JPEG_QUALITY, 90, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
+                (d / 'contents' / sub / f'{sz}.jpg').write_bytes(buf.tobytes())
+        (d / 'metadata.json').write_text(json.dumps({'KPlugin': {
+            'Id': f'avola-{kind}', 'Name': f'Avola – {AW.NAMES[kind]}', 'Authors': [{'Name': 'Markus-Peter'}],
+            'License': 'CC-BY-SA-4.0', 'Description': 'Avola OS wallpaper (dark and light)'}}, indent=1) + '\n')
+
+
 # ------------------------------------------------------------------ README
 
 README = '''# Avola OS start-up look – generated, do not edit by hand
@@ -553,6 +578,7 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `grub/avola/` | `/usr/share/grub/themes/avola/` (+ `GRUB_THEME`) | Boot menu, layout A |
 | `plymouth/avola/` | `/usr/share/plymouth/themes/avola/` | Boot splash, layout A (`plymouth-set-default-theme avola`) |
 | `sddm/avola/` | `/usr/share/sddm/themes/avola/` | Login, layout A (`[Theme] Current=avola`) |
+| `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
 
 Boot menu fonts: GRUB needs these as `.pf2` in the theme folder or `/boot/grub2/fonts/`
 (`grub2-mkfont -s <size> -o … AdwaitaSans-Regular.ttf`; bold from AdwaitaSans-Bold, or Inter as a stand-in):
@@ -602,6 +628,7 @@ def main():
     _, _, door = grub(); _GRUB_DOOR[0] = door
     plymouth()
     sddm()
+    wallpapers()
     (OUT / 'README.md').write_text(README)
     n = sum(1 for f in OUT.rglob('*') if f.is_file())
     print(f'wrote {n} files to dist/avola/')

@@ -1,0 +1,13 @@
+{
+ "KPlugin": {
+  "Id": "avola-thread",
+  "Name": "Avola \u2013 Gold thread",
+  "Authors": [
+   {
+    "Name": "Markus-Peter"
+   }
+  ],
+  "License": "CC-BY-SA-4.0",
+  "Description": "Avola OS wallpaper (dark and light)"
+ }
+}
