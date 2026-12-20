@@ -593,24 +593,24 @@ def waterfall(c, night):
     pool = c.below(np.full(w, fbot, np.float32), 2)
     pv = c.noise(147, (6, 12, 24)) * .3 + .85
     c.img = c.img * (1 - pool[..., None]) + poolc * pv[..., None] * pool[..., None]
-    c.flow = np.maximum(c.flow, pool * .12); c.angle = np.where(pool > .5, 0.0, c.angle)          # Markus 21:22: calmer pool
+    c.flow = np.maximum(c.flow, pool * .03); c.angle = np.where(pool > .5, 0.0, c.angle)          # Markus 21:22/21:25: the pool barely moves
     rings = np.zeros((h, w), np.float32)
     rcy = fbot + 4 * k                                                    # rings start where the fall hits the pool (Markus 21:19)
     for i in range(7):
         cv2.ellipse(rings, (int(w * .5 * 8), int(rcy * 8)), (int((110 + i * 100) * k * 8), int((16 + i * 13) * k * 8)), 0, 0, 360, 1 - i / 7, max(1, int(1.6 * k)), cv2.LINE_AA, 3)
     rings *= pool
     c.img += (c.acc * .5 + waterc * .5) * (rings * .32)[..., None]
-    c.pulse = np.maximum(c.pulse, rings * .5); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
+    c.pulse = np.maximum(c.pulse, rings * .3); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
     mist = np.exp(-((yy - fbot) / (70 * k)) ** 2) * np.exp(-((xx - w * .5) / (w * .22)) ** 2) * (.6 + .4 * c.noise(148, (6, 12)))
     c.img += (hx('#D8E6E4') * .7 + c.acc * .3) * (mist * (.45 if night else .6))[..., None]
-    c.flow = np.maximum(c.flow, mist * .45)
+    c.flow = np.maximum(c.flow, mist * .15)
     if not night:                                                          # sun shafts in the accent
         sh = np.clip(np.sin((xx - yy * .45) / (60 * k)) * 1.5 - .9, 0, 1) * np.clip(1 - yy / (h * .8), 0, 1) * np.exp(-((xx - w * .5) / (w * .3)) ** 2)
         c.img += (hx('#FFFFFF') * .5 + c.acc * .5) * (sh * .22)[..., None]; c.pulse = np.maximum(c.pulse, sh * .4)
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=90.0, amp_px=10.0, scale_px=100), pulse=dict(rate_hz=.25, depth=.35))   # Markus 21:22: fall livelier, pool calmer
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=14.0, scale_px=100), pulse=dict(rate_hz=.1, depth=.3))   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
@@ -685,7 +685,7 @@ def meteors(c, night):
         mwm = c.blur(np.clip(mw * 2.2, 0, 1), 8 * k)                      # Markus 21:24: the Milky Way moves like the fog
         c.flow = np.maximum(c.flow, mwm); c.angle = np.where(mwm > .03, math.atan2(.42 * 16 / 9 * .9 * h / w, 1), c.angle)
         c.pulse = np.maximum(c.pulse, mwm * .3); c.phase = np.where(mwm > .03, c.noise(167, (2, 4)), c.phase)
-        c.living = dict(flow=dict(speed_px=12.0, amp_px=13.0, scale_px=330), pulse=dict(rate_hz=.05, depth=.25))
+        c.living = dict(flow=dict(speed_px=6.0, amp_px=13.0, scale_px=330), pulse=dict(rate_hz=.03, depth=.25))   # Markus 21:26: slower
         hillc, snowc, tree = '#080B10', None, hx('#06080B')
     else:
         c.grad([(0, '#5E8EC2'), (.6, '#C7DCEC'), (1, '#E9F0F5')], 1.0)
