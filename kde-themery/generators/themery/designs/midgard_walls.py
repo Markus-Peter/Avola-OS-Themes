@@ -48,6 +48,7 @@ class Canvas:
         self.img = np.zeros((h, w, 3), np.float32)
         self.flow = np.zeros((h, w), np.float32); self.angle = np.zeros((h, w), np.float32)
         self.pulse = np.zeros((h, w), np.float32); self.phase = np.zeros((h, w), np.float32)
+        self.living = {}                       # per-scene overrides of the motion settings (scene.json "motion")
 
     # value noise, smooth, 0…1, reproducible
     def noise(self, seed, scales, w=None, h=None):
@@ -236,8 +237,10 @@ def stones(c, night):
         c.img += (spark * 60)[..., None]; c.pulse = np.maximum(c.pulse, spark * .8)
         c.phase = np.where(spark > 0, c.noise(231, (80, 160)), c.phase)
         c.img *= (1 - np.clip((yy - fl[None, :]) / (500 * k), 0, 1) * .12)[..., None]
-    watch = dict(cx=w * .78 if night else w * .22, cy=h * .2, r=112 * k, stars=False)
-    parts = [dict(kind='snow', density=.45 if night else .25, size=[.6, 3.0], speed=[18, 45], drift=.25, colour='#F2F5F8', depth=3)]
+    # Markus 21:05: the watch above the great stone, in the dark sky between the aurora and the hills; runes and snow way slower
+    watch = dict(cx=cx, cy=h * .405, r=92 * k, stars=False)
+    c.living = dict(pulse=dict(rate_hz=.035, depth=.45))
+    parts = [dict(kind='snow', density=.45 if night else .25, size=[.6, 3.0], speed=[7, 18], drift=.2, colour='#F2F5F8', depth=3)]
     return watch, parts
 
 
@@ -385,6 +388,11 @@ def _paint(kind, mode, w, h, acc):
     c = Canvas(w, h, acc)
     watch, parts = SCENES[kind](c, mode == 'dark')
     return c, watch, parts
+
+
+def living(kind, mode, w=320, h=180):
+    """the scene's own motion settings (merged over the defaults in scene.json)"""
+    return _paint(kind, mode, w, h, '#000000')[0].living
 
 
 def layers(kind, mode, w, h):

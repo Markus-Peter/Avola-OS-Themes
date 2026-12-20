@@ -215,6 +215,13 @@ def _living_job(job):
     return kind, mode, at, watch['stars'], parts
 
 
+def _merge(a, b):
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
 def living_wallpapers(theme, out):
     import importlib
     tid = theme['id']; spec = theme['style']['wallpapers']; kinds = spec['kinds']; design = spec['design']
@@ -242,7 +249,7 @@ def living_wallpapers(theme, out):
             'name': M.NAMES[kind],
             'watch': {'stars_default': stars, 'at': at['dark'], 'at_by_mode': at},
             'motion': {'format': 'motion-1', 'about': MOTION_ABOUT, 'files': 'motion/<mode>/<WxH>.png',
-                       **LIVING, 'particles': parts}}, indent=1) + '\n')
+                       **_merge(LIVING, M.living(kind, 'dark') if hasattr(M, 'living') else {}), 'particles': parts}}, indent=1) + '\n')
         (d / 'metadata.json').write_text(json.dumps({'KPlugin': {
             'Id': f'{tid}-{kind}', 'Name': f'{theme["name"]} – {M.NAMES[kind]}', 'Authors': [{'Name': 'Markus'}],
             'License': 'LicenseRef-TBD', 'Description': 'Living accent wallpaper made with KDE-Themery (base + accent layer + motion)'}}, indent=1) + '\n')
