@@ -162,7 +162,7 @@ def stones(c, night):
         up = np.clip((curve - yy) / (h * .19), 0, 1); band = np.exp(-((yy - curve) / (h * .032)) ** 2); tail = np.exp(-up * 2.4) * (yy < curve)
         aur = (band * .85 + tail * .5) * rays * (.55 + .45 * c.noise(222, (3, 6)))
         c.img += c.acc * (aur * .85)[..., None] + hx('#7A5FA8') * (np.clip(up - .45, 0, 1) * tail * rays * .25)[..., None]
-        c.flow = np.maximum(c.flow, np.clip(aur * .25, 0, 1)); c.angle = np.where(aur > .05, 0.0, c.angle)   # Markus 22:06: no jittering points
+        c.flow = np.maximum(c.flow, np.clip(aur * .7, 0, 1)); c.angle = np.where(aur > .05, 0.0, c.angle)    # Markus 22:15: a bit more, in big soft waves
         wave = (xx / w * 1.6 + c.noise(224, (2, 4)) * .4) % 1.0                             # slow light waves along the curtain
         c.pulse = np.maximum(c.pulse, np.clip(aur * 1.2, 0, 1) * .6); c.phase = np.where(aur > .05, wave, c.phase)
         c.glow(w * .17, h * .16, 150 * k, 150 * k, hx('#A8B4BE'), .28)
@@ -247,7 +247,7 @@ def stones(c, night):
         c.img *= (1 - np.clip((yy - fl[None, :]) / (500 * k), 0, 1) * .12)[..., None]
     # Markus 21:05: the watch above the great stone, in the dark sky between the aurora and the hills; runes and snow way slower
     watch = dict(cx=cx, cy=h * .405, r=92 * k, stars=False)
-    c.living = dict(pulse=dict(rate_hz=0.105, depth=.45))
+    c.living = dict(flow=dict(amp_px=10.0, scale_px=700, speed_px=6.0), pulse=dict(rate_hz=0.105, depth=.45))
     parts = [dict(kind='snow', density=.45 if night else .25, size=[.6, 3.0], speed=[25, 65], sway=30, colour='#F2F5F8')]
     return watch, parts
 
@@ -342,7 +342,7 @@ def hills(c, night):
             mists = np.maximum(mists, band)
     c.flow = np.maximum(c.flow, np.clip(mists * 2.5, 0, 1)); c.angle = np.where(mists > .03, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(mists * 2, 0, 1) * .5); c.phase = np.where(mists > .03, c.noise(52, (2, 4)), c.phase)
-    c.living = dict(flow=dict(amp_px=26.0, scale_px=700, speed_px=14.0), pulse=dict(rate_hz=.12))   # Markus 22:07: it must move
+    c.living = dict(flow=dict(amp_px=26.0, scale_px=700, speed_px=9.0), pulse=dict(rate_hz=.09))   # 22:16: a bit slower   # Markus 22:07: it must move
     watch = dict(cx=w * .3, cy=h * .22, r=105 * k, stars=False) if night else dict(cx=w * .72, cy=h * .2, r=105 * k, stars=False)
     return watch, []
 
@@ -637,7 +637,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=20.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=28.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
@@ -667,7 +667,7 @@ def river(c, night):
     c.pulse = np.maximum(c.pulse, np.clip(gl * 1.3, 0, 1)); c.phase = np.where(gl > .05, c.noise(133, (60, 120)), c.phase)
     c.flow = np.maximum(c.flow, riv * .7); c.angle = np.where(riv > .05, math.pi / 2, c.angle)
     watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=6.0, amp_px=4.5), pulse=dict(rate_hz=.24))   # Markus 22:10: less and slower
+    c.living = dict(flow=dict(speed_px=4.0, amp_px=3.2), pulse=dict(rate_hz=.16))   # 22:17: less and slower again   # Markus 22:10: less and slower
     return watch, []
 
 
