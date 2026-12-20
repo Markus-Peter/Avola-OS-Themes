@@ -187,12 +187,16 @@ def accent_wallpapers(theme, out):
     print(f'[kit-extras] accent wallpapers: {len(kinds)} designs × 2 modes × {sum(len(g) for g in WALL_GROUPS)} sizes', flush=True)
 
 
-MOTION_ABOUT = ('motion-1 – a living wallpaper (Midgard, Markus 20 Dec 2026). motion/<mode>/<WxH>.png is RGBA at a quarter of the '
-                'picture size: R = flow amount 0…1 (push the pixel by a slowly scrolling noise), G = flow direction 0…255 = 0…360° '
-                '(0 = right, 90° = down), B = pulse amount 0…1 (brightness breathing), A = pulse phase 0…1 (when in the cycle). '
-                'Apply flow and pulse to the composed picture (base + accent × layer). particles: drawn live, no pictures. '
-                'Speed and strength sliders scale flow.speed, pulse.rate and the particle speeds / flow.amp_px, pulse.depth.')
-LIVING = dict(flow=dict(amp_px=7.0, scale_px=180, speed_px=10.0), pulse=dict(rate_hz=.12, depth=.45),
+MOTION_ABOUT = ('motion-1 – a living wallpaper (Midgard, Markus 20 Dec 2026). Units: px are pixels of a 1920-wide picture – multiply by '
+                'screen width / 1920. motion/<mode>/<WxH>.png is RGBA at a quarter of the picture size: R = flow amount 0…1, '
+                'G = flow direction 0…255 = 0…360° (0 = right, 90° = down), B = pulse amount 0…1, A = pulse phase 0…1. '
+                'Sliders: sp = 0.2 + 1.6 × speed, st = 0.3 + 1.4 × strength (both 1.0 at the default 0.5). '
+                'Flow: n = value noise (smoothstep, lattice cell = flow.scale_px) at (p − t·sp·flow.speed_px·dir); '
+                'd = R · flow.amp_px · st · (2n − 1); sample the composed picture (base + accent × layer) at '
+                'p + d·(1.5·cos a − 0.4·sin a, 1.5·sin a + 0.6·cos a). '
+                'Pulse: colour × (1 + B · pulse.depth · st · sin(2π(t · sp · pulse.rate_hz + A))). '
+                'Particles are drawn live on top, see claude/midgard-2026-12-4-shell-handover.md.')
+LIVING = dict(flow=dict(amp_px=7.0, scale_px=352, speed_px=10.0), pulse=dict(rate_hz=.36, depth=.45),
               speed_default=.5, strength_default=.5)
 
 

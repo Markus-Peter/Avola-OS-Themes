@@ -241,8 +241,8 @@ def stones(c, night):
         c.img *= (1 - np.clip((yy - fl[None, :]) / (500 * k), 0, 1) * .12)[..., None]
     # Markus 21:05: the watch above the great stone, in the dark sky between the aurora and the hills; runes and snow way slower
     watch = dict(cx=cx, cy=h * .405, r=92 * k, stars=False)
-    c.living = dict(pulse=dict(rate_hz=.035, depth=.45))
-    parts = [dict(kind='snow', density=.45 if night else .25, size=[.6, 3.0], speed=[7, 18], drift=.2, colour='#F2F5F8', depth=3)]
+    c.living = dict(pulse=dict(rate_hz=0.105, depth=.45))
+    parts = [dict(kind='snow', density=.45 if night else .25, size=[.6, 3.0], speed=[25, 65], sway=30, colour='#F2F5F8')]
     return watch, parts
 
 
@@ -433,10 +433,10 @@ def rain(c, night):
     c.img += (hx('#9AABB3') if night else hx('#E8EDEF')) * (rings * .35)[..., None]
     c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, ph, c.phase)
     watch = dict(cx=w * .3, cy=h * .24, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=4.0), pulse=dict(rate_hz=.05))          # Markus 21:45: all slower, like the snow
+    c.living = dict(flow=dict(speed_px=4.0), pulse=dict(rate_hz=0.15))          # Markus 21:45: all slower, like the snow
     parts = [dict(kind='rain', density=.42 if night else .33,           # Markus 21:38: a bit less
-                   size=[.6, 1.3], length=[12, 24], speed=[140, 230], angle_deg=100,
-                  colour='#AEBDC4' if night else '#F4F7F8', alpha=.35, depth=3)]
+                   width=[1.2, 2.4], length=[12, 24], speed=[67, 110], angle_deg=100,
+                  colour='#AEBDC4' if night else '#F4F7F8', alpha=.35)]
     return watch, parts
 
 
@@ -473,9 +473,8 @@ def snow(c, night):
         sp = c.noise(111, (300, 600)); spark = np.clip((sp - .93) * 14, 0, 1) * (yy > fl[None, :])
         c.img += (spark * 55)[..., None]; c.pulse = np.maximum(c.pulse, spark * .8); c.phase = np.where(spark > 0, c.noise(112, (80, 160)), c.phase)
     watch = dict(cx=w * .3, cy=h * .3, r=100 * k, stars=False)
-    c.living = dict(pulse=dict(rate_hz=.06))
-    parts = [dict(kind='snow', density=.8 if night else .55, size=[.6, 3.6], speed=[10, 30], drift=.35, colour='#F2F5F8', depth=3,
-                  gust=dict(every_s=[25, 60], strength=.6))]
+    c.living = dict(pulse=dict(rate_hz=0.18))
+    parts = [dict(kind='snow', density=.8 if night else .55, size=[.6, 3.6], speed=[36, 108], sway=30, colour='#F2F5F8')]
     return watch, parts
 
 
@@ -519,8 +518,8 @@ def surf(c, night):
     c.img += foam * (fo * .8)[..., None]
     c.pulse = np.maximum(c.pulse, np.clip(fo, 0, 1) * .7); c.phase = np.where(fo > .05, (yy / h) % 1.0, c.phase)
     watch = dict(cx=w * .16, cy=h * .2, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=6.0, amp_px=4.0), pulse=dict(rate_hz=.06))           # Markus 21:38: slower water
-    parts = [dict(kind='meteor', every_s=[12, 40], length=[120, 320], speed=[700, 1200], angle_deg=[20, 40], colour='accent', area=[0, 0, .65, .45])] if night else []
+    c.living = dict(flow=dict(speed_px=6.0, amp_px=4.0), pulse=dict(rate_hz=0.18))           # Markus 21:38: slower water
+    parts = [dict(kind='meteor', every_s=[6, 20], length=[120, 320], speed=[500, 580], duration_s=.9, width=3.2, angle_deg=[20, 40], colour='accent', area=[0, 0, .55, .27])] if night else []
     return watch, parts
 
 
@@ -558,7 +557,7 @@ def meadow(c, night):
     c.flow = np.maximum(c.flow, np.clip(g * 2, 0, 1) * np.clip((yy - h * .55) / (h * .2), 0, 1)); c.angle = np.where(g > .02, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(pol + fl * (.6 if night else .2), 0, 1)); c.phase = np.where(pol + fl > .05, c.noise(123, (80, 160)), c.phase)
     watch = dict(cx=w * .24, cy=h * .22, r=100 * k, stars=False)
-    c.living = dict(flow=dict(scale_px=380, speed_px=7.0, amp_px=14.0), pulse=dict(rate_hz=.05, depth=.6))   # Markus 21:45: strength ok, much slower
+    c.living = dict(flow=dict(scale_px=380, speed_px=7.0, amp_px=14.0), pulse=dict(rate_hz=0.15, depth=.6))   # Markus 21:45: strength ok, much slower
     return watch, []
 
 
@@ -615,7 +614,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=14.0, scale_px=100), pulse=dict(rate_hz=.1, depth=.3))   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=14.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
@@ -673,7 +672,7 @@ def fog(c, night):
     c.flow = np.maximum(c.flow, np.clip(F2 * 1.3, 0, 1)); c.angle = np.where(F2 > .03, math.radians(-8), c.angle)   # drifting, slightly rising
     c.pulse = np.maximum(c.pulse, np.clip(F2 * 1.2, 0, 1) * .35); c.phase = np.where(F2 > .03, c.noise(155, (2, 4)), c.phase)  # thinning and thickening
     watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=15.0, amp_px=15.0, scale_px=330), pulse=dict(rate_hz=.05, depth=.25))       # Markus 21:20: the middle way
+    c.living = dict(flow=dict(speed_px=15.0, amp_px=15.0, scale_px=330), pulse=dict(rate_hz=0.15, depth=.25))       # Markus 21:20: the middle way
     return watch, []
 
 
@@ -690,7 +689,7 @@ def meteors(c, night):
         mwm = c.blur(np.clip(mw * 2.2, 0, 1), 8 * k)                      # Markus 21:24: the Milky Way moves like the fog
         c.flow = np.maximum(c.flow, mwm); c.angle = np.where(mwm > .03, math.atan2(.42 * 16 / 9 * .9 * h / w, 1), c.angle)
         c.pulse = np.maximum(c.pulse, mwm * .3); c.phase = np.where(mwm > .03, c.noise(167, (2, 4)), c.phase)
-        c.living = dict(flow=dict(speed_px=6.0, amp_px=13.0, scale_px=330), pulse=dict(rate_hz=.03, depth=.25))   # Markus 21:26: slower
+        c.living = dict(flow=dict(speed_px=6.0, amp_px=13.0, scale_px=330), pulse=dict(rate_hz=0.09, depth=.25))   # Markus 21:26: slower
         hillc, snowc, tree = '#080B10', None, hx('#06080B')
     else:
         c.grad([(0, '#5E8EC2'), (.6, '#C7DCEC'), (1, '#E9F0F5')], 1.0)
@@ -743,7 +742,7 @@ def meteors(c, night):
         sn = np.clip(tm - np.roll(tm, int(2 * k), axis=0), 0, 1) * .8; c.over(sn, hx('#F4F7FA'))
     c.flow = np.maximum(c.flow, c.blur(tm, 2 * k) * .25 * (yy < ty - H * .35))
     watch = dict(cx=w * .3, cy=h * .3, r=100 * k, stars=False) if night else dict(cx=w * .3, cy=h * .28, r=100 * k, stars=False)
-    parts = [dict(kind='meteor', every_s=[12, 40], length=[120, 320], speed=[700, 1200], angle_deg=[20, 40], colour='accent', area=[0, 0, 1, .55])] if night else []
+    parts = [dict(kind='meteor', every_s=[6, 20], length=[120, 320], speed=[500, 580], duration_s=.9, width=3.2, angle_deg=[20, 40], colour='accent', area=[0, 0, .8, .33])] if night else []
     return watch, parts
 
 SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake, 'rain': rain, 'snow': snow, 'surf': surf, 'meadow': meadow, 'waterfall': waterfall, 'river': river, 'fog': fog, 'meteors': meteors}
