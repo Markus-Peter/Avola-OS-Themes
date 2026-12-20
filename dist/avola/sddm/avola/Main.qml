@@ -13,6 +13,24 @@ Rectangle {
     property string userName: userModel.lastUser
     property int sessionIndex: Math.max(0, sessionModel.lastIndex)
 
+    // Optional: the current theme's wallpaper behind the login (theme.conf.user, written by the shell's helper –
+    // Markus 20 Dec 2026). Without it the plain Avola background stays. A veil in the background colour keeps the
+    // text readable; its strength is wallpaperVeil (0..1).
+    Image {
+        anchors.fill: parent
+        visible: status === Image.Ready
+        source: config.wallpaper ? (String(config.wallpaper).indexOf("/") === 0 ? "file://" + config.wallpaper : config.wallpaper) : ""
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true; smooth: true
+        sourceSize.width: root.width; sourceSize.height: root.height
+    }
+    Rectangle {
+        anchors.fill: parent
+        visible: config.wallpaper ? true : false
+        color: config.background
+        opacity: config.wallpaperVeil ? Number(config.wallpaperVeil) : 0.55
+    }
+
     function login() { sddm.login(root.userName, password.text, root.sessionIndex) }
 
     // logo + tagline
