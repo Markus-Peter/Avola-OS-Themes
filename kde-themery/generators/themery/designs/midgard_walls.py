@@ -20,8 +20,9 @@ import math
 import cv2
 import numpy as np
 
-KINDS = ('stones', 'aurora', 'hills', 'lake')
-NAMES = {'stones': 'Rune circle', 'aurora': 'Aurora over the fjord', 'hills': 'Misty hills', 'lake': 'Firefly lake'}
+KINDS = ('stones', 'aurora', 'hills', 'lake', 'rain', 'snow', 'surf', 'meadow')
+NAMES = {'stones': 'Rune circle', 'aurora': 'Aurora over the fjord', 'hills': 'Misty hills', 'lake': 'Firefly lake',
+         'rain': 'Rain on the fjord', 'snow': 'Snow in the birches', 'surf': 'Sea cliffs', 'meadow': 'Midsummer meadow'}
 
 # Only runes without a right-wing history: never Algiz, Tiwaz, Othala, Sowilo, Hagalaz. Jera left out too
 # (drawn small it can look like Sowilo). Used: Fehu, Uruz, Ansuz, Raidō, Kaunan, Gebo, Wunjo.
@@ -379,7 +380,183 @@ def lake(c, night):
     return watch, []
 
 
-SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake}
+def rain(c, night):
+    """Rain on the fjord. Night: harbour boathouses with lit windows, their light in the accent on the wet water.
+    Day: a grey rainy fjord, the boathouses painted in the accent. The rain itself is drawn live (particles)."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    shore = h * .62
+    if night:
+        c.grad([(0, '#141C21'), (.55, '#26333A'), (1, '#26333A')], 1.0)
+        cols = ('#1C262C', '#151E23'); tint = '#0B1114'
+    else:
+        c.grad([(0, '#7F8C94'), (.55, '#B4BDC2'), (1, '#B4BDC2')], 1.0)
+        cols = ('#8A979F', '#6D7B84'); tint = '#6F7E86'
+    cl = c.noise(100, (2, 4, 8, 16)); clouds = np.clip(1 - yy / (h * .55), 0, 1) * cl
+    c.img += (hx('#55646A') if night else hx('#E1E6E9')) * (clouds * (.5 if night else .35))[..., None]
+    c.flow = np.maximum(c.flow, clouds * .7); c.angle = np.where(clouds > .05, 0.0, c.angle)
+    c.over(c.below(c.peaks(101, shore - 10 * k, 230 * k, 6)), hx(cols[0]))
+    c.over(c.below(c.peaks(102, shore, 120 * k, 9)), hx(cols[1]))
+    # mist in the valleys
+    mist = np.exp(-((yy - (shore - 60 * k)) / (55 * k)) ** 2) * np.clip(c.noise(103, (3, 6, 12)) * 1.5 - .3, 0, 1)
+    c.img += (hx('#8FA0A8') if night else hx('#DDE3E6')) * (mist * (.25 if night else .4))[..., None]
+    c.flow = np.maximum(c.flow, mist)
+    # boathouses on stilts at the right
+    r = np.random.default_rng(104); win = np.zeros((h, w), np.float32)
+    for i in range(4):
+        x = w * (.62 + .075 * i) + 10 * k * r.random(); bw = (54 + 18 * r.random()) * k; bh = bw * .55; y0 = shore + 4 * k
+        m = np.zeros((h, w), np.float32)
+        cv2.fillConvexPoly(m, (np.array([[x - bw / 2, y0], [x - bw / 2, y0 - bh], [x + bw / 2, y0 - bh], [x + bw / 2, y0]]) * 8).astype(np.int32), 1.0, cv2.LINE_AA, 3)
+        c.over(m * (.55 if night else .95), c.acc * (.45 if night else .85))
+        roof = np.array([[x - bw * .6, y0 - bh], [x, y0 - bh - bw * .38], [x + bw * .6, y0 - bh]]) * 8
+        cv2.fillConvexPoly(c.img, roof.astype(np.int32), (hx('#101518') if night else hx('#3B4146')).tolist(), cv2.LINE_AA, 3)
+        if night and i != 2:
+            wm = np.zeros((h, w), np.float32)
+            cv2.rectangle(wm, (int(x - bw * .12), int(y0 - bh * .7)), (int(x + bw * .12), int(y0 - bh * .3)), 1.0, -1); win = np.maximum(win, wm)
+    if night:
+        c.over(win, hx('#FFD9A0')); c.img += hx('#FFC880') * c.blur(win, 8 * k)[..., None] * 1.3
+    c.reflect(shore + 4 * k, 16, 105, tint, .5)
+    if night:                                                            # long light streaks on the wet water, in the accent
+        st = c.blur(win, 2 * k); st = cv2.resize(cv2.resize(st[:int(shore)], (w, 1), interpolation=cv2.INTER_AREA), (w, h - int(shore)))
+        streak = np.zeros((h, w), np.float32); streak[int(shore):] = st * np.linspace(1, .2, h - int(shore), dtype=np.float32)[:, None] * 4
+        streak *= .6 + .4 * c.noise(106, (40, 80, 160))
+        c.img += (c.acc * .6 + hx('#FFC880') * .4) * np.clip(streak, 0, 1)[..., None] * .5
+        c.pulse = np.maximum(c.pulse, np.clip(streak, 0, 1) * .5); c.phase = np.where(streak > .02, c.noise(107, (60, 120)), c.phase)
+    # rain rings on the water, breathing
+    rings = np.zeros((h, w), np.float32); ph = np.zeros((h, w), np.float32)
+    for _ in range(int(70 * w / h * 9 / 16)):
+        x, y = r.random() * w, shore + 10 * k + r.random() * (h - shore - 10 * k); s = (3 + 9 * (y - shore) / (h - shore)) * k
+        m = np.zeros((h, w), np.float32); cv2.ellipse(m, (int(x * 8), int(y * 8)), (int(s * 8), int(s * .3 * 8)), 0, 0, 360, .6, max(1, int(k)), cv2.LINE_AA, 3)
+        rings = np.maximum(rings, m); ph[m > .05] = r.random()
+    c.img += (hx('#9AABB3') if night else hx('#E8EDEF')) * (rings * .35)[..., None]
+    c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, ph, c.phase)
+    watch = dict(cx=w * .3, cy=h * .24, r=100 * k, stars=False)
+    parts = [dict(kind='rain', density=.7 if night else .55, size=[.6, 1.3], length=[14, 30], speed=[380, 620], angle_deg=100,
+                  colour='#AEBDC4' if night else '#F4F7F8', alpha=.35, depth=3)]
+    return watch, parts
+
+
+def snow(c, night):
+    """Snowfall in a birch forest. Night: twilight blue, the last light low in the sky in the accent.
+    Day: a bright snowy morning, the winter sun's haze touched with the accent. Snow falls live."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    if night:
+        c.grad([(0, '#111A2A'), (.6, '#2A3446'), (1, '#3A4352')], 1.2)
+        c.glow(w * .5, h * .62, w * .7, 150 * k, c.acc, .35)
+        trunk = [hx('#4A5260'), hx('#7C8592'), hx('#B8BEC6')]; ground = '#8D99A6'; bark = (24, 26, 30)
+    else:
+        c.grad([(0, '#9DB9D6'), (.6, '#E3EBF2'), (1, '#F1F4F7')], 1.0)
+        c.glow(w * .72, h * .3, 380 * k, 300 * k, hx('#FFFFFF'), .7); c.glow(w * .72, h * .3, 420 * k, 320 * k, c.acc, .12)
+        trunk = [hx('#C8CED6'), hx('#E2E6EA'), hx('#F7F8FA')]; ground = '#F3F6F9'; bark = (60, 64, 68)
+    r = np.random.default_rng(110)
+    for layer, (n, wid) in enumerate(((26, 5), (15, 9), (8, 16))):
+        for _ in range(int(n * w / h * 9 / 16)):
+            x = r.random() * w; ww = max(2, int(wid * k * (.7 + .6 * r.random())))
+            if abs(x - w * .3) < w * (.06 + .03 * layer):                   # a clearing for the watch
+                continue
+            cv2.rectangle(c.img, (int(x), 0), (int(x + ww), h), trunk[layer].tolist(), -1)
+            for _ in range(int(6 + 4 * layer)):                           # birch marks: short, soft dashes
+                yk = r.random() * h; L = ww * (.3 + .5 * r.random()); x0 = x + r.random() * (ww - L)
+                cv2.line(c.img, (int(x0), int(yk)), (int(x0 + L), int(yk + k)), [v * .9 + 20 for v in bark], max(1, int(ww * .12)), cv2.LINE_AA)
+            if layer > 0:
+                cv2.line(c.img, (int(x + ww), 0), (int(x + ww), h), [v * .8 for v in trunk[layer].tolist()], max(1, ww // 5))
+        if layer < 2:
+            c.img = c.img * (1 - (.3 if night else .25)) + hx('#2A3446' if night else '#E3EBF2') * (.3 if night else .25)    # depth haze
+    fl = np.full(w, h * .76, np.float32) + 18 * k * np.sin(np.linspace(0, 7, w, dtype=np.float32)); c.over(c.below(fl, 3), hx(ground))
+    if night:
+        c.img += c.acc * (np.exp(-((yy - fl[None, :]) / (40 * k)) ** 2) * .1)[..., None]
+    else:
+        sp = c.noise(111, (300, 600)); spark = np.clip((sp - .93) * 14, 0, 1) * (yy > fl[None, :])
+        c.img += (spark * 55)[..., None]; c.pulse = np.maximum(c.pulse, spark * .8); c.phase = np.where(spark > 0, c.noise(112, (80, 160)), c.phase)
+    watch = dict(cx=w * .3, cy=h * .3, r=100 * k, stars=False)
+    c.living = dict(pulse=dict(rate_hz=.06))
+    parts = [dict(kind='snow', density=.8 if night else .55, size=[.6, 3.6], speed=[10, 30], drift=.35, colour='#F2F5F8', depth=3,
+                  gust=dict(every_s=[25, 60], strength=.6))]
+    return watch, parts
+
+
+def surf(c, night):
+    """Sea cliffs and surf. Night: the moon's path on the sea in the accent. Day: a low evening sun, its glow in the
+    accent, foam washing against the rocks."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    hz = h * .56
+    if night:
+        c.grad([(0, '#070C14'), (.56, '#1B2838'), (1, '#1B2838')], 1.1); c.stars(120, 380, hz * .9, 190)
+        mx, my = w * .38, h * .2; c.glow(mx, my, 200 * k, 200 * k, hx('#B8C4D0'), .4)
+        cv2.circle(c.img, (int(mx * 8), int(my * 8)), int(30 * k * 8), (226, 230, 232), -1, cv2.LINE_AA, 3)
+        sea0, sea1, rock, foam = '#122233', '#070E16', '#0D1114', hx('#8FA3B2')
+    else:
+        c.grad([(0, '#3E5A7C'), (.4, '#C9A98E'), (.56, '#F0C9A0'), (1, '#F0C9A0')], 1.0)
+        mx, my = w * .38, hz - 30 * k; c.glow(mx, my, 360 * k, 140 * k, hx('#FFD9A8'), .55); c.glow(mx, my, 300 * k, 120 * k, c.acc, .2)
+        c.glow(mx, my, 34 * k, 34 * k, hx('#FFFFFF'), .95)
+        sea0, sea1, rock, foam = '#4F6F86', '#203646', '#2A2E31', hx('#F4F2EE')
+    cl = np.clip(c.noise(113, (3, 6, 12, 24)) * 1.8 - .8, 0, 1) * np.exp(-((yy - h * .3) / (h * .12)) ** 2)
+    c.img = c.img * (1 - cl[..., None] * .5) + (hx('#2A3646') if night else hx('#F6E2CF')) * (cl * .5)[..., None]
+    c.flow = np.maximum(c.flow, cl * .6)
+    sea = (yy > hz).astype(np.float32); t = np.clip((yy - hz) / (h - hz), 0, 1)
+    seacol = hx(sea0)[None, None, :] * (1 - t[..., None]) + hx(sea1)[None, None, :] * t[..., None]
+    c.img = c.img * (1 - sea[..., None]) + seacol * sea[..., None]
+    wav = c.noise(114, (8, 16, 32, 64)); waves = np.zeros((h, w), np.float32)
+    for i in range(16):
+        y0 = hz + 6 * k + (i ** 1.7) * 5.2 * k
+        waves = np.maximum(waves, np.exp(-((yy - y0 - 3 * k * np.sin(xx / ((60 + i * 15) * k) + i * 1.7)) / ((1 + i * .45) * k)) ** 2) * np.clip(wav * 2.2 - 1, 0, 1))
+    c.img += foam * (waves * (.35 if night else .45))[..., None]
+    streaks = np.clip(np.sin((yy - hz) / (3.2 * k) + 3 * c.noise(118, (40, 80))) * 1.6 - .6, 0, 1)
+    path = np.exp(-((xx - mx) / ((8 * k + (yy - hz) * .16))) ** 2) * sea * streaks                               # moon / sun path
+    c.img += (c.acc * .7 + hx('#FFFFFF') * .3) * (path * (.55 if night else .4))[..., None]
+    c.pulse = np.maximum(c.pulse, np.clip(path * 1.4, 0, 1)); c.phase = np.where(path > .05, c.noise(115, (60, 120)), c.phase)
+    c.flow = np.maximum(c.flow, sea * (.45 + .3 * waves)); c.angle = np.where(sea > 0, math.pi / 2, c.angle)                 # waves roll in
+    edge = w * .7 - .5 * (yy - h * .26) + 40 * k * (c.noise(116, (10, 20, 40))[:, :1] - .5) * 2
+    top = h * .26 + 50 * k * np.clip((xx - w * .7) / (w * .3), 0, 1)
+    cliff = ((xx > edge) & (yy > top)).astype(np.float32)
+    tex = c.noise(117, (20, 40, 80, 160)); c.img = c.img * (1 - cliff[..., None]) + (hx(rock) * (.65 + .7 * tex[..., None])) * cliff[..., None]
+    grass = cliff * (yy < top + 14 * k); c.over(grass, hx('#2E3B26') if night else hx('#5C6E3A'))
+    fo = np.exp(-((xx - edge) / (26 * k)) ** 2) * (yy > hz + 20 * k) * np.clip(wav * 2 - .6, 0, 1)
+    c.img += foam * (fo * .8)[..., None]
+    c.pulse = np.maximum(c.pulse, np.clip(fo, 0, 1) * .7); c.phase = np.where(fo > .05, (yy / h) % 1.0, c.phase)
+    watch = dict(cx=w * .16, cy=h * .2, r=100 * k, stars=False)
+    c.living = dict(flow=dict(speed_px=14.0, amp_px=5.0))
+    return watch, []
+
+
+def meadow(c, night):
+    """A midsummer meadow. Night: a light summer night, wildflowers glowing faintly in the accent, a few stars.
+    Day: evening sun, wildflowers in the accent, pollen floating. The grass sways in slow waves."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    if night:
+        c.grad([(0, '#121A2E'), (.55, '#33405A'), (.68, '#5A5A6E'), (1, '#5A5A6E')], 1.0); c.stars(121, 160, h * .4, 150)
+        hill = ('#263024', '#1A2219'); blade = hx('#141B12'); sun = None
+    else:
+        c.grad([(0, '#3A4A6A'), (.5, '#D9A982'), (.68, '#F3D2A6'), (1, '#F3D2A6')], 1.1)
+        sx, sy = w * .78, h * .6; c.glow(sx, sy, 300 * k, 260 * k, hx('#FFE0B0'), .8); c.glow(sx, sy, 50 * k, 50 * k, hx('#FFFFFF'), .95)
+        hill = ('#4A5A48', '#35452F'); blade = hx('#1F2A17'); sun = (sx, sy)
+    c.over(c.below(c.ridge(120, h * .64, 18 * k, 2)), hx(hill[0])); c.over(c.below(c.ridge(121, h * .68, 14 * k, 3)), hx(hill[1]))
+    r = np.random.default_rng(122); grass = np.zeros((h, w), np.float32)
+    for _ in range(int(3200 * w / h * 9 / 16)):
+        x = r.random() * w; hh = (60 + r.random() * 280) * k; bend = (r.random() - .3) * 30 * k; y0 = h + 2
+        pts = (np.array([[x, y0], [x + bend * .4, y0 - hh * .6], [x + bend, y0 - hh]]) * 8).astype(np.int32)
+        cv2.polylines(c.img, [pts], False, (blade * (.7 + .6 * r.random())).tolist(), max(1, int(k)), cv2.LINE_AA, 3)
+        cv2.polylines(grass, [pts], False, 1.0, max(1, int(k)), cv2.LINE_AA, 3)
+    fl = np.zeros((h, w), np.float32)
+    for _ in range(int(160 * w / h * 9 / 16)):
+        x, y = r.random() * w, h * .7 + r.random() * h * .3; s = (2 + 5 * (y - h * .7) / (h * .3)) * k
+        cv2.circle(fl, (int(x * 8), int(y * 8)), max(4, int(s * 8)), 1.0, -1, cv2.LINE_AA, 3)
+    c.over(fl * (.6 if night else .95), c.acc * (.8 if night else .95) + hx('#FFFFFF') * .05)
+    if night:
+        c.img += c.acc * c.blur(fl, 4 * k)[..., None] * .35
+    pol = np.zeros((h, w), np.float32)
+    for _ in range(int(140 * w / h * 9 / 16)):
+        cv2.circle(pol, (int(r.random() * w * 8), int((h * .66 + r.random() * h * .3) * 8)), max(4, int(1.2 * k * 8)), 1.0, -1, cv2.LINE_AA, 3)
+    pol = c.blur(pol, 1.5 * k) * 2
+    c.img += (hx('#FFE7B0') if not night else hx('#D8E0FF')) * (np.clip(pol, 0, 1) * (.6 if not night else .25))[..., None]
+    g = c.blur(grass, 3 * k)
+    c.flow = np.maximum(c.flow, np.clip(g * 2, 0, 1) * np.clip((yy - h * .55) / (h * .2), 0, 1)); c.angle = np.where(g > .02, 0.0, c.angle)
+    c.pulse = np.maximum(c.pulse, np.clip(pol + fl * (.6 if night else .2), 0, 1)); c.phase = np.where(pol + fl > .05, c.noise(123, (80, 160)), c.phase)
+    watch = dict(cx=w * .24, cy=h * .22, r=100 * k, stars=False)
+    c.living = dict(flow=dict(scale_px=420, speed_px=16.0, amp_px=9.0), pulse=dict(rate_hz=.08))
+    return watch, []
+
+
+SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake, 'rain': rain, 'snow': snow, 'surf': surf, 'meadow': meadow}
 
 
 # ------------------------------------------------------------------ the three pictures
