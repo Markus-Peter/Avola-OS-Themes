@@ -5,7 +5,8 @@
 
 job.json: {"theme", "preset", "name", "own", "slug", "from", "mode", "colours": {s,t,l,a,w,e}, "glow", "transparency",
            colour-maker 4: "surface" + "accent" (ids from theme.json "colours" – colour lists; an old "preset" id still
-           works and maps to a pair) and "pointer": {"shape", "busy"} (themes with a pointer template),
+           works and maps to a pair), "contrast": true (themes with colours.switches "contrast": a background
+           without an explicit "accent" gets its contrast partner) and "pointer": {"shape", "busy"},
            optional "panels" (0..100, bar & dock see-through – colour-maker 2), optional "intensity" (0..100, how far the
            glow bleeds out, up to 7.5 mm) and "radius" (px, panel corners) – colour-maker 3, "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
 Writes color-schemes/, aurorae/themes/, Kvantum/, plasma/desktoptheme/, icons/ (folder icons, accent baked) under --out
@@ -88,7 +89,7 @@ def main(argv=None):
         frm = job.get('from') or job.get('preset')
         pair = None
         if CL.lists(theme):                       # colour lists: a background and an accent
-            sv, av = CL.pick(theme, job.get('surface'), job.get('accent'), frm)
+            sv, av = CL.pick(theme, job.get('surface'), job.get('accent'), frm, bool(job.get('contrast')))
             pair = (sv, av)
             presets = [{'id': f'{sv["id"]}-{av["id"]}', 'name': f'{sv["name"]} + {av["name"]}', mode: CL.colours(theme, sv, av, mode)}]
             frm = presets[0]['id']
@@ -121,7 +122,10 @@ def main(argv=None):
             for rel, txt in fs.items():
                 f = dest[area] / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(txt)
         res = {'version': themekit.__version__,
-               **({'surface': pair[0]['id'], 'accent': pair[1]['id']} if pair else {}), 'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
+               **({'surface': pair[0]['id'], 'accent': pair[1]['id']} if pair else {}),
+               # role "partner" (shell's avola-partner): the background's contrast accent where the theme has one
+               **({'partner': next((a[mode] for a in theme['colours']['accents'] if a['id'] == pair[0]['contrast']), None)}
+                  if pair and pair[0].get('contrast') else {}), 'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
                'kvantum_dir': str(dest['kvantum'] / i['kvantum']), 'icons': i['icons'],
                'roles': {k: (r['glowColour'] if k == 'glow' else r[k]) for k in ROLE_KEYS}}
         w, wp = find_wallpaper(theme, td, frm, mode, out, job.get('screen'))

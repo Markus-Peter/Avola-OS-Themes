@@ -5,6 +5,8 @@
               "accents":  [{id, name, dark: "#…", light: "#…"}],
               "old_presets": {old preset id: [surface, accent]}}
 
+Optional per background: "contrast" – a second own accent, used when the theme's switch "contrast" is on
+(theme.json "colours.switches"; job key "contrast": true). Midgard: tonal "accent", contrast partner "contrast".
 A background's "accent" is its own accent: the shell sets it whenever the background is picked; any other accent can
 be picked afterwards. The colour-maker only needs the pair (surface, accent) – or an old preset id, which maps to one."""
 
@@ -16,9 +18,9 @@ def lists(theme):
     return c if isinstance(c, dict) and c.get('format') == FORMAT else None
 
 
-def pick(theme, surface=None, accent=None, preset=None):
-    """→ (surface entry, accent entry). Unknown ids fall back: an old preset id, then the background's own accent,
-    then the default."""
+def pick(theme, surface=None, accent=None, preset=None, contrast=False):
+    """→ (surface entry, accent entry). Unknown ids fall back: an old preset id, then the background's own accent
+    (its "contrast" accent when the theme's contrast switch is on and the background has one), then the default."""
     c = lists(theme)
     S = {s['id']: s for s in c['surfaces']}; A = {a['id']: a for a in c['accents']}
     if surface not in S and preset:
@@ -27,7 +29,8 @@ def pick(theme, surface=None, accent=None, preset=None):
         if surface not in S and preset in S:
             surface = preset
     s = S.get(surface) or S[c['default']['surface']]
-    a = A.get(accent) or A.get(s.get('accent')) or A[c['default']['accent']]
+    own = s.get('contrast') if contrast and s.get('contrast') else s.get('accent')
+    a = A.get(accent) or A.get(own) or A[c['default']['accent']]
     return s, a
 
 

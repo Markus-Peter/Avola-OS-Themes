@@ -1,7 +1,7 @@
 {
   "id": "midgard",
   "name": "Midgard",
-  "version": "2026.12.3",
+  "version": "2026.12.4",
   "description": "Earth colours – moss, sand, clay, bark, fjord, heather, lichen, stone. Soft controls, rounded folders, hills under a low moon.",
   "style": {
     "glow_default": 20,
@@ -10,7 +10,7 @@
       "radius": 14,
       "line": 1.0
     },
-    "controls": "soft",
+    "controls": "glow",
     "border": {
       "padding": 18,
       "radius_top": 12,
@@ -28,20 +28,341 @@
       "style": "line",
       "line": 2.0,
       "contrast": "outside",
-      "contrast_colour": "match"
+      "contrast_colour": "match",
+      "shapes": [
+        "classic",
+        "flint"
+      ],
+      "busy": [
+        "moon",
+        "ripple"
+      ]
     },
     "startup": {
-      "layout": "watch"
+      "layout": "dawn",
+      "boot_login": false
     },
     "wallpaper": {
       "kind": "hills"
     },
     "sound": {
-      "recipe": "marimba",
-      "id": "midgard-marimba",
-      "name": "Midgard – Marimba"
+      "recipe": "struck-stone",
+      "id": "midgard-struck-stone",
+      "name": "Midgard – Struck stone"
     },
     "panels_default": 15
+  },
+  "colours": {
+    "format": "colour-lists-1",
+    "about": "Midgard (Markus 20 Dec 2026): 8 earth backgrounds; each has a tonal own accent (\"accent\", the default) and a contrast partner (\"contrast\"). The switch \"Contrast accents\" (Avola menu → themes) makes every background use its \"contrast\" accent instead. Any accent can still be picked by hand.",
+    "default": {
+      "surface": "moss",
+      "accent": "moss-tone"
+    },
+    "switches": [
+      {
+        "id": "contrast",
+        "name": "Contrast accents",
+        "default": false,
+        "about": "on: picking a background sets its \"contrast\" accent instead of its own (tonal) one"
+      }
+    ],
+    "status": {
+      "dark": {
+        "w": "#D9A441",
+        "e": "#C2553F"
+      },
+      "light": {
+        "w": "#A8740F",
+        "e": "#B0442F"
+      }
+    },
+    "surfaces": [
+      {
+        "id": "moss",
+        "name": "Moss",
+        "accent": "moss-tone",
+        "contrast": "amber",
+        "buttons": 30,
+        "dark": {
+          "s": "#1C2A1E",
+          "t": "#E3EDE5",
+          "l": "#334636"
+        },
+        "light": {
+          "s": "#ECF3ED",
+          "t": "#1A1A17",
+          "l": "#C8DACB"
+        }
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "accent": "sand-tone",
+        "contrast": "slate",
+        "buttons": 30,
+        "dark": {
+          "s": "#2B2419",
+          "t": "#EEE9E2",
+          "l": "#483E2F"
+        },
+        "light": {
+          "s": "#F5F1EB",
+          "t": "#1A1A17",
+          "l": "#DBD3C7"
+        }
+      },
+      {
+        "id": "clay",
+        "name": "Clay",
+        "accent": "clay-tone",
+        "contrast": "teal",
+        "buttons": 30,
+        "dark": {
+          "s": "#2E1D18",
+          "t": "#EEE5E2",
+          "l": "#4C342D"
+        },
+        "light": {
+          "s": "#F5EDEA",
+          "t": "#1A1A17",
+          "l": "#DBCCC7"
+        }
+      },
+      {
+        "id": "bark",
+        "name": "Bark",
+        "accent": "bark-tone",
+        "contrast": "sage",
+        "buttons": 30,
+        "dark": {
+          "s": "#261C16",
+          "t": "#EEE7E2",
+          "l": "#43352C"
+        },
+        "light": {
+          "s": "#F5EEEB",
+          "t": "#1A1A17",
+          "l": "#DBCFC7"
+        }
+      },
+      {
+        "id": "fjord",
+        "name": "Fjord",
+        "accent": "fjord-tone",
+        "contrast": "copper",
+        "buttons": 30,
+        "dark": {
+          "s": "#14262B",
+          "t": "#E2EBEE",
+          "l": "#28424A"
+        },
+        "light": {
+          "s": "#EAF3F5",
+          "t": "#1A1A17",
+          "l": "#C7D7DB"
+        }
+      },
+      {
+        "id": "heather",
+        "name": "Heather",
+        "accent": "heather-tone",
+        "contrast": "lichengold",
+        "buttons": 30,
+        "dark": {
+          "s": "#2A1F2C",
+          "t": "#EBE4EC",
+          "l": "#453648"
+        },
+        "light": {
+          "s": "#F2EDF3",
+          "t": "#1A1A17",
+          "l": "#D7C9D9"
+        }
+      },
+      {
+        "id": "lichen",
+        "name": "Lichen",
+        "accent": "lichen-tone",
+        "contrast": "plum",
+        "buttons": 30,
+        "dark": {
+          "s": "#23261A",
+          "t": "#EAECE4",
+          "l": "#3E4231"
+        },
+        "light": {
+          "s": "#F1F3EC",
+          "t": "#1A1A17",
+          "l": "#D5DAC8"
+        }
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "accent": "stone-tone",
+        "contrast": "rust",
+        "buttons": 30,
+        "dark": {
+          "s": "#222220",
+          "t": "#E9E9E7",
+          "l": "#3C3C39"
+        },
+        "light": {
+          "s": "#F0F0EF",
+          "t": "#1A1A17",
+          "l": "#D2D2D0"
+        }
+      }
+    ],
+    "accents": [
+      {
+        "id": "moss-tone",
+        "name": "Light moss",
+        "dark": "#A8C98A",
+        "light": "#689143",
+        "kind": "tonal"
+      },
+      {
+        "id": "sand-tone",
+        "name": "Light sand",
+        "dark": "#E8C98E",
+        "light": "#AB7C23",
+        "kind": "tonal"
+      },
+      {
+        "id": "clay-tone",
+        "name": "Light clay",
+        "dark": "#E59A78",
+        "light": "#D6602B",
+        "kind": "tonal"
+      },
+      {
+        "id": "bark-tone",
+        "name": "Light bark",
+        "dark": "#C9976E",
+        "light": "#B67744",
+        "kind": "tonal"
+      },
+      {
+        "id": "fjord-tone",
+        "name": "Light fjord",
+        "dark": "#8EC3CB",
+        "light": "#48919C",
+        "kind": "tonal"
+      },
+      {
+        "id": "heather-tone",
+        "name": "Light heather",
+        "dark": "#C9A3C8",
+        "light": "#AB70A9",
+        "kind": "tonal"
+      },
+      {
+        "id": "lichen-tone",
+        "name": "Light lichen",
+        "dark": "#CDD38C",
+        "light": "#848C35",
+        "kind": "tonal"
+      },
+      {
+        "id": "stone-tone",
+        "name": "Light stone",
+        "dark": "#D2CEC0",
+        "light": "#8E8566",
+        "kind": "tonal"
+      },
+      {
+        "id": "amber",
+        "name": "Amber",
+        "dark": "#E0A43C",
+        "light": "#AF791C",
+        "kind": "contrast"
+      },
+      {
+        "id": "slate",
+        "name": "Slate blue",
+        "dark": "#7C9CC9",
+        "light": "#5F86BD",
+        "kind": "contrast"
+      },
+      {
+        "id": "teal",
+        "name": "Fjord teal",
+        "dark": "#5FB3AE",
+        "light": "#45908C",
+        "kind": "contrast"
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "dark": "#9DBB8A",
+        "light": "#698D52",
+        "kind": "contrast"
+      },
+      {
+        "id": "copper",
+        "name": "Copper",
+        "dark": "#D9824A",
+        "light": "#CF6B2B",
+        "kind": "contrast"
+      },
+      {
+        "id": "lichengold",
+        "name": "Lichen gold",
+        "dark": "#C9C46A",
+        "light": "#8B8732",
+        "kind": "contrast"
+      },
+      {
+        "id": "plum",
+        "name": "Heather plum",
+        "dark": "#B07FB4",
+        "light": "#AA75AE",
+        "kind": "contrast"
+      },
+      {
+        "id": "rust",
+        "name": "Rust",
+        "dark": "#D36E48",
+        "light": "#D0643C",
+        "kind": "contrast"
+      }
+    ],
+    "old_presets": {
+      "moss": [
+        "moss",
+        "moss-tone"
+      ],
+      "sand": [
+        "sand",
+        "sand-tone"
+      ],
+      "clay": [
+        "clay",
+        "clay-tone"
+      ],
+      "bark": [
+        "bark",
+        "bark-tone"
+      ],
+      "fjord": [
+        "fjord",
+        "fjord-tone"
+      ],
+      "heather": [
+        "heather",
+        "heather-tone"
+      ],
+      "lichen": [
+        "lichen",
+        "lichen-tone"
+      ],
+      "stone": [
+        "stone",
+        "stone-tone"
+      ]
+    }
   },
   "parts": {
     "kit": {},
@@ -49,13 +370,14 @@
     "kit-startup": {}
   },
   "controls": [
-    "presets",
+    "colours",
     "mode",
     "glow",
     "transparency",
     "panels",
     "buttons",
+    "pointer",
     "unlock"
   ],
-  "colour_maker_min": "1"
+  "colour_maker_min": "4"
 }
