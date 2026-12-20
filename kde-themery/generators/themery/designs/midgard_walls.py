@@ -640,7 +640,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=31.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=85.0, amp_px=31.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
