@@ -422,6 +422,8 @@ def rain(c, night):
         streak *= .6 + .4 * c.noise(106, (40, 80, 160))
         c.img += (c.acc * .6 + hx('#FFC880') * .4) * np.clip(streak, 0, 1)[..., None] * .5
         c.pulse = np.maximum(c.pulse, np.clip(streak, 0, 1) * .5); c.phase = np.where(streak > .02, c.noise(107, (60, 120)), c.phase)
+        sw = c.blur(np.clip(streak * 3, 0, 1), 6 * k) * (yy > shore + 2 * k)          # the light in the water sways slightly (Markus 21:38)
+        c.flow = np.maximum(c.flow, sw * .6); c.angle = np.where(sw > .03, 0.0, c.angle)
     # rain rings on the water, breathing
     rings = np.zeros((h, w), np.float32); ph = np.zeros((h, w), np.float32)
     for _ in range(int(70 * w / h * 9 / 16)):
@@ -431,7 +433,8 @@ def rain(c, night):
     c.img += (hx('#9AABB3') if night else hx('#E8EDEF')) * (rings * .35)[..., None]
     c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, ph, c.phase)
     watch = dict(cx=w * .3, cy=h * .24, r=100 * k, stars=False)
-    parts = [dict(kind='rain', density=.7 if night else .55, size=[.6, 1.3], length=[14, 30], speed=[380, 620], angle_deg=100,
+    parts = [dict(kind='rain', density=.42 if night else .33,           # Markus 21:38: a bit less
+                   size=[.6, 1.3], length=[14, 30], speed=[380, 620], angle_deg=100,
                   colour='#AEBDC4' if night else '#F4F7F8', alpha=.35, depth=3)]
     return watch, parts
 
@@ -515,8 +518,9 @@ def surf(c, night):
     c.img += foam * (fo * .8)[..., None]
     c.pulse = np.maximum(c.pulse, np.clip(fo, 0, 1) * .7); c.phase = np.where(fo > .05, (yy / h) % 1.0, c.phase)
     watch = dict(cx=w * .16, cy=h * .2, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=14.0, amp_px=5.0))
-    return watch, []
+    c.living = dict(flow=dict(speed_px=6.0, amp_px=4.0), pulse=dict(rate_hz=.06))           # Markus 21:38: slower water
+    parts = [dict(kind='meteor', every_s=[12, 40], length=[120, 320], speed=[700, 1200], angle_deg=[20, 40], colour='accent', area=[0, 0, .65, .45])] if night else []
+    return watch, parts
 
 
 def meadow(c, night):
@@ -553,7 +557,7 @@ def meadow(c, night):
     c.flow = np.maximum(c.flow, np.clip(g * 2, 0, 1) * np.clip((yy - h * .55) / (h * .2), 0, 1)); c.angle = np.where(g > .02, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(pol + fl * (.6 if night else .2), 0, 1)); c.phase = np.where(pol + fl > .05, c.noise(123, (80, 160)), c.phase)
     watch = dict(cx=w * .24, cy=h * .22, r=100 * k, stars=False)
-    c.living = dict(flow=dict(scale_px=420, speed_px=16.0, amp_px=9.0), pulse=dict(rate_hz=.08))
+    c.living = dict(flow=dict(scale_px=380, speed_px=24.0, amp_px=14.0), pulse=dict(rate_hz=.1, depth=.6))   # Markus 21:39: a bit more
     return watch, []
 
 
