@@ -187,7 +187,71 @@ def accent_wallpapers(theme, out):
     print(f'[kit-extras] accent wallpapers: {len(kinds)} designs × 2 modes × {sum(len(g) for g in WALL_GROUPS)} sizes', flush=True)
 
 
+MOTION_ABOUT = ('motion-1 – a living wallpaper (Midgard, Markus 20 Dec 2026). motion/<mode>/<WxH>.png is RGBA at a quarter of the '
+                'picture size: R = flow amount 0…1 (push the pixel by a slowly scrolling noise), G = flow direction 0…255 = 0…360° '
+                '(0 = right, 90° = down), B = pulse amount 0…1 (brightness breathing), A = pulse phase 0…1 (when in the cycle). '
+                'Apply flow and pulse to the composed picture (base + accent × layer). particles: drawn live, no pictures. '
+                'Speed and strength sliders scale flow.speed, pulse.rate and the particle speeds / flow.amp_px, pulse.depth.')
+LIVING = dict(flow=dict(amp_px=7.0, scale_px=180, speed_px=10.0), pulse=dict(rate_hz=.12, depth=.45),
+              speed_default=.5, strength_default=.5)
+
+
+def _living_job(job):
+    """Midgard's living wallpapers: render at most 3840 px wide, scale the rest of the group."""
+    import importlib
+    design, kind, mode, group, d = job
+    M = importlib.import_module(f'themery.designs.{design}')
+    w, h = map(int, group[0].split('x')); f0 = min(1.0, 3840 / max(w, h)); rw, rh = int(w * f0), int(h * f0)
+    base, layer, watch, motion, parts = M.layers(kind, mode, rw, rh)
+    sub = 'images' if mode == 'light' else 'images_dark'; at = {}
+    for sz in group:
+        tw, th = map(int, sz.split('x')); f = tw / rw
+        rs = lambda a, interp=cv2.INTER_AREA: a if (tw, th) == (rw, rh) else cv2.resize(a, (tw, th), interpolation=cv2.INTER_CUBIC if tw > rw else interp)
+        cv2.imwrite(str(d / 'contents' / sub / f'{sz}.jpg'), rs(base), [cv2.IMWRITE_JPEG_QUALITY, 90, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
+        cv2.imwrite(str(d / 'contents' / 'accent' / mode / f'{sz}.jpg'), rs(layer), [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_PROGRESSIVE, 0])
+        mq = cv2.resize(motion, (max(1, tw // 4), max(1, th // 4)), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(d / 'contents' / 'motion' / mode / f'{sz}.png'), cv2.cvtColor(mq, cv2.COLOR_RGBA2BGRA), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+        at[sz] = [round(watch['cx'] * f, 1), round(watch['cy'] * f, 1), round(watch['r'] * f, 1)]
+    return kind, mode, at, watch['stars'], parts
+
+
+def living_wallpapers(theme, out):
+    import importlib
+    tid = theme['id']; spec = theme['style']['wallpapers']; kinds = spec['kinds']; design = spec['design']
+    M = importlib.import_module(f'themery.designs.{design}'); jobs = []
+    for kind in kinds:
+        d = out / 'wallpapers' / f'{tid}-{kind}'; shutil.rmtree(d, ignore_errors=True)
+        for mode, sub in (('light', 'images'), ('dark', 'images_dark')):
+            for x in (sub, f'accent/{mode}', f'motion/{mode}'):
+                (d / 'contents' / x).mkdir(parents=True, exist_ok=True)
+            # painted at most 3840 px wide, so a 5K copy would only be scaled up: leave it out (Plasma scales 4K up itself)
+            jobs += [(design, kind, mode, tuple(sz for sz in g if sz != '5120x2880'), d) for g in WALL_GROUPS]
+    with ThreadPoolExecutor(2) as ex:
+        res = list(ex.map(_living_job, jobs))
+    for kind in kinds:
+        d = out / 'wallpapers' / f'{tid}-{kind}'
+        at = {'dark': {}, 'light': {}}; stars = False; parts = {'dark': [], 'light': []}
+        for k, mode, a, st, pa in res:
+            if k == kind:
+                at[mode].update(a); stars = st; parts[mode] = pa
+        (d / 'contents' / 'scene.json').write_text(json.dumps({
+            'format': 'accent-layer-1',
+            'about': 'picture = base (images/, images_dark/) + accent colour × layer (accent/<mode>/, grey 0…255 = 0…1); '
+                     'watch: centre x, y and radius R in px of each picture size (hands and hour stars measured in R). '
+                     'Midgard: dark = the scene at night, light = the same place by day, so the watch sits per mode (at_by_mode).',
+            'name': M.NAMES[kind],
+            'watch': {'stars_default': stars, 'at': at['dark'], 'at_by_mode': at},
+            'motion': {'format': 'motion-1', 'about': MOTION_ABOUT, 'files': 'motion/<mode>/<WxH>.png',
+                       **LIVING, 'particles': parts}}, indent=1) + '\n')
+        (d / 'metadata.json').write_text(json.dumps({'KPlugin': {
+            'Id': f'{tid}-{kind}', 'Name': f'{theme["name"]} – {M.NAMES[kind]}', 'Authors': [{'Name': 'Markus'}],
+            'License': 'LicenseRef-TBD', 'Description': 'Living accent wallpaper made with KDE-Themery (base + accent layer + motion)'}}, indent=1) + '\n')
+    print(f'[kit-extras] living wallpapers: {len(kinds)} scenes × 2 modes × {sum(len(g) for g in WALL_GROUPS) - 1} sizes', flush=True)
+
+
 def wallpapers(theme, presets, out, only):
+    if theme['style'].get('wallpapers', {}).get('design'):
+        return living_wallpapers(theme, out)
     if theme['style'].get('wallpapers'):
         return accent_wallpapers(theme, out)
     st = theme['style']['wallpaper']; tid = theme['id']; jobs = []
@@ -249,6 +313,7 @@ def build(spec, out, only=None, preview=False):
     path = spec['_dir'] / 'pack.json'; pj = json.loads(path.read_text())
     if theme['style'].get('wallpapers'):
         wp_part = {'kind': 'plasma-wallpaper-package', 'per': 'design', 'format': 'accent-layer-1',
+                   **({'motion': 'motion-1'} if theme['style']['wallpapers'].get('design') else {}),
                    'ids': [f'{tid}-{k}' for k in theme['style']['wallpapers']['kinds']],
                    'about': 'one package per design for every colour: images/ + images_dark/ = neutral base, '
                             'accent/<mode>/ = grey accent layer, contents/scene.json = format + watch; the shell\'s Avola '

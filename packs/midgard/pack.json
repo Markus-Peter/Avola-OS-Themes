@@ -66,9 +66,16 @@
     },
     "wallpaper": {
       "kind": "plasma-wallpaper-package",
-      "per": "preset",
-      "id": "midgard-hills-<preset>",
-      "about": "images/ = light, images_dark/ = dark (Plasma picks by colour scheme); baseline JPEG, 5120x2880, 3840x2160, 2560x1600, 3440x1440, 5120x1440, 1440x2560 – each screen shape framed on its own"
+      "per": "design",
+      "format": "accent-layer-1",
+      "motion": "motion-1",
+      "ids": [
+        "midgard-stones",
+        "midgard-aurora",
+        "midgard-hills",
+        "midgard-lake"
+      ],
+      "about": "one package per design for every colour: images/ + images_dark/ = neutral base, accent/<mode>/ = grey accent layer, contents/scene.json = format + watch; the shell's Avola Desktop plugin adds accent × layer live – KDE's picture wallpaper shows the base alone"
     },
     "sounds": {
       "kind": "freedesktop-sound-theme",
