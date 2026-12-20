@@ -618,7 +618,7 @@ def waterfall(c, night):
     c.img = c.img * (1 - fall[..., None] * .85) + (waterc * wv[..., None] * (.7 if night else .95) + c.acc * (.3 if night else .0)) * (fall * .85)[..., None]
     c.flow = np.maximum(c.flow, fall); c.angle = np.where(fall > .05, math.pi / 2, c.angle)
     fph = (-(yy - lip) / (300 * k) + c.noise(150, (6, 12, 24)) * .35) % 1.0          # light running down the fall (Markus 22:21)
-    c.pulse = np.maximum(c.pulse, fall * .4); c.phase = np.where(fall > .05, fph, c.phase)
+    c.pulse = np.maximum(c.pulse, fall * .2); c.phase = np.where(fall > .05, fph, c.phase)   # 22:23: half of it
     pool = c.below(np.full(w, fbot, np.float32), 2)
     pv = c.noise(147, (6, 12, 24)) * .3 + .85
     c.img = c.img * (1 - pool[..., None]) + poolc * pv[..., None] * pool[..., None]
@@ -628,8 +628,9 @@ def waterfall(c, night):
     for i in range(7):
         cv2.ellipse(rings, (int(w * .5 * 8), int(rcy * 8)), (int((110 + i * 100) * k * 8), int((16 + i * 13) * k * 8)), 0, 0, 360, 1 - i / 7, max(1, int(1.6 * k)), cv2.LINE_AA, 3)
     rings *= pool
+    c.flow = np.maximum(c.flow, c.blur(rings, 3 * k) * .5)                       # 22:23: the circles move a bit
     c.img += (c.acc * .5 + waterc * .5) * (rings * .32)[..., None]
-    c.pulse = np.maximum(c.pulse, rings * .3); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
+    c.pulse = np.maximum(c.pulse, rings * .6); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
     mist = np.exp(-((yy - fbot) / (70 * k)) ** 2) * np.exp(-((xx - w * .5) / (w * .22)) ** 2) * (.6 + .4 * c.noise(148, (6, 12)))
     c.img += (hx('#D8E6E4') * .7 + c.acc * .3) * (mist * (.45 if night else .6))[..., None]
     c.flow = np.maximum(c.flow, mist * .15)
@@ -639,7 +640,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=34.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=31.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
