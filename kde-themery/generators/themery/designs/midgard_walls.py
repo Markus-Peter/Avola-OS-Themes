@@ -342,7 +342,7 @@ def hills(c, night):
             mists = np.maximum(mists, band)
     c.flow = np.maximum(c.flow, np.clip(mists * 2.5, 0, 1)); c.angle = np.where(mists > .03, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(mists * 2, 0, 1) * .5); c.phase = np.where(mists > .03, c.noise(52, (2, 4)), c.phase)
-    c.living = dict(flow=dict(amp_px=26.0, scale_px=700, speed_px=9.0), pulse=dict(rate_hz=.09))   # 22:16: a bit slower   # Markus 22:07: it must move
+    c.living = dict(flow=dict(amp_px=26.0, scale_px=700, speed_px=6.0), pulse=dict(rate_hz=.06))   # 22:21: slower again   # Markus 22:07: it must move
     watch = dict(cx=w * .3, cy=h * .22, r=105 * k, stars=False) if night else dict(cx=w * .72, cy=h * .2, r=105 * k, stars=False)
     return watch, []
 
@@ -617,6 +617,8 @@ def waterfall(c, night):
     wv = (.55 + .45 * streak)
     c.img = c.img * (1 - fall[..., None] * .85) + (waterc * wv[..., None] * (.7 if night else .95) + c.acc * (.3 if night else .0)) * (fall * .85)[..., None]
     c.flow = np.maximum(c.flow, fall); c.angle = np.where(fall > .05, math.pi / 2, c.angle)
+    fph = (-(yy - lip) / (300 * k) + c.noise(150, (6, 12, 24)) * .35) % 1.0          # light running down the fall (Markus 22:21)
+    c.pulse = np.maximum(c.pulse, fall * .4); c.phase = np.where(fall > .05, fph, c.phase)
     pool = c.below(np.full(w, fbot, np.float32), 2)
     pv = c.noise(147, (6, 12, 24)) * .3 + .85
     c.img = c.img * (1 - pool[..., None]) + poolc * pv[..., None] * pool[..., None]
@@ -637,7 +639,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=28.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=34.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
