@@ -31,7 +31,8 @@
       "contrast_colour": "match"
     },
     "startup": {
-      "layout": "watch"
+      "layout": "dawn",
+      "boot_login": false
     },
     "wallpaper": {
       "kind": "hills"

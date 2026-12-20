@@ -40,28 +40,6 @@
       "id": "midgard-folders",
       "made_by": "colour-maker (accent baked)"
     },
-    "grub": {
-      "kind": "grub-theme",
-      "per": "preset",
-      "id": "midgard-grub-<preset>",
-      "mode": "dark only",
-      "fonts": [
-        "Adwaita Sans Regular 36",
-        "JetBrains Mono Regular 26"
-      ]
-    },
-    "plymouth": {
-      "kind": "plymouth-script-theme",
-      "per": "preset",
-      "id": "midgard-splash-<preset>",
-      "mode": "dark only"
-    },
-    "sddm": {
-      "kind": "sddm-theme",
-      "per": "preset",
-      "id": "midgard-login-<preset>",
-      "mode": "dark only"
-    },
     "splash": {
       "kind": "plasma-lookandfeel",
       "per": "none",

@@ -58,7 +58,16 @@ SPACE_ARROWS = {
     'constellation': [('stroke', 'M5 2.8L9.6 16.4M5 2.8l11.4 9.6M9.6 16.4l6.8-4'), ('spark', 5, 2.8, 2.4), ('spark', 9.6, 16.4, 2.0),
                       ('spark', 16.4, 12.4, 2.0)],
 }
-SPACE_BUSY = ('ringed', 'comet', 'moon', 'pulsar', 'orbits', 'eclipse', 'shockwave', 'forming')
+EARTH_BUSY = ('ripple', 'snowflake', 'leaf', 'firefly')
+
+# Earth sets (Midgard, Markus 20 Dec 2026): tip at (5, 2.8) like every arrow.
+SPACE_ARROWS.update({
+    'leaf': [('shape', 'M5.00 2.80L4.49 4.10L4.29 5.23L4.21 6.28L4.25 7.27L4.39 8.20L4.62 9.08L4.94 9.91L5.33 10.69L5.80 11.43L6.34 12.13L6.93 12.80L7.58 13.44L8.27 14.05L9.00 14.64L9.76 15.21L10.54 15.77L11.34 16.32L12.14 16.86L12.95 17.41L13.75 17.96L13.68 16.99L13.61 16.02L13.54 15.05L13.46 14.08L13.37 13.12L13.25 12.18L13.10 11.26L12.92 10.35L12.69 9.47L12.41 8.62L12.07 7.81L11.67 7.03L11.19 6.30L10.63 5.61L9.98 4.97L9.25 4.39L8.41 3.86L7.46 3.40L6.38 3.01Z'), ('stroke', 'M5.60 3.84L14.40 19.89M8.00 8.00L7.59 11.69M10.00 11.46L9.48 14.76M8.00 8.00L11.41 9.49M10.00 11.46L13.12 12.66')],
+    'feather': [('shape', 'M5.00 2.80L5.29 6.10L7.09 10.83L9.34 14.73L11.29 16.49L12.63 16.41L12.97 16.21L13.37 15.29L12.72 12.78L10.65 8.78L7.54 4.80Z'), ('stroke', 'M5.30 3.32L15.00 20.12M8.50 8.86L8.02 12.03M10.50 12.33L9.95 15.18M9.50 10.59L11.97 11.48')],
+    'flint': [('shape', 'M5.00 2.80L5.85 8.08L6.98 12.63L7.77 16.79L9.67 13.50L13.30 19.37L15.20 18.27L11.93 12.20L15.73 12.19L12.52 9.43L9.15 6.18Z'), ('stroke', 'M6.25 4.97L10.50 12.33M5.85 8.08L8.75 9.30M6.98 12.63L10.25 11.89')],
+    'pebble': [('shape', ARROWS['round'])],
+})
+SPACE_BUSY = ('ringed', 'comet', 'moon', 'pulsar', 'orbits', 'eclipse', 'shockwave', 'forming') + EARTH_BUSY
 
 
 def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='match', line=2.0, phase=0.0, shape='classic',
@@ -173,6 +182,35 @@ def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='matc
                 g += (f'<circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="none" stroke="{ct}" stroke-width="{sw + 2 * t:.2f}" opacity="{(1 - f_) * .8:.2f}"/>' if out else '')
                 g += f'<circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="none" stroke="{A}" stroke-width="{sw:.2f}" opacity="{1 - f_ * .9:.2f}"/>'
             return g + dot(cx, cy, w * .6)
+        if busy == 'ripple':            # rings spreading on still water (flattened)
+            g = ''
+            for i in range(3):
+                f_ = (phase + i / 3) % 1; rx, ry = r * (.25 + .85 * f_), r * (.25 + .85 * f_) * .55
+                g += (f'<ellipse cx="{cx}" cy="{cy}" rx="{rx:.2f}" ry="{ry:.2f}" fill="none" stroke="{ct}" stroke-width="{w * .45 + 2 * t:.2f}" opacity="{(1 - f_) * .8:.2f}"/>' if out else '')
+                g += f'<ellipse cx="{cx}" cy="{cy}" rx="{rx:.2f}" ry="{ry:.2f}" fill="none" stroke="{A}" stroke-width="{w * .45:.2f}" opacity="{1 - f_ * .9:.2f}"/>'
+            return g + dot(cx, cy + r * .05, w * .45)
+        if busy == 'snowflake':         # a six-armed flake turning slowly
+            g = ''; rot = phase * 60
+            for k in range(6):
+                b = math.radians(k * 60 + rot); x2, y2 = cx + r * math.cos(b), cy + r * math.sin(b)
+                bx, by = cx + r * .55 * math.cos(b), cy + r * .55 * math.sin(b)
+                d = f'M{cx} {cy}L{x2:.2f} {y2:.2f}'
+                for sgn in (1, -1):
+                    c2 = math.radians(k * 60 + rot + sgn * 40)
+                    d += f'M{bx:.2f} {by:.2f}L{bx + r * .3 * math.cos(c2):.2f} {by + r * .3 * math.sin(c2):.2f}'
+                g += (f'<path d="{d}" stroke="{ct}" stroke-width="{w * .45 + 2 * t:.2f}" stroke-linecap="round" fill="none"/>' if out else '')
+                g += f'<path d="{d}" stroke="{A}" stroke-width="{w * .45:.2f}" stroke-linecap="round" fill="none"/>'
+            return g
+        if busy == 'leaf':              # a leaf circling down round a faint ring
+            g = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{track}" stroke-width="{w * .5}"/>'
+            lx, ly = cx + r * math.cos(a), cy + r * math.sin(a); ang = math.degrees(a) + 90
+            lp = f'M{-w * 1.6:.2f} 0Q0 {-w * 1.1:.2f} {w * 1.6:.2f} 0Q0 {w * 1.1:.2f} {-w * 1.6:.2f} 0Z'
+            tr = f'translate({lx:.2f} {ly:.2f}) rotate({ang:.1f})'
+            return g + (f'<path d="{lp}" transform="{tr}" fill="{ct}" stroke="{ct}" stroke-width="{2 * t}"/>' if out else '') + f'<path d="{lp}" transform="{tr}" fill="{A}"/>'
+        if busy == 'firefly':           # a firefly looping a figure eight, glowing on and off
+            x_ = cx + r * math.sin(a * 1); y_ = cy + r * .55 * math.sin(a * 2)
+            gl = .35 + .65 * (.5 + .5 * math.sin(phase * 4 * math.pi))
+            return (f'<circle cx="{x_:.2f}" cy="{y_:.2f}" r="{w * 1.5:.2f}" fill="{A}" opacity="{gl * .3:.2f}"/>' + dot(x_, y_, w * .6 * (.7 + .3 * gl)))
         if busy == 'forming':           # a planet forming: dust bits spiralling in to a growing core
             g = dot(cx, cy, r * (.25 + .25 * phase))
             for i in range(7):
@@ -201,9 +239,9 @@ def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='matc
         'resize-h': lambda: shape(RESIZE, 'rotate(-45 12 12)'),
         'resize-v': lambda: shape(RESIZE, 'rotate(45 12 12)'),
         'cross': lambda: strokes(CROSS) + f'<circle cx="12" cy="12" r="1" fill="{A}"/>',
-        'help': lambda: shape(arrow, small) + badge('?'),
-        'copy': lambda: shape(arrow, small) + badge('+'),
-        'alias': lambda: shape(arrow, small) + badge('↗'),
+        'help': lambda: (space_arrow(small) if sname in SPACE_ARROWS else shape(arrow, small)) + badge('?'),
+        'copy': lambda: (space_arrow(small) if sname in SPACE_ARROWS else shape(arrow, small)) + badge('+'),
+        'alias': lambda: (space_arrow(small) if sname in SPACE_ARROWS else shape(arrow, small)) + badge('↗'),
     }[kind]()
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 26 26" width="26" height="26">{k}</svg>'
 

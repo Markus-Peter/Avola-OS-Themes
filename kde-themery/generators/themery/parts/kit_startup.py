@@ -394,6 +394,95 @@ Rectangle {
 '''
 
 
+DAWN_QML = r"""import QtQuick 2.15
+import QtQuick.Shapes 1.15
+import org.kde.plasma.core as PlasmaCore
+
+// Splash after login – style kit, layout "dawn" (Midgard, Markus 20 Dec 2026): a dark horizon over hills brightens into
+// morning light in the accent while the desktop loads; a thin line fills with KSplash's `stage` (0 … 6).
+// Colours come from the colour scheme only – background and accent – so it follows every Midgard colour.
+Rectangle {
+    id: root
+    property int stage: 0
+    readonly property color bg: PlasmaCore.Theme.backgroundColor
+    readonly property color acc: PlasmaCore.Theme.highlightColor
+    color: bg
+    readonly property real target: Math.min(1, stage / 6)
+    property real lit: 0
+    Behavior on lit { NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
+    onTargetChanged: lit = target
+    function mix(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1) }
+    readonly property real horizon: height * 0.62
+
+    // the sky brightening: a wide glow of the accent behind the hills
+    Shape {
+        anchors.fill: parent
+        ShapePath {
+            strokeWidth: -1
+            fillGradient: RadialGradient {
+                centerX: root.width / 2; centerY: root.horizon; focalX: centerX; focalY: centerY
+                centerRadius: root.width * 0.6; focalRadius: 0
+                GradientStop { position: 0.0; color: Qt.rgba(root.acc.r, root.acc.g, root.acc.b, 0.08 + 0.55 * root.lit) }
+                GradientStop { position: 0.45; color: Qt.rgba(root.acc.r, root.acc.g, root.acc.b, 0.03 + 0.18 * root.lit) }
+                GradientStop { position: 1.0; color: Qt.rgba(root.acc.r, root.acc.g, root.acc.b, 0) }
+            }
+            startX: 0; startY: 0
+            PathLine { x: root.width; y: 0 } PathLine { x: root.width; y: root.height } PathLine { x: 0; y: root.height }
+        }
+    }
+
+    // three layers of hills, darker towards the front
+    function hill(i) {
+        var w = root.width, h = root.height, y0 = root.horizon + i * h * 0.035, a = h * (0.025 - i * 0.004)
+        var d = "M0 " + (y0 + a * Math.sin(i * 1.7)).toFixed(1), n = 12
+        for (var k = 1; k <= n; k++) {
+            var x = w * k / n, y = y0 + a * Math.sin(k * (0.9 + i * 0.35) + i * 1.7) + a * 0.5 * Math.sin(k * 2.3 + i)
+            var cx = w * (k - 0.5) / n, cy = y0 + a * Math.sin((k - 0.5) * (0.9 + i * 0.35) + i * 1.7) * 1.2
+            d += " Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1)
+        }
+        return d + " L" + w + " " + h + " L0 " + h + " Z"
+    }
+    Repeater {
+        model: 3
+        Shape {
+            anchors.fill: parent
+            ShapePath {
+                strokeWidth: -1
+                // dark schemes: hills darker than the sky; light schemes: hills in a soft tint of the accent
+                fillColor: root.darkBg
+                    ? root.mix(root.mix(root.bg, root.acc, 0.10 * root.lit * (1 - index * 0.4)), Qt.rgba(0, 0, 0, 1), 0.12 + 0.14 * index)
+                    : root.mix(root.bg, root.mix(root.acc, Qt.rgba(0, 0, 0, 1), 0.35), 0.16 + 0.12 * index)
+                PathSvg { path: root.hill(index) }
+            }
+        }
+    }
+
+    // the thin progress line
+    Rectangle {
+        id: track
+        width: Math.round(root.width * 0.14); height: Math.max(2, Math.round(root.height * 0.002)); radius: height / 2
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Math.round(root.height * 0.84)
+        color: root.mix(root.bg, Qt.rgba(1, 1, 1, 1), 0.12)
+        Rectangle { width: parent.width * root.lit; height: parent.height; radius: parent.radius; color: root.acc }
+    }
+
+    // the Avola logo, small at the bottom – on every theme's splash (Markus 20 Dec 2026, option C); never recoloured
+    readonly property bool darkBg: (0.299 * bg.r + 0.587 * bg.g + 0.114 * bg.b) < 0.5
+    Image {
+        source: root.darkBg ? "images/avola-logo-dark.svg" : "images/avola-logo-light.svg"
+        height: Math.round(root.height * 0.034)
+        width: Math.round(height * @LOGO_RATIO@)
+        sourceSize.height: height * 2; sourceSize.width: width * 2
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom; anchors.bottomMargin: Math.round(root.height * 0.06)
+        opacity: 0.9
+        smooth: true
+    }
+}
+"""
+
+
 BRANDING = Path(__file__).resolve().parents[4] / 'branding' / 'avola'
 
 
@@ -403,18 +492,20 @@ def _ratio(svg):
     return float(vb[2]) / float(vb[3])
 
 
-def lnf(tdir, pid, name, kind):
+def lnf(tdir, pid, name, kind, layout='watch'):
     sub = 'splash'
     (tdir / 'contents' / sub / 'images').mkdir(parents=True)
     for m in ('dark', 'light'):
         shutil.copyfile(BRANDING / f'avola-logo-{m}.svg', tdir / 'contents' / sub / 'images' / f'avola-logo-{m}.svg')
     ratio = _ratio((BRANDING / 'avola-logo-dark.svg').read_text())
-    (tdir / 'contents' / sub / 'Splash.qml').write_text(SPLASH_QML.replace('@LOGO_RATIO@', f'{ratio:.4f}'))
-    (tdir / 'contents' / sub / 'Watch.qml').write_text(WT.WATCH_QML)
+    qml = DAWN_QML if layout == 'dawn' else SPLASH_QML
+    (tdir / 'contents' / sub / 'Splash.qml').write_text(qml.replace('@LOGO_RATIO@', f'{ratio:.4f}'))
+    if layout == 'watch':
+        (tdir / 'contents' / sub / 'Watch.qml').write_text(WT.WATCH_QML)
     (tdir / 'metadata.json').write_text(json.dumps({
         'KPackageStructure': 'Plasma/LookAndFeel',
         'KPlugin': {'Id': pid, 'Name': name, 'Description': 'Splash after login '
-                    '(the watch) – KDE-Themery', 'Authors': [{'Name': 'Markus-Peter'}], 'License': 'MIT', 'Version': '0.1.0'},
+                    f'({"dawn over the hills" if layout == "dawn" else "the watch"}) – KDE-Themery', 'Authors': [{'Name': 'Markus-Peter'}], 'License': 'MIT', 'Version': '0.1.0'},
         'X-Plasma-APIMinimum': '6.0'}, indent=4) + '\n')
 
 
@@ -424,8 +515,10 @@ def build(spec, out, only=None, preview=False):
     theme = json.loads((spec['_dir'] / 'theme.json').read_text())
     presets = json.loads((spec['_dir'] / 'presets.json').read_text())
     layout = theme['style'].get('startup', {}).get('layout', 'watch')
-    if layout != 'watch':
+    if layout not in ('watch', 'dawn'):
         raise SystemExit(f'[kit-startup] unknown layout {layout!r}')
+    if layout != 'watch' and theme['style'].get('startup', {}).get('boot_login', True):
+        raise SystemExit(f'[kit-startup] layout {layout!r} has only a splash after login – set style.startup.boot_login false')
     tid, tn = theme['id'], theme['name']; t0 = time.time()
     pv = out / 'preview' / 'startup'
     if preview:
@@ -449,7 +542,7 @@ def build(spec, out, only=None, preview=False):
                 sddm(d, d.name, nm, c)
     # no lock screen part: Plasma 6.1+ loads no lock screen from themes (KDE moved it into the shell package, April 2024) – the lock screen is KDE's own, in the theme's colours and wallpaper.
     for kind, pid, nm in (('splash', f'{tid}-afterlogin', f'{tn} splash'),):
-        d = out / kind / pid; shutil.rmtree(d, ignore_errors=True); lnf(d, pid, nm, kind)
+        d = out / kind / pid; shutil.rmtree(d, ignore_errors=True); lnf(d, pid, nm, kind, layout)
     print(f'[kit-startup] {(str(len(presets)) + " presets × grub/plymouth/sddm + ") if boot_login else ""}splash in {time.time() - t0:.0f} s', flush=True)
     path = spec['_dir'] / 'pack.json'; pj = json.loads(path.read_text())
     pj.setdefault('parts', {}).pop('lock', None)
