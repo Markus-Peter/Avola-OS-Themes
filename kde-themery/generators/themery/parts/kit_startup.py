@@ -430,7 +430,11 @@ def build(spec, out, only=None, preview=False):
     pv = out / 'preview' / 'startup'
     if preview:
         pv.mkdir(parents=True, exist_ok=True)
-    for p in presets:
+    boot_login = theme['style'].get('startup', {}).get('boot_login', True)
+    if not boot_login:           # Avola has its own boot menu, boot splash and login screen (Markus 19/20 Dec 2026)
+        for kind in ('grub', 'plymouth', 'sddm'):
+            shutil.rmtree(out / kind, ignore_errors=True)
+    for p in presets if boot_login else ():
         if only and p['id'] not in only:
             continue
         c = colours(p); nm = f'{tn} – {p["name"]}'
@@ -446,9 +450,15 @@ def build(spec, out, only=None, preview=False):
     # no lock screen part: Plasma 6.1+ loads no lock screen from themes (KDE moved it into the shell package, April 2024) – the lock screen is KDE's own, in the theme's colours and wallpaper.
     for kind, pid, nm in (('splash', f'{tid}-afterlogin', f'{tn} splash'),):
         d = out / kind / pid; shutil.rmtree(d, ignore_errors=True); lnf(d, pid, nm, kind)
-    print(f'[kit-startup] {len(presets)} presets × grub/plymouth/sddm + splash in {time.time() - t0:.0f} s', flush=True)
+    print(f'[kit-startup] {(str(len(presets)) + " presets × grub/plymouth/sddm + ") if boot_login else ""}splash in {time.time() - t0:.0f} s', flush=True)
     path = spec['_dir'] / 'pack.json'; pj = json.loads(path.read_text())
     pj.setdefault('parts', {}).pop('lock', None)
+    if not boot_login:
+        for k in ('grub', 'plymouth', 'sddm'):
+            pj['parts'].pop(k, None)
+        pj['parts']['splash'] = {'kind': 'plasma-lookandfeel', 'per': 'none', 'id': f'{tid}-afterlogin', 'about': 'follows the colour scheme'}
+        path.write_text(json.dumps(pj, indent=2, ensure_ascii=False) + '\n')
+        return
     pj['parts'].update({
         'grub': {'kind': 'grub-theme', 'per': 'preset', 'id': f'{tid}-grub-<preset>', 'mode': 'dark only',
                  'fonts': ['Adwaita Sans Regular 36', 'JetBrains Mono Regular 26']},

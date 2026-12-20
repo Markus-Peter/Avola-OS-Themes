@@ -11,6 +11,7 @@ from .. import spec as S
 
 sys.path.insert(0, str(S.GEN.parent / 'colour-maker'))
 from themekit.make import ids, make  # noqa: E402
+from themekit import colours as CL  # noqa: E402
 
 
 def record(spec, parts):
@@ -21,6 +22,9 @@ def record(spec, parts):
 
 
 def build(spec, out, only=None, preview=False):
+    theme = json.loads((spec['_dir'] / 'theme.json').read_text())
+    if CL.lists(theme):          # colour lists (B1): presets.json is made from them – one per background with its own accent
+        (spec['_dir'] / 'presets.json').write_text(json.dumps(CL.as_presets(theme), indent=1, ensure_ascii=False) + '\n')
     presets = json.loads((spec['_dir'] / 'presets.json').read_text())
     base = out / 'kit'
     shutil.rmtree(base, ignore_errors=True)
@@ -45,11 +49,17 @@ def build(spec, out, only=None, preview=False):
             shutil.copyfile(spec['_dir'] / f, sty / f)
     t = spec['id']
     ex = ids(spec, 'PRESET', 'MODE')
+    cm = {'kind': 'themekit', 'path': 'kde-themery/colour-maker', 'presets': 'presets.json',
+          'apply': 'python3 -m themekit apply <theme dir> --preset <id>|--own <file> --mode dark|light --glow N --transparency N',
+          'own_presets': '<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + "from")'}
+    if CL.lists(theme):
+        cm.update({'colour_lists': 'theme.json "colours" (colour-lists-1): job "surface" + "accent"; picking a background sets its '
+                                   'own accent; presets.json = one preset per background with its own accent (made from the lists)',
+                   'min_version': theme.get('colour_maker_min', '4')})
     record(spec, {
-        'colour-maker': {'kind': 'themekit', 'path': 'kde-themery/colour-maker', 'presets': 'presets.json',
-                         'apply': 'python3 -m themekit apply <theme dir> --preset <id>|--own <file> --mode dark|light --glow N --transparency N',
-                         'own_presets': '<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + "from")'},
-        'colours': {'kind': 'kde-colour-scheme', 'per': 'preset-mode', 'id': 'Supernova<Preset><Mode> (Own presets: Supernova<Own><Preset><Mode>)',
+        'colour-maker': cm,
+        'colours': {'kind': 'kde-colour-scheme', 'per': 'preset-mode',
+                    'id': ('Supernova<Surface><Accent><Mode>' if CL.lists(theme) else 'Supernova<Preset><Mode>') + ' (Own presets: Supernova<Own><Preset><Mode>)',
                     'made_by': 'colour-maker'},
         'plasma-style': {'kind': 'plasma-desktoptheme', 'per': 'none', 'id': t, 'made_by': 'colour-maker (glow/transparency baked)'},
         'decoration': {'kind': 'aurorae', 'per': 'preset-mode', 'id': f'{t}-<preset>-<mode>', 'made_by': 'colour-maker'},

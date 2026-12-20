@@ -1,8 +1,8 @@
 {
   "id": "supernova",
   "name": "Supernova",
-  "version": "2026.12.3",
-  "description": "Minimal lines, soft glow, 17 colour presets – an exploding star in a faint nebula.",
+  "version": "2026.12.4",
+  "description": "Minimal lines, soft glow, 10 backgrounds × 16 accents – an exploding star in a faint nebula.",
   "style": {
     "glow_default": 50,
     "transparency_default": 20,
@@ -29,22 +29,386 @@
       "style": "line",
       "line": 2.0,
       "contrast": "outside",
-      "contrast_colour": "match"
+      "contrast_colour": "match",
+      "shapes": [
+        "classic",
+        "wing"
+      ],
+      "busy": [
+        "pulsar",
+        "shockwave"
+      ]
     },
     "startup": {
-      "layout": "watch"
-    },
-    "wallpaper": {
-      "kind": "shockwave",
-      "nebula": 0.55,
-      "bright_stars": 10
+      "layout": "watch",
+      "boot_login": false
     },
     "sound": {
       "recipe": "pulse",
       "id": "supernova-pulse",
       "name": "Supernova – Pulse"
     },
-    "panels_default": 20
+    "panels_default": 20,
+    "wallpapers": {
+      "format": "accent-layer-1",
+      "kinds": [
+        "shockwave",
+        "eclipse",
+        "pulsar"
+      ]
+    }
+  },
+  "colours": {
+    "format": "colour-lists-1",
+    "about": "B1 (Markus 20 Dec 2026): backgrounds × accents. Picking a background sets its own accent (\"accent\"); any other accent can be picked after; switching the background again goes back to its own accent. \"Use\" = default.",
+    "default": {
+      "surface": "black",
+      "accent": "red"
+    },
+    "status": {
+      "dark": {
+        "w": "#F6C453",
+        "e": "#E07A5F"
+      },
+      "light": {
+        "w": "#C58A10",
+        "e": "#C4482E"
+      }
+    },
+    "surfaces": [
+      {
+        "id": "black",
+        "name": "Black",
+        "accent": "red",
+        "buttons": 12,
+        "dark": {
+          "s": "#121214",
+          "t": "#E9E9EC",
+          "l": "#2B2B30"
+        },
+        "light": {
+          "s": "#FFFFFF",
+          "t": "#17181B",
+          "l": "#D4D4D4"
+        }
+      },
+      {
+        "id": "darkgrey",
+        "name": "Dark grey",
+        "accent": "white",
+        "buttons": 12,
+        "dark": {
+          "s": "#1F1F21",
+          "t": "#EDEDED",
+          "l": "#3A3A3E"
+        },
+        "light": {
+          "s": "#F4F4F5",
+          "t": "#17181B",
+          "l": "#D4D4D4"
+        }
+      },
+      {
+        "id": "grey",
+        "name": "Grey",
+        "accent": "silver",
+        "buttons": 12,
+        "dark": {
+          "s": "#2C2C2E",
+          "t": "#ECECEC",
+          "l": "#4A4A4F"
+        },
+        "light": {
+          "s": "#ECECEE",
+          "t": "#17181B",
+          "l": "#D4D4D4"
+        }
+      },
+      {
+        "id": "graphite",
+        "name": "Graphite",
+        "accent": "neonblue",
+        "buttons": 30,
+        "dark": {
+          "s": "#18181A",
+          "t": "#EEEEF0",
+          "l": "#333338"
+        },
+        "light": {
+          "s": "#F6F6F7",
+          "t": "#17181B",
+          "l": "#D4D4D4"
+        }
+      },
+      {
+        "id": "avola",
+        "name": "Avola",
+        "accent": "gold",
+        "buttons": 35,
+        "dark": {
+          "s": "#14161B",
+          "t": "#E9E9EC",
+          "l": "#2A2C33"
+        },
+        "light": {
+          "s": "#F4F4F6",
+          "t": "#17181B",
+          "l": "#D6D7DC"
+        }
+      },
+      {
+        "id": "glacier",
+        "name": "Glacier",
+        "accent": "ice",
+        "buttons": 40,
+        "dark": {
+          "s": "#0F172A",
+          "t": "#E2E8F0",
+          "l": "#2C3A52"
+        },
+        "light": {
+          "s": "#F2F4FA",
+          "t": "#17181B",
+          "l": "#CCD2E0"
+        }
+      },
+      {
+        "id": "aurora",
+        "name": "Aurora",
+        "accent": "teal",
+        "buttons": 40,
+        "dark": {
+          "s": "#11182A",
+          "t": "#E6ECF7",
+          "l": "#2D3550"
+        },
+        "light": {
+          "s": "#F2F4FA",
+          "t": "#17181B",
+          "l": "#CCD2E0"
+        }
+      },
+      {
+        "id": "ember",
+        "name": "Ember",
+        "accent": "orange",
+        "buttons": 40,
+        "dark": {
+          "s": "#1C1614",
+          "t": "#F5EBE6",
+          "l": "#3D322D"
+        },
+        "light": {
+          "s": "#F8F5F5",
+          "t": "#17181B",
+          "l": "#DDD3CF"
+        }
+      },
+      {
+        "id": "moss",
+        "name": "Moss",
+        "accent": "green",
+        "buttons": 40,
+        "dark": {
+          "s": "#121A18",
+          "t": "#E4F1EC",
+          "l": "#2C3B36"
+        },
+        "light": {
+          "s": "#F4F8F7",
+          "t": "#17181B",
+          "l": "#CFDEDA"
+        }
+      },
+      {
+        "id": "bloodmoon",
+        "name": "Blood Moon",
+        "accent": "crimson",
+        "buttons": 40,
+        "dark": {
+          "s": "#1A1420",
+          "t": "#F1E8F2",
+          "l": "#3A2D42"
+        },
+        "light": {
+          "s": "#F6F4F8",
+          "t": "#17181B",
+          "l": "#D6CDE0"
+        }
+      }
+    ],
+    "accents": [
+      {
+        "id": "red",
+        "name": "Red",
+        "dark": "#E5383B",
+        "light": "#E5383B"
+      },
+      {
+        "id": "crimson",
+        "name": "Crimson",
+        "dark": "#E11D48",
+        "light": "#E11D48"
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "dark": "#F97316",
+        "light": "#EA6406"
+      },
+      {
+        "id": "amber",
+        "name": "Amber",
+        "dark": "#F59E0B",
+        "light": "#C07C08"
+      },
+      {
+        "id": "gold",
+        "name": "Gold",
+        "dark": "#E6C15A",
+        "light": "#B08A1E"
+      },
+      {
+        "id": "neonyellow",
+        "name": "Neon yellow",
+        "dark": "#F5FF3B",
+        "light": "#8A9200"
+      },
+      {
+        "id": "neongreen",
+        "name": "Neon green",
+        "dark": "#39FF14",
+        "light": "#1AA300"
+      },
+      {
+        "id": "green",
+        "name": "Green",
+        "dark": "#22C55E",
+        "light": "#1CA24D"
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "dark": "#2DD4BF",
+        "light": "#209E8E"
+      },
+      {
+        "id": "ice",
+        "name": "Ice blue",
+        "dark": "#38BDF8",
+        "light": "#0794D2"
+      },
+      {
+        "id": "neonblue",
+        "name": "Neon blue",
+        "dark": "#00B3FF",
+        "light": "#0096D6"
+      },
+      {
+        "id": "royal",
+        "name": "Royal blue",
+        "dark": "#4C6EF5",
+        "light": "#4C6EF5"
+      },
+      {
+        "id": "neonpurple",
+        "name": "Neon purple",
+        "dark": "#B026FF",
+        "light": "#B026FF"
+      },
+      {
+        "id": "neonmagenta",
+        "name": "Neon magenta",
+        "dark": "#FF2BD6",
+        "light": "#FF1CD3"
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "dark": "#C3CBD6",
+        "light": "#5E6670"
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "dark": "#FFFFFF",
+        "light": "#4A4E57"
+      }
+    ],
+    "old_presets": {
+      "black": [
+        "black",
+        "red"
+      ],
+      "darkgrey": [
+        "darkgrey",
+        "white"
+      ],
+      "grey": [
+        "grey",
+        "silver"
+      ],
+      "avola": [
+        "avola",
+        "gold"
+      ],
+      "gladsheim": [
+        "avola",
+        "royal"
+      ],
+      "ember": [
+        "ember",
+        "orange"
+      ],
+      "copper": [
+        "ember",
+        "amber"
+      ],
+      "moss": [
+        "moss",
+        "green"
+      ],
+      "glacier": [
+        "glacier",
+        "ice"
+      ],
+      "aurora": [
+        "aurora",
+        "teal"
+      ],
+      "bloodmoon": [
+        "bloodmoon",
+        "crimson"
+      ],
+      "gold": [
+        "graphite",
+        "gold"
+      ],
+      "silver": [
+        "graphite",
+        "silver"
+      ],
+      "neonblue": [
+        "graphite",
+        "neonblue"
+      ],
+      "neonyellow": [
+        "graphite",
+        "neonyellow"
+      ],
+      "neongreen": [
+        "graphite",
+        "neongreen"
+      ],
+      "neonmagenta": [
+        "graphite",
+        "neonmagenta"
+      ],
+      "neonpurple": [
+        "graphite",
+        "neonpurple"
+      ]
+    }
   },
   "parts": {
     "kit": {},
@@ -52,13 +416,14 @@
     "kit-startup": {}
   },
   "controls": [
-    "presets",
+    "colours",
     "mode",
     "glow",
     "transparency",
     "panels",
     "buttons",
+    "pointer",
     "unlock"
   ],
-  "colour_maker_min": "1"
+  "colour_maker_min": "4"
 }

@@ -5,4 +5,4 @@ Standard library only, so the Avola engine can run it on a user's machine. Given
 text files: the KDE colour scheme, the Plasma style, the window border (Aurorae), the app controls (Kvantum) and the
 folder icons. The build-time generators call the same code for every preset, so one code path serves both.
 """
-__version__ = "3"   # 2: job key "panels"; 3: "intensity" (glow reach, light bleeding) + "radius" (corners)
+__version__ = "4"   # 2: job key "panels"; 3: "intensity" (glow reach, light bleeding) + "radius" (corners); 4: colour lists ("surface" + "accent") + pointers from a template ("pointer")

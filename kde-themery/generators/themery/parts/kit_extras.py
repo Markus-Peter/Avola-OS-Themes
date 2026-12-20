@@ -3,6 +3,9 @@
 Own presets use the pieces of their "from" preset.
 
 theme.json style.pointer   → <out>/cursors/<theme>-cursor-<preset>-<mode>/   (Xcursor theme)
+theme.json style.pointer with "shapes" (colour-maker 4+) → <out>/cursors/<theme>-pointer-template/ – ONE template for
+           every colour (pointers.json + pointers.bin); the colour-maker paints accent, body and contrast into it on the
+           user's computer and writes the Xcursor theme there (themekit.cursors). Replaces the per-preset sets.
 theme.json style.wallpaper → <out>/wallpapers/<theme>-<kind>-<preset>/     (Plasma wallpaper package, images + images_dark)
 theme.json style.wallpapers (accent wallpapers, colour-maker 3+) → <out>/wallpapers/<theme>-<kind>/ – one package per design for
            every colour: images/ + images_dark/ = the neutral base, accent/light|dark/ = the grey accent layer, scene.json
@@ -75,6 +78,58 @@ def pointers(theme, presets, out, only):
             (d / 'cursor.theme').write_text(f'[Icon Theme]\nName={nm}\nInherits={cid}\n')
             made += 1
     print(f'[kit-extras] pointers: {made} themes', flush=True)
+
+
+TEMPLATE_FORMAT = 'pointer-template-1'
+KEY = dict(accent='#FF0000', body='#00FF00', ct='#0000FF', track='#00000022')   # one colour per weight channel
+
+
+def _variants(kind, st):
+    """which choice a pointer kind depends on: '-' none, '<shape>', '<busy>', '<shape>+<busy>'"""
+    shapes, busy = st['shapes'], st['busy']
+    if kind == 'progress':
+        return [f'{a}+{b}' for a in shapes for b in busy]
+    if kind == 'wait':
+        return list(busy)
+    if kind in ('normal', 'help', 'copy', 'alias'):
+        return list(shapes)
+    return ['-']
+
+
+def pointer_template(theme, out):
+    """Pixels: Xcursor's own layout (B, G, R, A bytes, premultiplied) holding WEIGHTS, not colours – byte 0 = contrast
+    line, 1 = body, 2 = accent, 3 = alpha; the faint ring track is alpha − the three. Over-compositing solid colours is
+    linear, so colour = contrast·w0 + body·w1 + accent·w2 + track·(a − w0 − w1 − w2) is exact."""
+    import zlib
+    st = theme['style']['pointer']; tid = theme['id']
+    d = out / 'cursors' / f'{tid}-pointer-template'; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    blob, index = bytearray(), {}
+    for name, (kind, hot, aliases) in P.POINTERS.items():
+        vs = {}
+        for v in _variants(kind, st):
+            shape = v.split('+')[0] if v != '-' and v.split('+')[0] in st['shapes'] else st['shapes'][0]
+            busy = v.split('+')[-1] if v != '-' and v.split('+')[-1] in st['busy'] else st['busy'][0]
+            imgs = []
+            for px in SIZES:
+                n = FRAMES if kind in P.ANIMATED else 1
+                for f in range(n):
+                    s = P.svg(kind, KEY['accent'], True, body=KEY['body'], contrast=st.get('contrast', 'outside'),
+                              line=st.get('line', 2.0), phase=f / n, shape=shape, busy=busy, ct=KEY['ct'], track=KEY['track'])
+                    im = _raster(s, px); raw = bytes(im.constBits())[: px * px * 4]
+                    imgs.append([px, *P.hot_px(hot, px), DELAY if n > 1 else 0, len(blob)]); blob += raw
+            vs[v] = imgs
+        index[name] = {'aliases': aliases, 'variants': vs}
+    (d / 'pointers.bin').write_bytes(zlib.compress(bytes(blob), 9))
+    (d / 'pointers.json').write_text(json.dumps({
+        'format': TEMPLATE_FORMAT, 'theme': tid, 'name': theme['name'],
+        'about': 'images: [size px, hot x, hot y, delay ms, byte offset in the unpacked pointers.bin (zlib)]; each image is size² × 4 '
+                 'bytes B,G,R,A = weights of contrast line, body, accent, and alpha (track = alpha − the three). '
+                 'Variant keys: "-" (any), <shape>, <busy>, <shape>+<busy>.',
+        'shapes': st['shapes'], 'busy': st['busy'], 'default': {'shape': st['shapes'][0], 'busy': st['busy'][0]},
+        'track': {'dark': '#FFFFFF', 'light': '#000000'}, 'contrast': {'dark': '#000000', 'light': '#FFFFFF'},
+        'pointers': index}, separators=(',', ':')) + '\n')
+    print(f'[kit-extras] pointer template: {len(st["shapes"])} shapes × {len(st["busy"])} busy, '
+          f'{len(blob) / 1e6:.1f} MB raw → {(d / "pointers.bin").stat().st_size / 1e6:.1f} MB', flush=True)
 
 
 def _render_wall(job):
@@ -182,7 +237,10 @@ def build(spec, out, only=None, preview=False):
     presets = json.loads((spec['_dir'] / 'presets.json').read_text())
     what = (os.environ.get('KIT_EXTRAS') or 'pointers,wallpapers,sound').split(',')
     if 'pointers' in what:
-        pointers(theme, presets, out, only)
+        if theme['style']['pointer'].get('shapes'):
+            shutil.rmtree(out / 'cursors', ignore_errors=True); pointer_template(theme, out)
+        else:
+            pointers(theme, presets, out, only)
     if 'wallpapers' in what:
         wallpapers(theme, presets, out, only)
     if 'sound' in what:
@@ -199,9 +257,16 @@ def build(spec, out, only=None, preview=False):
         wp_part = {'kind': 'plasma-wallpaper-package', 'per': 'preset', 'id': f'{tid}-{ws.get("kind")}-<preset>',
                    'about': 'images/ = light, images_dark/ = dark (Plasma picks by colour scheme); baseline JPEG, '
                             + ', '.join(sz for g in WALL_GROUPS for sz in g) + ' – each screen shape framed on its own'}
+    if theme['style']['pointer'].get('shapes'):
+        cur = {'kind': 'pointer-template', 'format': TEMPLATE_FORMAT, 'per': 'none', 'id': f'{tid}-pointer-template',
+               'shapes': theme['style']['pointer']['shapes'], 'busy': theme['style']['pointer']['busy'],
+               'made_by': 'colour-maker 4+ (job "pointer": {shape, busy}) → Xcursor theme in ~/.local/share/icons, id in its answer "cursor"',
+               'about': 'plasma-apply-cursortheme <the id the colour-maker returns>'}
+    else:
+        cur = {'kind': CU.KIND, 'per': 'preset-mode', 'id': f'{tid}-cursor-<preset>-<mode>',
+               'about': 'plasma-apply-cursortheme <id>; own presets use the one of their "from" preset'}
     pj.setdefault('parts', {}).update({
-        'cursors': {'kind': CU.KIND, 'per': 'preset-mode', 'id': f'{tid}-cursor-<preset>-<mode>',
-                    'about': 'plasma-apply-cursortheme <id>; own presets use the one of their "from" preset'},
+        'cursors': cur,
         'wallpaper': wp_part,
         'sounds': {'kind': 'freedesktop-sound-theme', 'per': 'none', 'id': theme['style']['sound']['id']},
     })

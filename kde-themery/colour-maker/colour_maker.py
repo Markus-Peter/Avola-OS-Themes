@@ -4,11 +4,14 @@
   python3 -I colour_maker.py --input job.json --out ~/.local/share [--theme-dir DIR]
 
 job.json: {"theme", "preset", "name", "own", "slug", "from", "mode", "colours": {s,t,l,a,w,e}, "glow", "transparency",
+           colour-maker 4: "surface" + "accent" (ids from theme.json "colours" – colour lists; an old "preset" id still
+           works and maps to a pair) and "pointer": {"shape", "busy"} (themes with a pointer template),
            optional "panels" (0..100, bar & dock see-through – colour-maker 2), optional "intensity" (0..100, how far the
            glow bleeds out, up to 7.5 mm) and "radius" (px, panel corners) – colour-maker 3, "ids": {"colorscheme", "aurorae", "kvantum", "plasma"}, optional "theme_dir", optional "screen": [w, h]}
 Writes color-schemes/, aurorae/themes/, Kvantum/, plasma/desktoptheme/, icons/ (folder icons, accent baked) under --out
 and prints one JSON line: ids, "icons", "wallpaper" (absolute path of the pre-made picture of the "from" preset, if
-installed) and "roles". Standard library only; works with -I (adds its own folder to the path)."""
+installed) and "roles"; colour-maker 4 adds "surface", "accent" (the pair used), "cursor" (Xcursor theme id under
+icons/, made from the theme's pointer template – plasma-apply-cursortheme it) and "pointer" ({shape, busy} used). Standard library only; works with -I (adds its own folder to the path)."""
 import argparse
 import json
 import os
@@ -21,6 +24,8 @@ sys.path.insert(0, str(HERE))
 
 import themekit  # noqa: E402
 from themekit.make import load_theme, make  # noqa: E402
+from themekit import colours as CL, cursors as CU  # noqa: E402
+from themekit.roles import roles  # noqa: E402
 
 ROLE_KEYS = ('desktop', 'bar', 'card', 'window', 'field', 'text', 'dim', 'border', 'hairline', 'accent', 'glow', 'onAccent',
              'warning', 'error')
@@ -81,6 +86,12 @@ def main(argv=None):
         td = find_theme(job, a.theme_dir)
         _, theme, presets = load_theme(td)
         frm = job.get('from') or job.get('preset')
+        pair = None
+        if CL.lists(theme):                       # colour lists: a background and an accent
+            sv, av = CL.pick(theme, job.get('surface'), job.get('accent'), frm)
+            pair = (sv, av)
+            presets = [{'id': f'{sv["id"]}-{av["id"]}', 'name': f'{sv["name"]} + {av["name"]}', mode: CL.colours(theme, sv, av, mode)}]
+            frm = presets[0]['id']
         base = next((p for p in presets if p['id'] == frm), None)
         if base is None and frm in RENAMED:       # a preset id saved before the Avola rename, or an older theme
             alt = next((p for p in presets if p['id'] == RENAMED[frm]), None)
@@ -92,7 +103,8 @@ def main(argv=None):
         if missing:
             raise ValueError(f'colours missing: {", ".join(missing)}')
         cols.setdefault('w', '#F6C453'); cols.setdefault('e', '#E07A5F')
-        preset = {'id': job.get('slug') or job.get('preset') or frm, 'name': job.get('name') or frm, mode: cols}
+        preset = {'id': job.get('slug') or (frm if pair else job.get('preset')) or frm,
+                  'name': job.get('name') or (presets[0]['name'] if pair else frm), mode: cols}
         ids = job.get('ids') or {}
         names = {'colours': ids.get('colorscheme'), 'plasma': ids.get('plasma'), 'aurorae': ids.get('aurorae'),
                  'kvantum': ids.get('kvantum'), 'icons': ids.get('icons')}
@@ -108,7 +120,8 @@ def main(argv=None):
                 shutil.rmtree(dest[area] / top, ignore_errors=True)
             for rel, txt in fs.items():
                 f = dest[area] / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(txt)
-        res = {'version': themekit.__version__, 'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
+        res = {'version': themekit.__version__,
+               **({'surface': pair[0]['id'], 'accent': pair[1]['id']} if pair else {}), 'colorscheme': i['colours'], 'plasma': i['plasma'], 'aurorae': i['aurorae'], 'kvantum': i['kvantum'],
                'kvantum_dir': str(dest['kvantum'] / i['kvantum']), 'icons': i['icons'],
                'roles': {k: (r['glowColour'] if k == 'glow' else r[k]) for k in ROLE_KEYS}}
         w, wp = find_wallpaper(theme, td, frm, mode, out, job.get('screen'))
@@ -122,6 +135,13 @@ def main(argv=None):
                     if (base / f'{theme["id"]}-{k}' / 'metadata.json').is_file():
                         res['wallpapers'].append(str((base / f'{theme["id"]}-{k}').resolve())); break
             res['wallpaper_format'] = acc.get('format', 'accent-layer-1')
+        tpl = CU.find_template(td, theme['id'], [out])
+        if tpl:                                 # colour-maker 4: pointers painted from the theme's template
+            pt = job.get('pointer') or {}
+            rr = roles(cols)
+            c = CU.make(tpl, out, mode, cols['a'] if rr['light'] else rr['accent'], rr['window'], pt.get('shape'), pt.get('busy'),
+                        preset['name'])
+            res['cursor'] = c['cursor']; res['pointer'] = c['pointer']
         print(json.dumps(res))
         return 0
     except SystemExit:

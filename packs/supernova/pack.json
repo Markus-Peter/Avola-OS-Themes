@@ -8,12 +8,14 @@
       "path": "kde-themery/colour-maker",
       "presets": "presets.json",
       "apply": "python3 -m themekit apply <theme dir> --preset <id>|--own <file> --mode dark|light --glow N --transparency N",
-      "own_presets": "<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + \"from\")"
+      "own_presets": "<THEMES_DIR>/<theme>/presets/<slug>.json (same shape + \"from\")",
+      "colour_lists": "theme.json \"colours\" (colour-lists-1): job \"surface\" + \"accent\"; picking a background sets its own accent; presets.json = one preset per background with its own accent (made from the lists)",
+      "min_version": "4"
     },
     "colours": {
       "kind": "kde-colour-scheme",
       "per": "preset-mode",
-      "id": "Supernova<Preset><Mode> (Own presets: Supernova<Own><Preset><Mode>)",
+      "id": "Supernova<Surface><Accent><Mode> (Own presets: Supernova<Own><Preset><Mode>)",
       "made_by": "colour-maker"
     },
     "plasma-style": {
@@ -41,10 +43,20 @@
       "made_by": "colour-maker (accent baked)"
     },
     "cursors": {
-      "kind": "xcursor-theme",
-      "per": "preset-mode",
-      "id": "supernova-cursor-<preset>-<mode>",
-      "about": "plasma-apply-cursortheme <id>; own presets use the one of their \"from\" preset"
+      "kind": "pointer-template",
+      "format": "pointer-template-1",
+      "per": "none",
+      "id": "supernova-pointer-template",
+      "shapes": [
+        "classic",
+        "wing"
+      ],
+      "busy": [
+        "pulsar",
+        "shockwave"
+      ],
+      "made_by": "colour-maker 4+ (job \"pointer\": {shape, busy}) → Xcursor theme in ~/.local/share/icons, id in its answer \"cursor\"",
+      "about": "plasma-apply-cursortheme <the id the colour-maker returns>"
     },
     "wallpaper": {
       "kind": "plasma-wallpaper-package",
@@ -61,28 +73,6 @@
       "kind": "freedesktop-sound-theme",
       "per": "none",
       "id": "supernova-pulse"
-    },
-    "grub": {
-      "kind": "grub-theme",
-      "per": "preset",
-      "id": "supernova-grub-<preset>",
-      "mode": "dark only",
-      "fonts": [
-        "Adwaita Sans Regular 36",
-        "JetBrains Mono Regular 26"
-      ]
-    },
-    "plymouth": {
-      "kind": "plymouth-script-theme",
-      "per": "preset",
-      "id": "supernova-splash-<preset>",
-      "mode": "dark only"
-    },
-    "sddm": {
-      "kind": "sddm-theme",
-      "per": "preset",
-      "id": "supernova-login-<preset>",
-      "mode": "dark only"
     },
     "splash": {
       "kind": "plasma-lookandfeel",

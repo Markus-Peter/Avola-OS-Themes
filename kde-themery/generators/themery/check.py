@@ -16,6 +16,7 @@ from pathlib import Path
 from . import spec as S
 from . import designs  # noqa: F401
 from themekit.roles import contrast, roles
+from themekit import colours as CL, cursors as CU
 
 
 def _ini(path):
@@ -52,13 +53,27 @@ def run(pack):
         except Exception:
             bad.append(f.relative_to(b))
     rec('JSON files parse (metadata)', len(js), bad)
-    lib = ctypes.util.find_library('Xcursor'); bad = []; cur = [f for f in b.glob('cursors/*/cursors/*') if not f.is_symlink()]
+    cur_dirs = [b]
+    import tempfile
+    tmpd = tempfile.TemporaryDirectory()
+    theme = json.loads((S.ROOT / 'packs' / pack / 'theme.json').read_text())
+    tpl = next(b.glob('cursors/*-pointer-template'), None)
+    if tpl:                      # a pointer template: paint every shape × busy, dark and light, like the colour-maker does
+        spec = json.loads((tpl / 'pointers.json').read_text())
+        for m, acc, body in (('dark', '#E5383B', '#121214'), ('light', '#E5383B', '#FFFFFF')):
+            for sh in spec['shapes']:
+                for bz in spec['busy']:
+                    CU.make(tpl, Path(tmpd.name) / f'{m}-{sh}-{bz}', m, acc, body, sh, bz)
+        cur_dirs.append(Path(tmpd.name))
+    cur = [f for d in cur_dirs for f in [*d.glob('cursors/*/cursors/*'), *d.glob('*/icons/*/cursors/*')] if not f.is_symlink()]
+    lib = ctypes.util.find_library('Xcursor'); bad = []
     if lib:
         X = ctypes.CDLL(lib); X.XcursorFilenameLoadAllImages.restype = ctypes.c_void_p
-        bad = [f.relative_to(b) for f in cur if not X.XcursorFilenameLoadAllImages(str(f).encode())]
-    rec('Pointers load in libXcursor', len(cur), bad, '' if lib else 'libXcursor missing – not checked')
-    links = [f for f in b.glob('cursors/*/cursors/*') if f.is_symlink()]
-    rec('Pointer alias links resolve', len(links), [f.relative_to(b) for f in links if not f.resolve().exists()])
+        bad = [f.name for f in cur if not X.XcursorFilenameLoadAllImages(str(f).encode())]
+    rec('Pointers load in libXcursor', len(cur), bad, ('painted from the template: every shape × busy, dark + light. ' if tpl else '')
+        + ('' if lib else 'libXcursor missing – not checked'))
+    links = [f for d in cur_dirs for f in [*d.glob('cursors/*/cursors/*'), *d.glob('*/icons/*/cursors/*')] if f.is_symlink()]
+    rec('Pointer alias links resolve', len(links), [f.name for f in links if not f.resolve().exists()])
     jp = [*b.glob('grub/*/*.jpg'), *b.glob('wallpapers/*/contents/*/*.jpg')]; bad = []
     for f in jp:
         d = f.read_bytes(); i = 2; prog = None
@@ -83,6 +98,10 @@ def run(pack):
     rec('Sounds decode (ffprobe)', len(snd), bad)
     # colours
     pdir = S.ROOT / 'packs' / pack; presets = json.loads((pdir / 'presets.json').read_text()); bad = []; worst = {}
+    if CL.lists(theme):          # colour lists: every background × every accent
+        c = CL.lists(theme)
+        presets = [{'id': f'{s["id"]}+{a["id"]}', **{m: CL.colours(theme, s, a, m) for m in ('dark', 'light')}}
+                   for s in c['surfaces'] for a in c['accents']]
     for p in presets:
         for m in ('dark', 'light'):
             r = roles(p[m])
@@ -92,7 +111,7 @@ def run(pack):
                 v = contrast(a, c); worst[k] = min(worst.get(k, 99), v)
                 if v < need:
                     bad.append(f'{p["id"]}-{m} {k} {v:.2f} < {need}')
-    rec('Colour contrast, every preset × mode', len(presets) * 2, bad, ', '.join(f'{k} ≥ {v:.1f}' for k, v in worst.items()))
+    rec('Colour contrast, every ' + ('background × accent' if CL.lists(theme) else 'preset') + ' × mode', len(presets) * 2, bad, ', '.join(f'{k} ≥ {v:.1f}' for k, v in worst.items()))
     # QML
     shot = Path(__file__).resolve().parent / 'preview' / 'qmlcheck.py'
     q = [next(b.glob('sddm/*/Main.qml'), None),

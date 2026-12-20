@@ -5,6 +5,13 @@ outside – black on dark, white on light (contrast_colour 'match') or the other
 import math
 
 ARROW = 'M5 2.8v16.4l4.1-3.9 2.7 6.1 2.6-1.1-2.7-6h5.7z'
+# arrow shapes (theme.json style.pointer.shape) – Markus 20 Dec 2026 asked for options
+ARROWS = {
+    'classic': ARROW,                                                   # with the tail (today's)
+    'slim': 'M5 2.8v15.6l4.6-4.2h6.6z',                                 # a clean triangle, no tail
+    'round': 'M5.6 3.4c-.4-.3-.9 0-.9.5v14.4c0 .5.6.8 1 .4l3.7-3.4 6.1-.2c.5 0 .7-.6.3-.9z',   # soft corners
+    'wing': 'M5 2.8 L6.4 19.6 L9.6 14.6 L16.2 14 Z',                    # narrow, swept like a wing / comet
+}
 HAND = ('M9.5 13.5V4.6a1.5 1.5 0 0 1 3 0V10a1.5 1.5 0 0 1 3 0v.6a1.5 1.5 0 0 1 3 0v.8a1.4 1.4 0 0 1 2.8 0V15c0 3.5-2.4 6.2-6 '
         '6.2h-1.6c-2.1 0-3.5-.8-4.7-2.4L5 14.9a1.5 1.5 0 0 1 2.3-1.9z')
 IBEAM = 'M9 3.5h2.2c.5 0 .8.3.8.8v15.4c0 .5-.3.8-.8.8H9M15 3.5h-2.2c-.5 0-.8.3-.8.8v15.4c0 .5.3.8.8.8H15M10.5 12h3'
@@ -38,14 +45,34 @@ POINTERS = {
 }
 ANIMATED = {'wait', 'progress'}
 
+# Space sets (Markus 20 Dec 2026: "remember Supernova, space-connected shapes"). Each arrow is a list of parts:
+# ('shape', path) body + accent outline · ('stroke', path) accent lines · ('dot', cx, cy, r) accent dot ·
+# ('spark', cx, cy, r) four-point star. The tip stays at (5, 2.8), the hot spot of every arrow.
+SPACE_ARROWS = {
+    'starship': [('shape', 'M5.00 2.80L7.95 10.91L6.86 19.62L9.91 15.90L12.62 18.61L14.88 17.31L13.89 13.60L18.64 12.82L10.55 9.41Z'), ('stroke', 'M7.00 6.26L11.75 14.49')],
+    'dart': [('shape', 'M5.00 2.80L9.77 20.26L11.30 13.71L17.73 15.66Z'), ('stroke', 'M6.75 5.83L11.30 13.71')],
+    'comet': [('stroke', 'M9.2 7.3L19.6 15.8M8.2 8.9l8.2 9.8M10.6 6.6l9.6 5'), ('dot', 7.1, 5.3, 2.7)],
+    'rocket': [('shape', 'M5 2.8c3.6.4 6.6 2.6 8.4 5.9l2.4 2.4-2.1.6-1.6 1.6-.6 2.1-2.4-2.4C5.8 11.2 4.4 6.4 5 2.8z'),
+               ('shape', 'M12.4 12.6l4.4 1.2-1.8 1.8zM12.6 12.4l1.2 4.4 1.8-1.8z'), ('dot', 8.2, 6.2, 1.1)],
+    'wing': [('shape', 'M5 2.8 L6.4 19.6 L9.6 14.6 L16.2 14 Z')],
+    'constellation': [('stroke', 'M5 2.8L9.6 16.4M5 2.8l11.4 9.6M9.6 16.4l6.8-4'), ('spark', 5, 2.8, 2.4), ('spark', 9.6, 16.4, 2.0),
+                      ('spark', 16.4, 12.4, 2.0)],
+}
+SPACE_BUSY = ('ringed', 'comet', 'moon', 'pulsar', 'orbits', 'eclipse', 'shockwave', 'forming')
 
-def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='match', line=2.0, phase=0.0):
-    A = '#4A4E57' if accent.upper() == '#FFFFFF' and not dark else accent
+
+def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='match', line=2.0, phase=0.0, shape='classic',
+        fill=False, sparkle=False, busy='ring', ct=None, track=None):
+    """ct / track: fixed colours for the contrast line and the faint ring track (the pointer template renders with
+    key colours: accent #FF0000, body #00FF00, contrast #0000FF, track black – see parts.kit_extras.pointer_template)."""
+    arrow = ARROWS.get(shape, ARROW)
+    sname = shape
+    A = '#4A4E57' if accent.upper() == '#FFFFFF' and not dark and ct is None else accent
     body = body or ('#18181B' if dark else '#FFFFFF')
     t = 1.1
-    ct = ('#000000' if dark else '#FFFFFF') if contrast_colour == 'match' else ('#FFFFFF' if dark else '#000000')
+    ct = ct or (('#000000' if dark else '#FFFFFF') if contrast_colour == 'match' else ('#FFFFFF' if dark else '#000000'))
     out = contrast in ('outside', 'both')
-    track = '#ffffff26' if dark else '#0000001c'
+    track = track or ('#ffffff26' if dark else '#0000001c')
 
     def ring(cx, cy, r, w):
         dash = 2 * math.pi * r * .3
@@ -57,8 +84,12 @@ def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='matc
 
     def shape(d, tf=''):
         g = (f'<path d="{d}" fill="none" stroke="{ct}" stroke-width="{line + 2 * t}" stroke-linejoin="round"/>' if out else '')
-        g += f'<path d="{d}" fill="{body}"/><path d="{d}" fill="none" stroke="{A}" stroke-width="{line}" stroke-linejoin="round"/>'
+        g += f'<path d="{d}" fill="{A if fill else body}"/><path d="{d}" fill="none" stroke="{A}" stroke-width="{line}" stroke-linejoin="round"/>'
         return f'<g transform="{tf}">{g}</g>' if tf else g
+
+    def star(cx, cy, r):           # a small four-point sparkle (the Supernova touch)
+        p = f'M{cx} {cy - r}Q{cx + r * .18} {cy - r * .18} {cx + r} {cy}Q{cx + r * .18} {cy + r * .18} {cx} {cy + r}Q{cx - r * .18} {cy + r * .18} {cx - r} {cy}Q{cx - r * .18} {cy - r * .18} {cx} {cy - r}Z'
+        return (f'<path d="{p}" fill="{ct}" stroke="{ct}" stroke-width="{2 * t}" stroke-linejoin="round"/>' if out else '') + f'<path d="{p}" fill="{A}"/>'
 
     def strokes(d, cap='round'):
         return ((f'<path d="{d}" fill="none" stroke="{ct}" stroke-width="{line + 2 * t + .6}" stroke-linecap="{cap}" stroke-linejoin="round"/>'
@@ -74,13 +105,95 @@ def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='matc
              '?': f'M{cx - 1.6} {cy - 1.1}a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.6.5-.6 1M{cx} {cy + 2.4}v.05'}[sym]
         return g + f'<path d="{p}" fill="none" stroke="{A}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
 
+    def spark(cx, cy, r):
+        q = r * .2
+        p = (f'M{cx} {cy - r}Q{cx + q} {cy - q} {cx + r} {cy}Q{cx + q} {cy + q} {cx} {cy + r}'
+             f'Q{cx - q} {cy + q} {cx - r} {cy}Q{cx - q} {cy - q} {cx} {cy - r}Z')
+        return (f'<path d="{p}" fill="{ct}" stroke="{ct}" stroke-width="{2 * t}" stroke-linejoin="round"/>' if out else '') + f'<path d="{p}" fill="{A}"/>'
+
+    def dot(cx, cy, r, colour=None):
+        return ((f'<circle cx="{cx}" cy="{cy}" r="{r + t}" fill="{ct}"/>' if out else '')
+                + f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r}" fill="{colour or A}"/>')
+
+    def space_arrow(tf=''):
+        g = ''
+        for part in SPACE_ARROWS[sname]:
+            g += {'shape': lambda: shape_d(part[1]), 'stroke': lambda: strokes(part[1]),
+                  'dot': lambda: dot(*part[1:]), 'spark': lambda: spark(*part[1:])}[part[0]]()
+        return f'<g transform="{tf}">{g}</g>' if tf else g
+
+    def shape_d(d):
+        return shape(d)
+
+    def busy_g(cx, cy, r, w):
+        if busy == 'ring' or busy not in SPACE_BUSY:
+            return ring(cx, cy, r, w)
+        a = phase * 2 * math.pi - math.pi / 2
+        if busy == 'ringed':            # a planet with a tilted ring, a moon going round
+            g = dot(cx, cy, r * .5, body) + f'<circle cx="{cx}" cy="{cy}" r="{r * .5}" fill="none" stroke="{A}" stroke-width="{w * .55}"/>'
+            g += (f'<ellipse cx="{cx}" cy="{cy}" rx="{r * 1.05}" ry="{r * .38}" fill="none" stroke="{ct}" stroke-width="{w * .5 + 2 * t}" transform="rotate(-20 {cx} {cy})" opacity=".9"/>' if out else '')
+            g += f'<ellipse cx="{cx}" cy="{cy}" rx="{r * 1.05}" ry="{r * .38}" fill="none" stroke="{A}" stroke-width="{w * .5}" transform="rotate(-20 {cx} {cy})"/>'
+            mx, my = r * 1.05 * math.cos(a), r * .38 * math.sin(a); rot = math.radians(-20)
+            return g + dot(cx + mx * math.cos(rot) - my * math.sin(rot), cy + mx * math.sin(rot) + my * math.cos(rot), w * .55)
+        if busy == 'comet':             # a faint orbit, a comet with a tail going round
+            g = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{track}" stroke-width="{w * .6}"/>'
+            tail = 2 * math.pi * r * .32
+            g += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ct}" stroke-width="{w + 2 * t}" stroke-linecap="round" '
+                  f'stroke-dasharray="{tail:.2f} 99" transform="rotate({math.degrees(a) - 115:.1f} {cx} {cy})"/>' if out else '')
+            g += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{A}" stroke-width="{w * .7}" stroke-linecap="round" opacity=".6" '
+                  f'stroke-dasharray="{tail:.2f} 99" transform="rotate({math.degrees(a) - 115:.1f} {cx} {cy})"/>')
+            return g + dot(cx + r * math.cos(a), cy + r * math.sin(a), w * .8)
+        if busy == 'moon':              # a moon whose lit side turns (phases)
+            g = dot(cx, cy, r, body) + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{A}" stroke-width="{w * .45}"/>'
+            k = math.cos(phase * 2 * math.pi)
+            sweep = 1 if k > 0 else 0
+            g += (f'<path d="M{cx} {cy - r}A{r} {r} 0 0 1 {cx} {cy + r}A{abs(k) * r:.2f} {r} 0 0 {sweep} {cx} {cy - r}Z" fill="{A}"/>')
+            return g + f'<circle cx="{cx - r * .35}" cy="{cy - r * .3}" r="{r * .14}" fill="{body}" opacity=".5"/>'
+        if busy == 'pulsar':            # a bright core, two beams turning
+            g = ''
+            for s_ in (1, -1):
+                x2, y2 = cx + s_ * r * 1.1 * math.cos(a), cy + s_ * r * 1.1 * math.sin(a)
+                g += (f'<path d="M{cx} {cy}L{x2:.2f} {y2:.2f}" stroke="{ct}" stroke-width="{w * .7 + 2 * t}" stroke-linecap="round"/>' if out else '')
+                g += f'<path d="M{cx} {cy}L{x2:.2f} {y2:.2f}" stroke="{A}" stroke-width="{w * .7}" stroke-linecap="round"/>'
+            g += f'<circle cx="{cx}" cy="{cy}" r="{r * .55}" fill="none" stroke="{track}" stroke-width="{w * .4}"/>'
+            return g + dot(cx, cy, w * .9)
+        if busy == 'eclipse':           # a dark disc, a bright corona flaring round it (like the Eclipse wallpaper)
+            g = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{track}" stroke-width="{w * .5}"/>'
+            arc = 2 * math.pi * r * .22
+            g += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ct}" stroke-width="{w * 1.1 + 2 * t}" stroke-linecap="round" '
+                  f'stroke-dasharray="{arc:.2f} 99" transform="rotate({math.degrees(a) - 40:.1f} {cx} {cy})"/>' if out else '')
+            g += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{A}" stroke-width="{w * 1.1}" stroke-linecap="round" '
+                  f'stroke-dasharray="{arc:.2f} 99" transform="rotate({math.degrees(a) - 40:.1f} {cx} {cy})"/>')
+            return g + dot(cx, cy, r * .72, body)
+        if busy == 'shockwave':         # rings running outwards from a star (like the Shockwave wallpaper)
+            g = ''
+            for i in range(2):            # two thin rings running out and fading, a bright star in the middle
+                f_ = (phase + i / 2) % 1
+                rr = r * (.35 + .75 * f_); sw = w * (.5 - .22 * f_)
+                g += (f'<circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="none" stroke="{ct}" stroke-width="{sw + 2 * t:.2f}" opacity="{(1 - f_) * .8:.2f}"/>' if out else '')
+                g += f'<circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="none" stroke="{A}" stroke-width="{sw:.2f}" opacity="{1 - f_ * .9:.2f}"/>'
+            return g + dot(cx, cy, w * .6)
+        if busy == 'forming':           # a planet forming: dust bits spiralling in to a growing core
+            g = dot(cx, cy, r * (.25 + .25 * phase))
+            for i in range(7):
+                b = a + i * .9; rr = r * (1 - i * .09)
+                g += f'<circle cx="{cx + rr * math.cos(b):.2f}" cy="{cy + rr * math.sin(b):.2f}" r="{w * (.5 - i * .04):.2f}" fill="{A}" opacity="{1 - i * .11:.2f}"/>'
+            return g
+        # orbits: three moons on one orbit, one bright
+        g = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{track}" stroke-width="{w * .5}"/>'
+        for i, (sz, op) in enumerate(((1, 1), (.7, .55), (.5, .3))):
+            b = a - i * .55
+            g += dot(cx + r * math.cos(b), cy + r * math.sin(b), w * .75 * sz) if i == 0 else \
+                f'<circle cx="{cx + r * math.cos(b):.2f}" cy="{cy + r * math.sin(b):.2f}" r="{w * .75 * sz}" fill="{A}" opacity="{op}"/>'
+        return g
+
     small = 'translate(0 0) scale(.82)'
     k = {
-        'normal': lambda: shape(ARROW),
+        'normal': lambda: (space_arrow() if sname in SPACE_ARROWS else shape(arrow)) + (star(17.3, 4.6, 3.2) if sparkle else ''),
         'link': lambda: shape(HAND),
         'text': lambda: strokes(IBEAM),
-        'wait': lambda: ring(12, 12, 7.5, 2.4),
-        'progress': lambda: shape(ARROW, small) + ring(17.5, 17.5, 3.8, 1.8),
+        'wait': lambda: busy_g(12, 12, 7.5, 2.4),
+        'progress': lambda: (space_arrow(small) if sname in SPACE_ARROWS else shape(arrow, small)) + busy_g(17.5, 17.5, 3.8, 1.8),
         'not-allowed': lambda: strokes(NOTALLOWED),
         'move': lambda: shape(MOVE),
         'resize': lambda: shape(RESIZE),
@@ -88,9 +201,9 @@ def svg(kind, accent, dark, body=None, contrast='outside', contrast_colour='matc
         'resize-h': lambda: shape(RESIZE, 'rotate(-45 12 12)'),
         'resize-v': lambda: shape(RESIZE, 'rotate(45 12 12)'),
         'cross': lambda: strokes(CROSS) + f'<circle cx="12" cy="12" r="1" fill="{A}"/>',
-        'help': lambda: shape(ARROW, small) + badge('?'),
-        'copy': lambda: shape(ARROW, small) + badge('+'),
-        'alias': lambda: shape(ARROW, small) + badge('↗'),
+        'help': lambda: shape(arrow, small) + badge('?'),
+        'copy': lambda: shape(arrow, small) + badge('+'),
+        'alias': lambda: shape(arrow, small) + badge('↗'),
     }[kind]()
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 26 26" width="26" height="26">{k}</svg>'
 

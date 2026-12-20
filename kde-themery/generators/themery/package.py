@@ -101,7 +101,12 @@ def build(pack, version=None, out=None):
         if 'grub' in parts or 'sddm' in parts:
             features.append('boot-login')
         if 'wallpaper' in parts:
-            features.append('wallpaper-per-preset')
+            features.append('accent-wallpapers' if theme['style'].get('wallpapers') else 'wallpaper-per-preset')
+        cl = theme.get('colours') if isinstance(theme.get('colours'), dict) else None
+        if cl:                                     # colour lists (B1): backgrounds × accents
+            features = [f for f in features if f != 'presets'] + ['colour-lists']
+        if pj.get('parts', {}).get('cursors', {}).get('kind') == 'pointer-template':
+            features.append('pointer-template')
         tp = {
             'format': FORMAT, 'id': tid, 'name': theme['name'], 'version': version,
             'description': theme.get('description', ''),
@@ -109,11 +114,12 @@ def build(pack, version=None, out=None):
             'themes_commit': git_commit(), 'built_by': 'kde-themery generators',
             'kind': 'style-kit',
             'features': features,
-            'requires_features': ['presets', 'colour-maker'],
+            'requires_features': ['colour-lists' if cl else 'presets', 'colour-maker'] + (['pointer-template'] if 'pointer-template' in features else []),
             'controls': theme.get('controls', ['presets', 'mode', 'glow', 'transparency', 'unlock']),
             'requires': {'engine': '>=1', 'plasma': '>=6.0', 'colour_maker': '>=' + str(theme.get('colour_maker_min', '1'))},
             'parts': parts, 'system_parts': system, 'image_only': image_only,
             'presets': len(presets), 'default_preset': presets[0]['id'],
+            **({'colours': {'surfaces': len(cl['surfaces']), 'accents': len(cl['accents']), 'default': cl['default']}} if cl else {}),
             'extras': [],
         }
         listing = []

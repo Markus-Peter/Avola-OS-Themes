@@ -322,3 +322,23 @@ KDE's splash (the KDE/Plasma logo) never shows.
 - **Avola** uses `avola-afterlogin` (`dist/avola/lookandfeel/`).
 - **Every kit theme** brings its own `<theme>-afterlogin` (Look-and-Feel package, `contents/splash/`), with the small **Avola logo at the bottom**. The kit copies `branding/avola/avola-logo-{dark,light}.svg` in, and the splash picks the version by the colour scheme's background. It is never recoloured.
 - **The shell** switches the splash with the theme. A theme without one falls back to `avola-afterlogin`.
+
+## 14. Colour lists, pointer template, no boot/login parts – colour-maker 4 (Markus 20 Dec 2026, Supernova 2026.12.4)
+
+**Colour lists (B1).** A theme can replace fixed presets with `theme.json` `"colours"` (`colour-lists-1`): backgrounds
+(`surfaces`: `s`/`t`/`l` per mode, plus `accent` = the background's **own accent**) and `accents` (one colour per mode;
+the light one darkened to about 3:1 on a light background). The shell's rule: picking a background sets its own accent;
+any other accent can be picked after; switching the background goes back to its own accent; "Use" = `default`.
+The colour-maker job sends `"surface"` + `"accent"`; old preset ids still work through `old_presets`.
+`presets.json` is **made from the lists** by the kit part (one preset per background with its own accent, default first)
+– never edit it by hand for such a theme. `themery.check` tests the contrast of every background × accent × mode.
+
+**Pointer template.** `style.pointer` with `"shapes"` and `"busy"` lists → the kit-extras part writes ONE template
+(`cursors/<theme>-pointer-template/`: `pointers.json` + zlib `pointers.bin`) instead of one Xcursor theme per preset ×
+mode (Supernova: 109 MB → 0.5 MB). Pixels hold weights (contrast line, body, accent, alpha); the colour-maker
+(`themekit/cursors.py`, standard library) paints them in the user's colours and writes the Xcursor theme to
+`~/.local/share/icons/<theme>-cursor-<hash>/` – the id comes back as `"cursor"`. Job key `"pointer": {"shape", "busy"}`.
+Supernova: shapes Classic (default) and Wing; busy Pulsar (default) and Shockwave. Designs live in `designs/pointer.py`.
+
+**No boot menu, boot splash or login in themes any more.** `style.startup.boot_login: false` – Avola brings its own
+(§11); the theme keeps only its splash after login (§13). Midgard gets the same later.
