@@ -73,7 +73,15 @@
         "midgard-stones",
         "midgard-aurora",
         "midgard-hills",
-        "midgard-lake"
+        "midgard-lake",
+        "midgard-rain",
+        "midgard-snow",
+        "midgard-surf",
+        "midgard-meadow",
+        "midgard-waterfall",
+        "midgard-river",
+        "midgard-fog",
+        "midgard-meteors"
       ],
       "about": "one package per design for every colour: images/ + images_dark/ = neutral base, accent/<mode>/ = grey accent layer, contents/scene.json = format + watch; the shell's Avola Desktop plugin adds accent × layer live – KDE's picture wallpaper shows the base alone"
     },

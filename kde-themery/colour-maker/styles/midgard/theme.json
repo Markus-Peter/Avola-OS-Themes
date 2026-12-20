@@ -42,15 +42,31 @@
       "layout": "dawn",
       "boot_login": false
     },
-    "wallpaper": {
-      "kind": "hills"
-    },
     "sound": {
       "recipe": "struck-stone",
       "id": "midgard-struck-stone",
       "name": "Midgard – Struck stone"
     },
-    "panels_default": 15
+    "panels_default": 15,
+    "wallpapers": {
+      "format": "accent-layer-1",
+      "design": "midgard_walls",
+      "motion": "motion-1",
+      "kinds": [
+        "stones",
+        "aurora",
+        "hills",
+        "lake",
+        "rain",
+        "snow",
+        "surf",
+        "meadow",
+        "waterfall",
+        "river",
+        "fog",
+        "meteors"
+      ]
+    }
   },
   "colours": {
     "format": "colour-lists-1",

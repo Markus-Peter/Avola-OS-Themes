@@ -105,6 +105,10 @@ def build(pack, version=None, out=None):
         cl = theme.get('colours') if isinstance(theme.get('colours'), dict) else None
         if cl:                                     # colour lists (B1): backgrounds × accents
             features = [f for f in features if f != 'presets'] + ['colour-lists']
+            if cl.get('switches'):                 # e.g. Midgard's contrast switch (job key "contrast")
+                features.append('colour-switches')
+        if 'wallpaper' in parts and (theme['style'].get('wallpapers') or {}).get('motion'):
+            features.append('living-wallpapers')   # motion-1 layer; optional – without it the picture stays still
         if pj.get('parts', {}).get('cursors', {}).get('kind') == 'pointer-template':
             features.append('pointer-template')
         tp = {
