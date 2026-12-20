@@ -593,24 +593,24 @@ def waterfall(c, night):
     pool = c.below(np.full(w, fbot, np.float32), 2)
     pv = c.noise(147, (6, 12, 24)) * .3 + .85
     c.img = c.img * (1 - pool[..., None]) + poolc * pv[..., None] * pool[..., None]
-    c.flow = np.maximum(c.flow, pool * .35); c.angle = np.where(pool > .5, 0.0, c.angle)
+    c.flow = np.maximum(c.flow, pool * .12); c.angle = np.where(pool > .5, 0.0, c.angle)          # Markus 21:22: calmer pool
     rings = np.zeros((h, w), np.float32)
     rcy = fbot + 4 * k                                                    # rings start where the fall hits the pool (Markus 21:19)
     for i in range(7):
         cv2.ellipse(rings, (int(w * .5 * 8), int(rcy * 8)), (int((110 + i * 100) * k * 8), int((16 + i * 13) * k * 8)), 0, 0, 360, 1 - i / 7, max(1, int(1.6 * k)), cv2.LINE_AA, 3)
     rings *= pool
     c.img += (c.acc * .5 + waterc * .5) * (rings * .32)[..., None]
-    c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
+    c.pulse = np.maximum(c.pulse, rings * .5); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 5.5) ** 2 + (yy - rcy) ** 2) / (120 * k), 0, 1), c.phase)
     mist = np.exp(-((yy - fbot) / (70 * k)) ** 2) * np.exp(-((xx - w * .5) / (w * .22)) ** 2) * (.6 + .4 * c.noise(148, (6, 12)))
     c.img += (hx('#D8E6E4') * .7 + c.acc * .3) * (mist * (.45 if night else .6))[..., None]
-    c.flow = np.maximum(c.flow, mist * .8)
+    c.flow = np.maximum(c.flow, mist * .45)
     if not night:                                                          # sun shafts in the accent
         sh = np.clip(np.sin((xx - yy * .45) / (60 * k)) * 1.5 - .9, 0, 1) * np.clip(1 - yy / (h * .8), 0, 1) * np.exp(-((xx - w * .5) / (w * .3)) ** 2)
         c.img += (hx('#FFFFFF') * .5 + c.acc * .5) * (sh * .22)[..., None]; c.pulse = np.maximum(c.pulse, sh * .4)
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=62.0, amp_px=8.0, scale_px=110), pulse=dict(rate_hz=.3, depth=.6))   # Markus 21:19: more motion
+    c.living = dict(flow=dict(speed_px=90.0, amp_px=10.0, scale_px=100), pulse=dict(rate_hz=.25, depth=.35))   # Markus 21:22: fall livelier, pool calmer
     return watch, []
 
 
@@ -682,6 +682,10 @@ def meteors(c, night):
         mw = np.clip(c.noise(161, (3, 6, 12, 24, 48)) * 1.6 - .4, 0, 1) * band
         c.img += (hx('#8A86B0') * .6) * (mw * .5)[..., None] + c.acc * (mw * .3)[..., None]
         dust = np.clip(c.noise(162, (40, 80, 160)) - .55, 0, 1) * 3 * band; c.img -= (dust * 12)[..., None]
+        mwm = c.blur(np.clip(mw * 2.2, 0, 1), 8 * k)                      # Markus 21:24: the Milky Way moves like the fog
+        c.flow = np.maximum(c.flow, mwm); c.angle = np.where(mwm > .03, math.atan2(.42 * 16 / 9 * .9 * h / w, 1), c.angle)
+        c.pulse = np.maximum(c.pulse, mwm * .3); c.phase = np.where(mwm > .03, c.noise(167, (2, 4)), c.phase)
+        c.living = dict(flow=dict(speed_px=12.0, amp_px=13.0, scale_px=330), pulse=dict(rate_hz=.05, depth=.25))
         hillc, snowc, tree = '#080B10', None, hx('#06080B')
     else:
         c.grad([(0, '#5E8EC2'), (.6, '#C7DCEC'), (1, '#E9F0F5')], 1.0)
@@ -709,17 +713,17 @@ def meteors(c, night):
             t = i / n
             a += (-math.pi / 2 - a) * (.005 + .06 * t * t) + (r.random() - .5) * .08   # arch out, tips lift
             nx, ny = x + math.cos(a) * L / n, y + math.sin(a) * L / n
-            seg(x, y, nx, ny, wd * (1 - .55 * t) + .6)
+            seg(x, y, nx, ny, wd * (1 - .8 * t) + .6)
             if depth > 0 and i >= 2 and r.random() < (.16 if depth > 1 else .28):
                 side = 1 if r.random() < .5 else -1
-                limb(nx, ny, a + side * (.55 + .35 * r.random()), L * (.42 + .2 * r.random()) * (1 - .4 * t), wd * .55, depth - 1)
+                limb(nx, ny, a + side * (.55 + .35 * r.random()), L * (.42 + .2 * r.random()) * (1 - .4 * t), wd * (1 - .8 * t) * .6, depth - 1)
             x, y = nx, ny
 
     # trunk + leader, tapering
     y = ty; n = 40
     for i in range(n):
         t = i / n; y1 = ty - H * (i + 1) / n; x0 = tx + math.sin(t * 3) * 3 * k; x1 = tx + math.sin((i + 1) / n * 3) * 3 * k
-        seg(x0, ty - H * t, x1, y1, 21 * k * (1 - .75 * t) + 1.5)
+        seg(x0, ty - H * t, x1, y1, 29 * k * (1 - .78 * t) + 1.5)
     # limbs along the upper two thirds; longest in the middle of the crown, short at the top
     m = 9
     for j in range(m):
@@ -727,7 +731,7 @@ def meteors(c, night):
         side = -1 if j % 2 else 1
         L = H * (.75 * math.sin(math.pi * min(1, (t - .25) / .8)) + .1)
         ang = -math.pi / 2 + side * (.3 + 1.0 * (1 - t) + .12 * r.random())
-        limb(tx + math.sin(t * 3) * 3 * k, ty - H * t, ang, L, 8 * k * (1.1 - .6 * t) + 1, 3)
+        limb(tx + math.sin(t * 3) * 3 * k, ty - H * t, ang, L, 12 * k * (1.1 - .6 * t) + 1, 3)
     limb(tx + math.sin(3) * 3 * k, ty - H, -math.pi / 2, H * .22, 3 * k, 2)                  # the leader closes the dome
     c.over(np.clip(tm, 0, 1), tree)
     if not night:                                                         # a little snow on the branches
