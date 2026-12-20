@@ -23,7 +23,7 @@ import numpy as np
 KINDS = ('stones', 'aurora', 'hills', 'lake', 'rain', 'snow', 'surf', 'meadow', 'waterfall', 'river', 'fog', 'meteors')
 NAMES = {'stones': 'Rune circle', 'aurora': 'Aurora over the fjord', 'hills': 'Misty hills', 'lake': 'Firefly lake',
          'rain': 'Rain on the fjord', 'snow': 'Snow in the birches', 'surf': 'Sea cliffs', 'meadow': 'Midsummer meadow',
-         'waterfall': 'Waterfall', 'river': 'Moonlit river', 'fog': 'Dawn fog', 'meteors': 'Shooting stars'}
+         'waterfall': 'Waterfall', 'river': 'Moonlit river', 'fog': 'Dawn fog', 'meteors': 'Ash tree under the stars'}
 
 # Only runes without a right-wing history: never Algiz, Tiwaz, Othala, Sowilo, Hagalaz. Jera left out too
 # (drawn small it can look like Sowilo). Used: Fehu, Uruz, Ansuz, Raidō, Kaunan, Gebo, Wunjo.
@@ -662,15 +662,17 @@ def fog(c, night):
     fogm2 = np.clip(c.noise(154, (2, 4, 8)) * 1.6 - .6, 0, 1) * np.exp(-((yy - shore + 70 * k) / (40 * k)) ** 2) * .6
     F = np.clip(fogm + fogm2, 0, 1)
     c.img = c.img * (1 - F[..., None] * fa) + (fogc * .85 + c.acc * .15) * (F * fa)[..., None]
-    c.flow = np.maximum(c.flow, F); c.angle = np.where(F > .05, math.radians(-8), c.angle)        # drifting, slightly rising
+    F2 = c.blur(F, 12 * k)
+    c.flow = np.maximum(c.flow, np.clip(F2 * 1.6, 0, 1)); c.angle = np.where(F2 > .03, math.radians(-8), c.angle)   # drifting, slightly rising
+    c.pulse = np.maximum(c.pulse, np.clip(F2 * 1.2, 0, 1) * .5); c.phase = np.where(F2 > .03, c.noise(155, (2, 4)), c.phase)  # thinning and thickening
     watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
-    c.living = dict(flow=dict(speed_px=8.0, amp_px=8.0, scale_px=360))
+    c.living = dict(flow=dict(speed_px=22.0, amp_px=22.0, scale_px=300), pulse=dict(rate_hz=.05, depth=.35))       # Markus 21:14: more, it must be seen
     return watch, []
 
 
 def meteors(c, night):
-    """A lone tree on a hill. Night: the Milky Way touched with the accent, shooting stars now and then (live).
-    Day: a summer sky with clouds, the tree's leaves in the accent."""
+    """A lone ash tree in winter, without leaves (Markus 21:15), on a hill. Night: the Milky Way touched with the accent,
+    shooting stars now and then (live). Day: a crisp winter day, snow on the hill, the low sun's halo in the accent."""
     w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
     if night:
         c.grad([(0, '#03050B'), (.7, '#121A2A'), (1, '#121A2A')], 1.0); c.stars(160, 1100, h * .75, 225)
@@ -678,31 +680,60 @@ def meteors(c, night):
         mw = np.clip(c.noise(161, (3, 6, 12, 24, 48)) * 1.6 - .4, 0, 1) * band
         c.img += (hx('#8A86B0') * .6) * (mw * .5)[..., None] + c.acc * (mw * .3)[..., None]
         dust = np.clip(c.noise(162, (40, 80, 160)) - .55, 0, 1) * 3 * band; c.img -= (dust * 12)[..., None]
-        hillc, tree = '#070A0E', hx('#080B0F')
+        hillc, snowc, tree = '#080B10', None, hx('#06080B')
     else:
-        c.grad([(0, '#4F86C0'), (.6, '#BFD8EA'), (1, '#E6EFF4')], 1.0)
-        cl = np.clip(c.noise(163, (3, 6, 12, 24)) * 2 - 1, 0, 1) * np.clip(1 - yy / (h * .7), 0, 1)
-        c.img = c.img * (1 - cl[..., None] * .8) + hx('#FFFFFF') * (cl * .8)[..., None]
+        c.grad([(0, '#5E8EC2'), (.6, '#C7DCEC'), (1, '#E9F0F5')], 1.0)
+        sx, sy = w * .18, h * .62; c.glow(sx, sy, 300 * k, 200 * k, hx('#FFF2DC'), .6); c.glow(sx, sy, 260 * k, 180 * k, c.acc, .18)
+        c.glow(sx, sy, 34 * k, 34 * k, hx('#FFFFFF'), .95)
+        cl = np.clip(c.noise(163, (3, 6, 12, 24)) * 2 - 1.1, 0, 1) * np.clip(1 - yy / (h * .6), 0, 1)
+        c.img = c.img * (1 - cl[..., None] * .7) + hx('#FFFFFF') * (cl * .7)[..., None]
         c.flow = np.maximum(c.flow, cl * .6)
-        hillc, tree = '#5E7A45', hx('#3B3226')
+        hillc, snowc, tree = '#DCE6EE', True, hx('#2E2A26')
     hill = c.ridge(164, h * .8, 22 * k, 1.2); c.over(c.below(hill, 2), hx(hillc))
-    tx, ty = w * .7, h * .79
-    cv2.line(c.img, (int(tx * 8), int(ty * 8)), (int((tx + 4 * k) * 8), int((ty - 150 * k) * 8)), tree.tolist(), max(2, int(8 * k)), cv2.LINE_AA, 3)
-    r = np.random.default_rng(165); leaves = np.zeros((h, w), np.float32)
-    for _ in range(110):
-        a = r.random() * math.pi; L = (20 + r.random() * 80) * k; x0, y0 = tx + 4 * k, ty - (120 + r.random() * 60) * k
-        x1, y1 = x0 + math.cos(a) * L * 1.5 - L * .75, y0 - math.sin(a) * L * .8
-        cv2.line(c.img, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), tree.tolist(), max(1, int(2 * k)), cv2.LINE_AA, 3)
-        if not night:
-            cv2.circle(leaves, (int(x1 * 8), int(y1 * 8)), int((10 + 12 * r.random()) * k * 8), 1.0, -1, cv2.LINE_AA, 3)
     if not night:
-        leaves = c.blur(leaves, 2 * k) * (.75 + .5 * c.noise(166, (60, 120)))
-        c.over(np.clip(leaves * 1.4, 0, 1) * .95, c.acc * .85 + hx('#2A3A20') * .15)
-        c.flow = np.maximum(c.flow, np.clip(leaves, 0, 1) * .35)
-    watch = dict(cx=w * .26, cy=h * .3, r=100 * k, stars=False)
+        c.img *= (1 - np.clip((yy - hill[None, :]) / (400 * k), 0, 1) * .12)[..., None]
+    # the ash (Markus 21:15): a straight trunk going on as a leader through an oval, open crown; limbs leave at a steep angle,
+    # arch out and lift their tips again; fine twigs, all tapering. Drawn at 8x subpixel precision.
+    tx = w * .68; ty = float(np.interp(tx, np.arange(w), hill)) + 4 * k
+    r = np.random.default_rng(166); tm = np.zeros((h, w), np.float32)
+    H = 400 * k                                                           # tree height
+
+    def seg(x0, y0, x1, y1, wd):
+        cv2.line(tm, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), 1.0, max(1, int(round(wd))), cv2.LINE_AA, 3)
+
+    def limb(x, y, ang, L, wd, depth):
+        n = max(4, int(L / (6 * k))); a = ang
+        for i in range(n):
+            t = i / n
+            a += (-math.pi / 2 - a) * (.005 + .06 * t * t) + (r.random() - .5) * .08   # arch out, tips lift
+            nx, ny = x + math.cos(a) * L / n, y + math.sin(a) * L / n
+            seg(x, y, nx, ny, wd * (1 - .55 * t) + .6)
+            if depth > 0 and i >= 2 and r.random() < (.16 if depth > 1 else .28):
+                side = 1 if r.random() < .5 else -1
+                limb(nx, ny, a + side * (.55 + .35 * r.random()), L * (.42 + .2 * r.random()) * (1 - .4 * t), wd * .55, depth - 1)
+            x, y = nx, ny
+
+    # trunk + leader, tapering
+    y = ty; n = 40
+    for i in range(n):
+        t = i / n; y1 = ty - H * (i + 1) / n; x0 = tx + math.sin(t * 3) * 3 * k; x1 = tx + math.sin((i + 1) / n * 3) * 3 * k
+        seg(x0, ty - H * t, x1, y1, 13 * k * (1 - .8 * t) + 1)
+    # limbs along the upper two thirds; longest in the middle of the crown, short at the top
+    m = 9
+    for j in range(m):
+        t = .38 + .58 * j / (m - 1)
+        side = -1 if j % 2 else 1
+        L = H * (.75 * math.sin(math.pi * min(1, (t - .25) / .8)) + .1)
+        ang = -math.pi / 2 + side * (.3 + 1.0 * (1 - t) + .12 * r.random())
+        limb(tx + math.sin(t * 3) * 3 * k, ty - H * t, ang, L, 6 * k * (1.1 - .6 * t) + 1, 3)
+    limb(tx + math.sin(3) * 3 * k, ty - H, -math.pi / 2, H * .22, 3 * k, 2)                  # the leader closes the dome
+    c.over(np.clip(tm, 0, 1), tree)
+    if not night:                                                         # a little snow on the branches
+        sn = np.clip(tm - np.roll(tm, int(2 * k), axis=0), 0, 1) * .8; c.over(sn, hx('#F4F7FA'))
+    c.flow = np.maximum(c.flow, c.blur(tm, 2 * k) * .25 * (yy < ty - H * .35))
+    watch = dict(cx=w * .3, cy=h * .3, r=100 * k, stars=False) if night else dict(cx=w * .3, cy=h * .28, r=100 * k, stars=False)
     parts = [dict(kind='meteor', every_s=[12, 40], length=[120, 320], speed=[700, 1200], angle_deg=[20, 40], colour='accent', area=[0, 0, 1, .55])] if night else []
     return watch, parts
-
 
 SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake, 'rain': rain, 'snow': snow, 'surf': surf, 'meadow': meadow, 'waterfall': waterfall, 'river': river, 'fog': fog, 'meteors': meteors}
 
