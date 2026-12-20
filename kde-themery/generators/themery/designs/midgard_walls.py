@@ -20,9 +20,10 @@ import math
 import cv2
 import numpy as np
 
-KINDS = ('stones', 'aurora', 'hills', 'lake', 'rain', 'snow', 'surf', 'meadow')
+KINDS = ('stones', 'aurora', 'hills', 'lake', 'rain', 'snow', 'surf', 'meadow', 'waterfall', 'river', 'fog', 'meteors')
 NAMES = {'stones': 'Rune circle', 'aurora': 'Aurora over the fjord', 'hills': 'Misty hills', 'lake': 'Firefly lake',
-         'rain': 'Rain on the fjord', 'snow': 'Snow in the birches', 'surf': 'Sea cliffs', 'meadow': 'Midsummer meadow'}
+         'rain': 'Rain on the fjord', 'snow': 'Snow in the birches', 'surf': 'Sea cliffs', 'meadow': 'Midsummer meadow',
+         'waterfall': 'Waterfall', 'river': 'Moonlit river', 'fog': 'Dawn fog', 'meteors': 'Shooting stars'}
 
 # Only runes without a right-wing history: never Algiz, Tiwaz, Othala, Sowilo, Hagalaz. Jera left out too
 # (drawn small it can look like Sowilo). Used: Fehu, Uruz, Ansuz, Raidō, Kaunan, Gebo, Wunjo.
@@ -556,7 +557,154 @@ def meadow(c, night):
     return watch, []
 
 
-SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake, 'rain': rain, 'snow': snow, 'surf': surf, 'meadow': meadow}
+def waterfall(c, night):
+    """A waterfall in a mossy gorge. Night: moonlight on the falling water and the mist, in the accent.
+    Day: sun shafts through the gorge in the accent, bright moss. The water flows down, mist breathes."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    if night:
+        c.grad([(0, '#0B1320'), (.3, '#1A2838'), (1, '#1A2622')], 1.0); c.stars(140, 260, h * .3, 180)
+        rockc, mossc, waterc, poolc = hx('#161E1B'), hx('#24361F'), hx('#9FB4BC'), hx('#0E1C20')
+    else:
+        c.grad([(0, '#7FAED0'), (.3, '#CFE3EE'), (1, '#9DB29A')], 1.0)
+        rockc, mossc, waterc, poolc = hx('#5B6455'), hx('#6A8A45'), hx('#F2F6F7'), hx('#4F7470')
+    lip, fbot = h * .3, h * .74
+    fx0, fx1 = w * .45, w * .55
+    back = c.below(np.full(w, lip, np.float32) + 6 * k * np.sin(np.linspace(0, 9, w, dtype=np.float32)), 2)       # the cliff behind the fall
+    c.img = c.img * (1 - back[..., None]) + rockc * (.45 + .3 * c.noise(149, (10, 20, 40))[..., None]) * back[..., None]
+    for side in (0, 1):                                                   # the gorge walls open to the sky at the top
+        sgn = 1 if side == 0 else -1
+        open_ = np.clip((lip - yy[:, 0]) / (h * .3), 0, 1)                   # wider above the lip
+        x0 = w * (.5 - sgn * (.07 + .26 * open_))
+        edge = x0 - sgn * (30 * k * np.sin(yy[:, 0] / (90 * k) + side) + 40 * k * (c.noise(141 + side, (5, 10, 20))[:, 0] - .5))
+        m = ((xx < edge[:, None]) if side == 0 else (xx > edge[:, None])).astype(np.float32)
+        m = c.blur(m, 1.2 * k)
+        tex = c.noise(143 + side, (10, 20, 40, 80))
+        shade = .55 + .45 * np.clip(np.abs(xx - w * .5) / (w * .5), 0, 1)       # darker deeper in
+        rock = rockc * (.75 + .5 * tex[..., None]) * shade[..., None]
+        mo = np.clip((c.noise(145 + side, (8, 16, 32, 64)) - .45) * 3, 0, 1) * np.clip(1 - yy / (h * 1.1), .3, 1)
+        rock = rock * (1 - mo[..., None] * .65) + mossc * (.8 + .4 * tex[..., None]) * (mo * .65)[..., None]
+        c.img = c.img * (1 - m[..., None]) + rock * m[..., None]
+    fall = ((xx > fx0 + 10 * k * np.sin(yy / (120 * k))) & (xx < fx1 + 10 * k * np.sin(yy / (140 * k) + 1)) & (yy > lip) & (yy < fbot)).astype(np.float32)
+    fall = c.blur(fall, 1.5 * k)
+    streak = cv2.resize(cv2.resize(c.noise(146, (200, 400)), (w, 4), interpolation=cv2.INTER_AREA), (w, h))
+    wv = (.55 + .45 * streak)
+    c.img = c.img * (1 - fall[..., None] * .85) + (waterc * wv[..., None] * (.7 if night else .95) + c.acc * (.3 if night else .0)) * (fall * .85)[..., None]
+    c.flow = np.maximum(c.flow, fall); c.angle = np.where(fall > .05, math.pi / 2, c.angle)
+    pool = c.below(np.full(w, fbot, np.float32), 2)
+    pv = c.noise(147, (6, 12, 24)) * .3 + .85
+    c.img = c.img * (1 - pool[..., None]) + poolc * pv[..., None] * pool[..., None]
+    c.flow = np.maximum(c.flow, pool * .35); c.angle = np.where(pool > .5, 0.0, c.angle)
+    rings = np.zeros((h, w), np.float32)
+    for i in range(6):
+        cv2.ellipse(rings, (int(w * .5 * 8), int((fbot + 40 * k) * 8)), (int((80 + i * 70) * k * 8), int((14 + i * 9) * k * 8)), 0, 0, 360, 1 - i / 6, max(1, int(k)), cv2.LINE_AA, 3)
+    c.img += (c.acc * .5 + waterc * .5) * (rings * .3)[..., None]
+    c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, np.clip(np.sqrt(((xx - w * .5) / 4) ** 2 + (yy - fbot) ** 2) / (500 * k), 0, 1), c.phase)
+    mist = np.exp(-((yy - fbot) / (70 * k)) ** 2) * np.exp(-((xx - w * .5) / (w * .22)) ** 2) * (.6 + .4 * c.noise(148, (6, 12)))
+    c.img += (hx('#D8E6E4') * .7 + c.acc * .3) * (mist * (.45 if night else .6))[..., None]
+    c.flow = np.maximum(c.flow, mist * .8)
+    if not night:                                                          # sun shafts in the accent
+        sh = np.clip(np.sin((xx - yy * .45) / (60 * k)) * 1.5 - .9, 0, 1) * np.clip(1 - yy / (h * .8), 0, 1) * np.exp(-((xx - w * .5) / (w * .3)) ** 2)
+        c.img += (hx('#FFFFFF') * .5 + c.acc * .5) * (sh * .22)[..., None]; c.pulse = np.maximum(c.pulse, sh * .4)
+    else:
+        c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
+    watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
+    c.living = dict(flow=dict(speed_px=40.0, amp_px=5.0, scale_px=120))
+    return watch, []
+
+
+def river(c, night):
+    """A river winding through a valley towards you. Night: under the moon, moonlight glints in the accent.
+    Day: a clear morning, sunlight glinting in the accent. The river flows, the glints break and move on."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    if night:
+        c.grad([(0, '#0A0F17'), (.5, '#1C2733'), (1, '#1C2733')], 1.0); c.stars(130, 380, h * .42, 190)
+        mx, my = w * .52, h * .17; c.glow(mx, my, 220 * k, 220 * k, hx('#B8C4D0'), .45)
+        cv2.circle(c.img, (int(mx * 8), int(my * 8)), int(32 * k * 8), (226, 230, 232), -1, cv2.LINE_AA, 3)
+        cols = ('#151E27', '#10181E', '#0B1115'); rv0, rv1 = hx('#22303D'), hx('#0E1820')
+    else:
+        c.grad([(0, '#6B9CC8'), (.5, '#CFE2EE'), (1, '#CFE2EE')], 1.0)
+        mx, my = w * .52, h * .2; c.glow(mx, my, 260 * k, 200 * k, hx('#FFF6E0'), .6)
+        cols = ('#7C93A0', '#5F7F63', '#46663F'); rv0, rv1 = hx('#8FB4CC'), hx('#4F7C93')
+    c.over(c.below(c.peaks(130, h * .47, 170 * k, 7)), hx(cols[0]))
+    c.over(c.below(c.ridge(131, h * .54, 25 * k, 2)), hx(cols[1]))
+    t = np.clip((yy - h * .545) / (h * .455), 0, 1); cxr = w * .5 + w * .16 * np.sin(t * 3.2) * t; wid = 4 * k + t ** 1.3 * w * .2
+    riv = ((np.abs(xx - cxr) < wid) & (yy > h * .545)).astype(np.float32); riv = c.blur(riv, 1.2 * k)
+    c.img = c.img * (1 - riv[..., None]) + (rv0 * (1 - t[..., None]) + rv1 * t[..., None]) * riv[..., None]
+    banks = c.below(np.full(w, h * .9, np.float32) + 12 * k * np.sin(np.linspace(0, 9, w, dtype=np.float32)), 2) * (1 - riv)
+    c.over(banks, hx(cols[2]))
+    ripples = np.clip(np.sin((yy - h * .545) / ((1.2 + t * 4) * k) + 4 * c.noise(134, (30, 60))) * 1.8 - 1.1, 0, 1)
+    gl = riv * np.exp(-((xx - cxr) / (6 * k + wid * .35)) ** 2) * ripples * (.4 + .6 * c.noise(132, (40, 80, 160)))
+    c.img += (hx('#FFFFFF') * .4 + c.acc * .6) * (np.clip(gl, 0, 1) * (.9 if night else .6))[..., None]
+    c.pulse = np.maximum(c.pulse, np.clip(gl * 1.3, 0, 1)); c.phase = np.where(gl > .05, c.noise(133, (60, 120)), c.phase)
+    c.flow = np.maximum(c.flow, riv * .7); c.angle = np.where(riv > .05, math.pi / 2, c.angle)
+    watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
+    return watch, []
+
+
+def fog(c, night):
+    """Dawn fog over a mountain lake. Night: the blue hour before dawn, the first light on the horizon in the accent.
+    Day: the sun has risen, its warmth in the accent, the fog lifting and thinning."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    shore = h * .56
+    if night:
+        c.grad([(0, '#0E1424'), (.4, '#25304A'), (.56, '#3A4058'), (1, '#3A4058')], 1.0); c.stars(150, 260, h * .35, 170)
+        c.glow(w * .6, shore, w * .5, 90 * k, c.acc, .45)
+        cols = ('#2A3146', '#20263A'); fogc = hx('#9EA6BC'); fa = .55; tint = '#1C2234'
+    else:
+        c.grad([(0, '#6A7FA0'), (.4, '#E6CBB0'), (.56, '#F5DEC4'), (1, '#F5DEC4')], 1.1)
+        c.glow(w * .6, shore - 50 * k, 320 * k, 220 * k, hx('#FFE2B5'), .6); c.glow(w * .6, shore - 50 * k, 300 * k, 200 * k, c.acc, .15)
+        c.glow(w * .6, shore - 50 * k, 40 * k, 40 * k, hx('#FFFFFF'), .9)
+        cols = ('#59647E', '#424C64'); fogc = hx('#FBF4EA'); fa = .8; tint = '#4A5570'
+    c.over(c.below(c.peaks(150, shore - 5 * k, 230 * k, 6)), hx(cols[0]))
+    c.over(c.below(c.peaks(151, shore, 120 * k, 9)), hx(cols[1]))
+    c.reflect(shore, 5, 152, tint, .7)
+    fogm = np.clip(c.noise(153, (2, 4, 8, 16)) * 1.7 - .55, 0, 1) * np.exp(-((yy - shore - 6 * k) / (65 * k)) ** 2)
+    fogm2 = np.clip(c.noise(154, (2, 4, 8)) * 1.6 - .6, 0, 1) * np.exp(-((yy - shore + 70 * k) / (40 * k)) ** 2) * .6
+    F = np.clip(fogm + fogm2, 0, 1)
+    c.img = c.img * (1 - F[..., None] * fa) + (fogc * .85 + c.acc * .15) * (F * fa)[..., None]
+    c.flow = np.maximum(c.flow, F); c.angle = np.where(F > .05, math.radians(-8), c.angle)        # drifting, slightly rising
+    watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
+    c.living = dict(flow=dict(speed_px=8.0, amp_px=8.0, scale_px=360))
+    return watch, []
+
+
+def meteors(c, night):
+    """A lone tree on a hill. Night: the Milky Way touched with the accent, shooting stars now and then (live).
+    Day: a summer sky with clouds, the tree's leaves in the accent."""
+    w, h, k, yy, xx = c.w, c.h, c.k, c.yy, c.xx
+    if night:
+        c.grad([(0, '#03050B'), (.7, '#121A2A'), (1, '#121A2A')], 1.0); c.stars(160, 1100, h * .75, 225)
+        band = np.exp(-((yy - (xx * .42 * h / w * 16 / 9 * .9) - h * .05) / (h * .14)) ** 2)
+        mw = np.clip(c.noise(161, (3, 6, 12, 24, 48)) * 1.6 - .4, 0, 1) * band
+        c.img += (hx('#8A86B0') * .6) * (mw * .5)[..., None] + c.acc * (mw * .3)[..., None]
+        dust = np.clip(c.noise(162, (40, 80, 160)) - .55, 0, 1) * 3 * band; c.img -= (dust * 12)[..., None]
+        hillc, tree = '#070A0E', hx('#080B0F')
+    else:
+        c.grad([(0, '#4F86C0'), (.6, '#BFD8EA'), (1, '#E6EFF4')], 1.0)
+        cl = np.clip(c.noise(163, (3, 6, 12, 24)) * 2 - 1, 0, 1) * np.clip(1 - yy / (h * .7), 0, 1)
+        c.img = c.img * (1 - cl[..., None] * .8) + hx('#FFFFFF') * (cl * .8)[..., None]
+        c.flow = np.maximum(c.flow, cl * .6)
+        hillc, tree = '#5E7A45', hx('#3B3226')
+    hill = c.ridge(164, h * .8, 22 * k, 1.2); c.over(c.below(hill, 2), hx(hillc))
+    tx, ty = w * .7, h * .79
+    cv2.line(c.img, (int(tx * 8), int(ty * 8)), (int((tx + 4 * k) * 8), int((ty - 150 * k) * 8)), tree.tolist(), max(2, int(8 * k)), cv2.LINE_AA, 3)
+    r = np.random.default_rng(165); leaves = np.zeros((h, w), np.float32)
+    for _ in range(110):
+        a = r.random() * math.pi; L = (20 + r.random() * 80) * k; x0, y0 = tx + 4 * k, ty - (120 + r.random() * 60) * k
+        x1, y1 = x0 + math.cos(a) * L * 1.5 - L * .75, y0 - math.sin(a) * L * .8
+        cv2.line(c.img, (int(x0 * 8), int(y0 * 8)), (int(x1 * 8), int(y1 * 8)), tree.tolist(), max(1, int(2 * k)), cv2.LINE_AA, 3)
+        if not night:
+            cv2.circle(leaves, (int(x1 * 8), int(y1 * 8)), int((10 + 12 * r.random()) * k * 8), 1.0, -1, cv2.LINE_AA, 3)
+    if not night:
+        leaves = c.blur(leaves, 2 * k) * (.75 + .5 * c.noise(166, (60, 120)))
+        c.over(np.clip(leaves * 1.4, 0, 1) * .95, c.acc * .85 + hx('#2A3A20') * .15)
+        c.flow = np.maximum(c.flow, np.clip(leaves, 0, 1) * .35)
+    watch = dict(cx=w * .26, cy=h * .3, r=100 * k, stars=False)
+    parts = [dict(kind='meteor', every_s=[12, 40], length=[120, 320], speed=[700, 1200], angle_deg=[20, 40], colour='accent', area=[0, 0, 1, .55])] if night else []
+    return watch, parts
+
+
+SCENES = {'stones': stones, 'aurora': aurora, 'hills': hills, 'lake': lake, 'rain': rain, 'snow': snow, 'surf': surf, 'meadow': meadow, 'waterfall': waterfall, 'river': river, 'fog': fog, 'meteors': meteors}
 
 
 # ------------------------------------------------------------------ the three pictures

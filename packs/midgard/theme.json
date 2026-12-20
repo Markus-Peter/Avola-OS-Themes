@@ -56,7 +56,15 @@
         "stones",
         "aurora",
         "hills",
-        "lake"
+        "lake",
+        "rain",
+        "snow",
+        "surf",
+        "meadow",
+        "waterfall",
+        "river",
+        "fog",
+        "meteors"
       ]
     }
   },
