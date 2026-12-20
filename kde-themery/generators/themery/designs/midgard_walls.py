@@ -116,8 +116,12 @@ class Canvas:
             self.pulse = np.maximum(self.pulse, m * .6); self.phase = np.where(ph > 0, ph, self.phase)
         return m
 
-    def reflect(self, wy, amp, seed, tint, mix=.55):
+    def reflect(self, wy, amp, seed, tint, mix=.55, shimmer=.35, mirror_pulse=False):
         wy = int(wy); h = self.h - wy
+        if mirror_pulse:                                                  # lights that breathe above breathe in the water too
+            sp = self.pulse[max(0, wy - h):wy][::-1]; sph = self.phase[max(0, wy - h):wy][::-1]
+            n0 = sp.shape[0]; pm = self.pulse[wy:wy + n0]; take = sp * .8 > pm
+            self.pulse[wy:wy + n0] = np.where(take, sp * .8, pm); self.phase[wy:wy + n0] = np.where(take, sph, self.phase[wy:wy + n0])
         src = self.img[max(0, wy - h):wy][::-1].copy()
         if src.shape[0] < h:
             src = np.concatenate([src, np.repeat(src[-1:], h - src.shape[0], 0)], 0)
@@ -126,7 +130,7 @@ class Canvas:
         mx = (self.xx[wy:] + sh).astype(np.float32); my = (self.yy[:h]).astype(np.float32)
         src = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         self.img[wy:] = src * mix + hx(tint) * (1 - mix)
-        self.flow[wy:] = np.maximum(self.flow[wy:], .35); self.angle[wy:] = 0.0          # water shimmers sideways
+        self.flow[wy:] = np.maximum(self.flow[wy:], shimmer); self.angle[wy:] = 0.0      # water shimmers sideways
 
     def rune(self, x, y, s, k, v=1.0):
         m = np.zeros((self.h, self.w), np.float32); t = max(2, int(round(s / 8)))
@@ -158,7 +162,9 @@ def stones(c, night):
         up = np.clip((curve - yy) / (h * .19), 0, 1); band = np.exp(-((yy - curve) / (h * .032)) ** 2); tail = np.exp(-up * 2.4) * (yy < curve)
         aur = (band * .85 + tail * .5) * rays * (.55 + .45 * c.noise(222, (3, 6)))
         c.img += c.acc * (aur * .85)[..., None] + hx('#7A5FA8') * (np.clip(up - .45, 0, 1) * tail * rays * .25)[..., None]
-        c.flow = np.maximum(c.flow, np.clip(aur * 1.4, 0, 1)); c.angle = np.where(aur > .05, 0.0, c.angle)
+        c.flow = np.maximum(c.flow, np.clip(aur * .25, 0, 1)); c.angle = np.where(aur > .05, 0.0, c.angle)   # Markus 22:06: no jittering points
+        wave = (xx / w * 1.6 + c.noise(224, (2, 4)) * .4) % 1.0                             # slow light waves along the curtain
+        c.pulse = np.maximum(c.pulse, np.clip(aur * 1.2, 0, 1) * .6); c.phase = np.where(aur > .05, wave, c.phase)
         c.glow(w * .17, h * .16, 150 * k, 150 * k, hx('#A8B4BE'), .28)
         cv2.circle(c.img, (int(w * .17), int(h * .16)), int(26 * k), (222, 228, 232), -1, cv2.LINE_AA)
         far, mid, snow = '#2A3642', '#6E7D8B', '#7F8E9B'
@@ -260,7 +266,9 @@ def aurora(c, night):
         aur2 = np.exp(-((yy - curve + h * .065) / (h * .055)) ** 2) * .22 * rays
         A = aur + aur2
         c.img += c.acc * (A * .85)[..., None] + hx('#8A62B8') * (np.clip(up - .4, 0, 1) * tail * rays * .3)[..., None]
-        c.flow = np.maximum(c.flow, np.clip(A * 1.3, 0, 1)); c.angle = np.where(A > .05, 0.0, c.angle)
+        c.flow = np.maximum(c.flow, np.clip(A * .25, 0, 1)); c.angle = np.where(A > .05, 0.0, c.angle)       # Markus 22:07: very slight
+        wave = (xx / w * 1.6 + c.noise(25, (2, 4)) * .4) % 1.0
+        c.pulse = np.maximum(c.pulse, np.clip(A * 1.2, 0, 1) * .6); c.phase = np.where(A > .05, wave, c.phase)
         cols = ('#0F1C23', '#0A141B', '#060D12')
     else:
         c.grad([(0, '#4F86BE'), (.45, '#9CC2E0'), (.62, '#D6E6F0'), (1, '#D6E6F0')], 1.0)
@@ -292,12 +300,21 @@ def aurora(c, night):
     if night:
         c.over(win, hx('#FFD9A0')); c.img += hx('#FFC880') * c.blur(win, 6 * k)[..., None] * 1.2
         c.pulse = np.maximum(c.pulse, c.blur(win, 3 * k) * .35); c.phase = np.where(win > 0, .3, c.phase)
-    c.reflect(shore + 4 * k, 12, 14, '#05090C' if night else '#5C7C92', .55 if night else .6)
+    c.reflect(shore + 4 * k, 12, 14, '#05090C' if night else '#5C7C92', .55 if night else .6, shimmer=.6, mirror_pulse=night)
+    if night:                                                            # the cabins' lights in the water (Markus 22:07)
+        st = cv2.resize(c.blur(win, 3 * k)[:int(shore)].max(axis=0)[None, :], (w, 1)); st = c.blur(np.repeat(st, 8, 0), 3 * k)[:1]
+        st = np.clip(st / max(st.max(), 1e-3), 0, 1); st = np.repeat(st, h - int(shore), 0)
+        streak = np.zeros((h, w), np.float32); streak[int(shore):] = st * np.exp(-np.linspace(0, 3.0, h - int(shore), dtype=np.float32))[:, None]
+        streak *= .55 + .45 * c.noise(26, (40, 80, 160))
+        c.img += (hx('#FFC880') * .7 + c.acc * .3) * np.clip(streak, 0, 1)[..., None] * .6
+        sw = c.blur(np.clip(streak * 3, 0, 1), 5 * k)
+        c.flow = np.maximum(c.flow, sw * .7); c.pulse = np.maximum(c.pulse, np.clip(streak, 0, 1) * .4); c.phase = np.where(streak > .02, c.noise(27, (60, 120)), c.phase)
     if not night:                                                        # light on the water, slightly in the accent
         gl = np.clip(c.noise(15, (40, 80, 160)) - .7, 0, 1) * 3 * (yy > shore + 10 * k) * np.exp(-((xx - w * .62) / (w * .2)) ** 2)
         c.img += (hx('#FFFFFF') * .6 + c.acc * .4) * (np.clip(gl, 0, 1) * .45)[..., None]
         c.pulse = np.maximum(c.pulse, np.clip(gl, 0, 1) * .6); c.phase = np.where(gl > .02, c.noise(16, (100, 200)), c.phase)
     watch = dict(cx=w * .5, cy=h * .14, r=95 * k, stars=False) if night else dict(cx=w * .82, cy=h * .16, r=105 * k, stars=False)
+    c.living = dict(pulse=dict(rate_hz=.15))
     return watch, []
 
 
@@ -323,7 +340,9 @@ def hills(c, night):
             band = np.exp(-((yy - (y[None, :] + 14 * k)) / ((26 + 8 * i) * k)) ** 2) * np.clip(c.noise(70 + i, (2, 4, 8)) * 1.4 - .3, 0, 1)
             c.img += (mist_c * ma + c.acc * (.04 if night else .07))[None, None, :] * band[..., None]
             mists = np.maximum(mists, band)
-    c.flow = np.maximum(c.flow, np.clip(mists * 1.2, 0, 1)); c.angle = np.where(mists > .05, 0.0, c.angle)
+    c.flow = np.maximum(c.flow, np.clip(mists * 2.5, 0, 1)); c.angle = np.where(mists > .03, 0.0, c.angle)
+    c.pulse = np.maximum(c.pulse, np.clip(mists * 2, 0, 1) * .5); c.phase = np.where(mists > .03, c.noise(52, (2, 4)), c.phase)
+    c.living = dict(flow=dict(amp_px=26.0, scale_px=700, speed_px=14.0), pulse=dict(rate_hz=.12))   # Markus 22:07: it must move
     watch = dict(cx=w * .3, cy=h * .22, r=105 * k, stars=False) if night else dict(cx=w * .72, cy=h * .2, r=105 * k, stars=False)
     return watch, []
 
@@ -417,10 +436,11 @@ def rain(c, night):
         c.over(win, hx('#FFD9A0')); c.img += hx('#FFC880') * c.blur(win, 8 * k)[..., None] * 1.3
     c.reflect(shore + 4 * k, 16, 105, tint, .5)
     if night:                                                            # long light streaks on the wet water, in the accent
-        st = c.blur(win, 2 * k); st = cv2.resize(cv2.resize(st[:int(shore)], (w, 1), interpolation=cv2.INTER_AREA), (w, h - int(shore)))
-        streak = np.zeros((h, w), np.float32); streak[int(shore):] = st * np.linspace(1, .2, h - int(shore), dtype=np.float32)[:, None] * 4
+        st = cv2.resize(c.blur(win, 4 * k)[:int(shore)].max(axis=0)[None, :], (w, 1)); st = c.blur(np.repeat(st, 8, 0), 5 * k)[:1]
+        st = np.clip(st / max(st.max(), 1e-3), 0, 1); st = np.repeat(st, h - int(shore), 0)
+        streak = np.zeros((h, w), np.float32); streak[int(shore):] = st * np.linspace(1, .25, h - int(shore), dtype=np.float32)[:, None]
         streak *= .6 + .4 * c.noise(106, (40, 80, 160))
-        c.img += (c.acc * .6 + hx('#FFC880') * .4) * np.clip(streak, 0, 1)[..., None] * .5
+        c.img += (c.acc * .75 + hx('#FFB060') * .45) * np.clip(streak, 0, 1)[..., None] * .8          # Markus 22:08: more colour
         c.pulse = np.maximum(c.pulse, np.clip(streak, 0, 1) * .5); c.phase = np.where(streak > .02, c.noise(107, (60, 120)), c.phase)
         sw = c.blur(np.clip(streak * 3, 0, 1), 6 * k) * (yy > shore + 2 * k)          # the light in the water sways slightly (Markus 21:38)
         c.flow = np.maximum(c.flow, sw * .6); c.angle = np.where(sw > .03, 0.0, c.angle)
@@ -472,8 +492,11 @@ def snow(c, night):
     else:
         sp = c.noise(111, (300, 600)); spark = np.clip((sp - .93) * 14, 0, 1) * (yy > fl[None, :])
         c.img += (spark * 55)[..., None]; c.pulse = np.maximum(c.pulse, spark * .8); c.phase = np.where(spark > 0, c.noise(112, (80, 160)), c.phase)
+    fog = np.exp(-((yy - h * .7) / (70 * k)) ** 2) * np.clip(c.noise(113, (3, 6, 12)) * 1.8 - .5, 0, 1)    # ground fog drifting (Markus 22:08)
+    c.img += (hx('#9AA7B8') if night else hx('#FFFFFF')) * (fog * (.22 if night else .35))[..., None]
+    c.flow = np.maximum(c.flow, np.clip(fog * 2, 0, 1)); c.angle = np.where(fog > .03, 0.0, c.angle)
     watch = dict(cx=w * .3, cy=h * .3, r=100 * k, stars=False)
-    c.living = dict(pulse=dict(rate_hz=0.18))
+    c.living = dict(flow=dict(amp_px=18.0, scale_px=600, speed_px=8.0), pulse=dict(rate_hz=0.18))
     parts = [dict(kind='snow', density=.8 if night else .55, size=[.6, 3.6], speed=[36, 108], sway=30, colour='#F2F5F8')]
     return watch, parts
 
@@ -557,7 +580,7 @@ def meadow(c, night):
     c.flow = np.maximum(c.flow, np.clip(g * 2, 0, 1) * np.clip((yy - h * .55) / (h * .2), 0, 1)); c.angle = np.where(g > .02, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(pol + fl * (.6 if night else .2), 0, 1)); c.phase = np.where(pol + fl > .05, c.noise(123, (80, 160)), c.phase)
     watch = dict(cx=w * .24, cy=h * .22, r=100 * k, stars=False)
-    c.living = dict(flow=dict(scale_px=380, speed_px=7.0, amp_px=14.0), pulse=dict(rate_hz=0.15, depth=.6))   # Markus 21:45: strength ok, much slower
+    c.living = dict(flow=dict(scale_px=380, speed_px=4.5, amp_px=10.0), pulse=dict(rate_hz=0.1, depth=.5))   # Markus 22:09: slower, a bit less   # Markus 21:45: strength ok, much slower
     return watch, []
 
 
@@ -614,7 +637,7 @@ def waterfall(c, night):
     else:
         c.glow(w * .5, h * .05, 300 * k, 160 * k, c.acc, .14)
     watch = dict(cx=w * .5, cy=h * .14, r=78 * k, stars=False)                # in the open sky above the gorge
-    c.living = dict(flow=dict(speed_px=115.0, amp_px=14.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 21:25: fall livelier, pool slower
+    c.living = dict(flow=dict(speed_px=115.0, amp_px=20.0, scale_px=100), pulse=dict(rate_hz=0.3, depth=.3))   # Markus 22:09: a bit stronger   # Markus 21:25: fall livelier, pool slower
     return watch, []
 
 
@@ -644,6 +667,7 @@ def river(c, night):
     c.pulse = np.maximum(c.pulse, np.clip(gl * 1.3, 0, 1)); c.phase = np.where(gl > .05, c.noise(133, (60, 120)), c.phase)
     c.flow = np.maximum(c.flow, riv * .7); c.angle = np.where(riv > .05, math.pi / 2, c.angle)
     watch = dict(cx=w * .22, cy=h * .2, r=100 * k, stars=False)
+    c.living = dict(flow=dict(speed_px=6.0, amp_px=4.5), pulse=dict(rate_hz=.24))   # Markus 22:10: less and slower
     return watch, []
 
 
