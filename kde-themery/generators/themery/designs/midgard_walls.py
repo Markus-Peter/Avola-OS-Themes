@@ -433,8 +433,9 @@ def rain(c, night):
     c.img += (hx('#9AABB3') if night else hx('#E8EDEF')) * (rings * .35)[..., None]
     c.pulse = np.maximum(c.pulse, rings); c.phase = np.where(rings > .05, ph, c.phase)
     watch = dict(cx=w * .3, cy=h * .24, r=100 * k, stars=False)
+    c.living = dict(flow=dict(speed_px=4.0), pulse=dict(rate_hz=.05))          # Markus 21:45: all slower, like the snow
     parts = [dict(kind='rain', density=.42 if night else .33,           # Markus 21:38: a bit less
-                   size=[.6, 1.3], length=[14, 30], speed=[380, 620], angle_deg=100,
+                   size=[.6, 1.3], length=[12, 24], speed=[140, 230], angle_deg=100,
                   colour='#AEBDC4' if night else '#F4F7F8', alpha=.35, depth=3)]
     return watch, parts
 
@@ -557,7 +558,7 @@ def meadow(c, night):
     c.flow = np.maximum(c.flow, np.clip(g * 2, 0, 1) * np.clip((yy - h * .55) / (h * .2), 0, 1)); c.angle = np.where(g > .02, 0.0, c.angle)
     c.pulse = np.maximum(c.pulse, np.clip(pol + fl * (.6 if night else .2), 0, 1)); c.phase = np.where(pol + fl > .05, c.noise(123, (80, 160)), c.phase)
     watch = dict(cx=w * .24, cy=h * .22, r=100 * k, stars=False)
-    c.living = dict(flow=dict(scale_px=380, speed_px=24.0, amp_px=14.0), pulse=dict(rate_hz=.1, depth=.6))   # Markus 21:39: a bit more
+    c.living = dict(flow=dict(scale_px=380, speed_px=7.0, amp_px=14.0), pulse=dict(rate_hz=.05, depth=.6))   # Markus 21:45: strength ok, much slower
     return watch, []
 
 
