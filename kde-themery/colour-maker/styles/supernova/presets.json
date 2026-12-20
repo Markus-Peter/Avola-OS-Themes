@@ -24,54 +24,6 @@
   "buttons": 12
  },
  {
-  "id": "darkgrey",
-  "name": "Dark grey",
-  "group": "colour-lists",
-  "surface": "darkgrey",
-  "accent": "white",
-  "dark": {
-   "s": "#1F1F21",
-   "t": "#EDEDED",
-   "l": "#3A3A3E",
-   "a": "#FFFFFF",
-   "w": "#F6C453",
-   "e": "#E07A5F"
-  },
-  "light": {
-   "s": "#F4F4F5",
-   "t": "#17181B",
-   "l": "#D4D4D4",
-   "a": "#4A4E57",
-   "w": "#C58A10",
-   "e": "#C4482E"
-  },
-  "buttons": 12
- },
- {
-  "id": "grey",
-  "name": "Grey",
-  "group": "colour-lists",
-  "surface": "grey",
-  "accent": "silver",
-  "dark": {
-   "s": "#2C2C2E",
-   "t": "#ECECEC",
-   "l": "#4A4A4F",
-   "a": "#C3CBD6",
-   "w": "#F6C453",
-   "e": "#E07A5F"
-  },
-  "light": {
-   "s": "#ECECEE",
-   "t": "#17181B",
-   "l": "#D4D4D4",
-   "a": "#5E6670",
-   "w": "#C58A10",
-   "e": "#C4482E"
-  },
-  "buttons": 12
- },
- {
   "id": "graphite",
   "name": "Graphite",
   "group": "colour-lists",
@@ -94,6 +46,78 @@
    "e": "#C4482E"
   },
   "buttons": 30
+ },
+ {
+  "id": "avola",
+  "name": "Avola",
+  "group": "colour-lists",
+  "surface": "avola",
+  "accent": "gold",
+  "dark": {
+   "s": "#14161B",
+   "t": "#E9E9EC",
+   "l": "#2A2C33",
+   "a": "#E6C15A",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#F4F4F6",
+   "t": "#17181B",
+   "l": "#D6D7DC",
+   "a": "#B08A1E",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  },
+  "buttons": 35
+ },
+ {
+  "id": "glacier",
+  "name": "Glacier",
+  "group": "colour-lists",
+  "surface": "glacier",
+  "accent": "ice",
+  "dark": {
+   "s": "#0F172A",
+   "t": "#E2E8F0",
+   "l": "#2C3A52",
+   "a": "#38BDF8",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#F2F4FA",
+   "t": "#17181B",
+   "l": "#CCD2E0",
+   "a": "#0794D2",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  },
+  "buttons": 40
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "group": "colour-lists",
+  "surface": "aurora",
+  "accent": "teal",
+  "dark": {
+   "s": "#11182A",
+   "t": "#E6ECF7",
+   "l": "#2D3550",
+   "a": "#2DD4BF",
+   "w": "#F6C453",
+   "e": "#E07A5F"
+  },
+  "light": {
+   "s": "#F2F4FA",
+   "t": "#17181B",
+   "l": "#CCD2E0",
+   "a": "#209E8E",
+   "w": "#C58A10",
+   "e": "#C4482E"
+  },
+  "buttons": 40
  },
  {
   "id": "ember",

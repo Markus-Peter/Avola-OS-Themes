@@ -2,7 +2,7 @@
   "id": "supernova",
   "name": "Supernova",
   "version": "2026.12.4",
-  "description": "Minimal lines, soft glow, 7 backgrounds × 13 accents – an exploding star in a faint nebula.",
+  "description": "Minimal lines, soft glow, 8 backgrounds × 14 accents – an exploding star in a faint nebula.",
   "style": {
     "glow_default": 50,
     "transparency_default": 20,
@@ -93,38 +93,6 @@
         }
       },
       {
-        "id": "darkgrey",
-        "name": "Dark grey",
-        "accent": "white",
-        "buttons": 12,
-        "dark": {
-          "s": "#1F1F21",
-          "t": "#EDEDED",
-          "l": "#3A3A3E"
-        },
-        "light": {
-          "s": "#F4F4F5",
-          "t": "#17181B",
-          "l": "#D4D4D4"
-        }
-      },
-      {
-        "id": "grey",
-        "name": "Grey",
-        "accent": "silver",
-        "buttons": 12,
-        "dark": {
-          "s": "#2C2C2E",
-          "t": "#ECECEC",
-          "l": "#4A4A4F"
-        },
-        "light": {
-          "s": "#ECECEE",
-          "t": "#17181B",
-          "l": "#D4D4D4"
-        }
-      },
-      {
         "id": "graphite",
         "name": "Graphite",
         "accent": "neonblue",
@@ -138,6 +106,54 @@
           "s": "#F6F6F7",
           "t": "#17181B",
           "l": "#D4D4D4"
+        }
+      },
+      {
+        "id": "avola",
+        "name": "Avola",
+        "accent": "gold",
+        "buttons": 35,
+        "dark": {
+          "s": "#14161B",
+          "t": "#E9E9EC",
+          "l": "#2A2C33"
+        },
+        "light": {
+          "s": "#F4F4F6",
+          "t": "#17181B",
+          "l": "#D6D7DC"
+        }
+      },
+      {
+        "id": "glacier",
+        "name": "Glacier",
+        "accent": "ice",
+        "buttons": 40,
+        "dark": {
+          "s": "#0F172A",
+          "t": "#E2E8F0",
+          "l": "#2C3A52"
+        },
+        "light": {
+          "s": "#F2F4FA",
+          "t": "#17181B",
+          "l": "#CCD2E0"
+        }
+      },
+      {
+        "id": "aurora",
+        "name": "Aurora",
+        "accent": "teal",
+        "buttons": 40,
+        "dark": {
+          "s": "#11182A",
+          "t": "#E6ECF7",
+          "l": "#2D3550"
+        },
+        "light": {
+          "s": "#F2F4FA",
+          "t": "#17181B",
+          "l": "#CCD2E0"
         }
       },
       {
@@ -209,6 +225,12 @@
         "light": "#EA6406"
       },
       {
+        "id": "amber",
+        "name": "Amber",
+        "dark": "#F59E0B",
+        "light": "#C07C08"
+      },
+      {
         "id": "gold",
         "name": "Gold",
         "dark": "#E6C15A",
@@ -233,6 +255,18 @@
         "light": "#1CA24D"
       },
       {
+        "id": "teal",
+        "name": "Teal",
+        "dark": "#2DD4BF",
+        "light": "#209E8E"
+      },
+      {
+        "id": "ice",
+        "name": "Ice blue",
+        "dark": "#38BDF8",
+        "light": "#0794D2"
+      },
+      {
         "id": "neonblue",
         "name": "Neon blue",
         "dark": "#00B3FF",
@@ -255,18 +289,6 @@
         "name": "Neon magenta",
         "dark": "#FF2BD6",
         "light": "#FF1CD3"
-      },
-      {
-        "id": "silver",
-        "name": "Silver",
-        "dark": "#C3CBD6",
-        "light": "#5E6670"
-      },
-      {
-        "id": "white",
-        "name": "White",
-        "dark": "#FFFFFF",
-        "light": "#4A4E57"
       }
     ],
     "old_presets": {
@@ -275,19 +297,19 @@
         "red"
       ],
       "darkgrey": [
-        "darkgrey",
-        "white"
+        "black",
+        "red"
       ],
       "grey": [
-        "grey",
-        "silver"
+        "black",
+        "red"
       ],
       "avola": [
-        "graphite",
+        "avola",
         "gold"
       ],
       "gladsheim": [
-        "graphite",
+        "avola",
         "royal"
       ],
       "ember": [
@@ -296,19 +318,19 @@
       ],
       "copper": [
         "ember",
-        "orange"
+        "amber"
       ],
       "moss": [
         "moss",
         "green"
       ],
       "glacier": [
-        "graphite",
-        "neonblue"
+        "glacier",
+        "ice"
       ],
       "aurora": [
-        "moss",
-        "green"
+        "aurora",
+        "teal"
       ],
       "bloodmoon": [
         "bloodmoon",
@@ -320,7 +342,7 @@
       ],
       "silver": [
         "graphite",
-        "silver"
+        "neonblue"
       ],
       "neonblue": [
         "graphite",
