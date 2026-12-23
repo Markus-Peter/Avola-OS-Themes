@@ -52,6 +52,9 @@ def roles(p, glow=50):
     else:
         r.update(desktop=mix(S, '#000000', .38), field=mix(S, '#000000', .2), bar=mix(S, '#FFFFFF', .05),
                  card=mix(S, '#FFFFFF', .07))
+    for k in ('desktop', 'bar', 'card', 'field'):       # a theme colour may set these itself (Supernova Black, Markus 23 Dec)
+        if p.get(k):
+            r[k] = p[k].upper()
     r['dim'] = mix(T, S, .45 if light else .42)
     r['hairline'] = mix(L, S, .45)
     a = p['a'].upper()
