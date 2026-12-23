@@ -1,7 +1,7 @@
 {
   "id": "supernova",
   "name": "Supernova",
-  "version": "2026.12.4",
+  "version": "2026.12.5",
   "description": "Minimal lines, soft glow, 8 backgrounds × 14 accents – an exploding star in a faint nebula.",
   "style": {
     "glow_default": 50,
