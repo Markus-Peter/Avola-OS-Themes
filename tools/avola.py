@@ -375,7 +375,7 @@ Plymouth.SetRefreshFunction(refresh_cb);
 # disk password: the field takes the progress line's place
 field_img = scaled("field.png");
 field = Sprite(field_img); field.SetOpacity(0);
-field_y = bar_y - field_img.GetHeight() / 2;
+field_y = bar_y - field_img.GetHeight() / 2 + 62 * k;    # room for the text between tagline and field
 field.SetPosition(cx - field_img.GetWidth() / 2, field_y, 20);
 dot_img = scaled("dot.png");
 prompt = Sprite(); prompt.SetZ(20);
@@ -385,8 +385,11 @@ fun password_cb(text, bullets) {{
   field.SetOpacity(1);
   track.SetOpacity(0);
   fill.SetOpacity(0);
+  # systemd asks "Please enter passphrase for disk luks-<long id>:" – short here (Markus 24 Dec 2026); any other
+  # question (a PIN, a recovery key) keeps its own words
+  if (text.SubString(0, 32) == "Please enter passphrase for disk") text = "Encryption password";
   prompt.SetImage(Image.Text(text, {text_rgb}));
-  prompt.SetPosition(cx - prompt.GetImage().GetWidth() / 2, field_y - prompt.GetImage().GetHeight() - 12 * k, 20);
+  prompt.SetPosition(cx - prompt.GetImage().GetWidth() / 2, field_y - prompt.GetImage().GetHeight() - 14 * k, 20);
   prompt.SetOpacity(1);
   n = bullets; if (n > 32) n = 32;
   x0 = cx - field_img.GetWidth() / 2 + 22 * k;
