@@ -17,6 +17,8 @@ tools/generate.py, which is standard library only and leaves dist/avola/ alone.
   dist/avola/sddm/avola/  SDDM theme (Qt 6 QML, layout A): logo + tagline, user, password, session, clock, power row
   dist/avola/lookandfeel/avola-afterlogin/  splash after login (KSplash, Look-and-Feel package): the boot splash's look –
                           logo + tagline, a thin gold line that fills as Plasma starts
+  dist/avola/installer/   the installer ISO's own pieces (Anaconda web UI header logo, favicon, the "Install Avola OS" app
+                          icon + symbolic, the Secure Boot key window icon) – build chat handover of 24 Dec 2026
   dist/avola/wallpapers/avola-<kind>/  four Plasma wallpaper packages (Arches, Gold thread, Ripples, Folded light),
                           each light (images/) and dark (images_dark/), one picture per screen shape
 """
@@ -100,6 +102,74 @@ def logo():
             for kind in ('logo', 'logo-tagline'):
                 im, _, _ = sized((SRC / f'avola-{kind}-{mode}.svg').read_text(), px)
                 save(im, d / 'png' / f'avola-{kind}-{mode}-{px}.png')
+
+
+# ------------------------------------------------------------------ installer ISO (24 Dec 2026)
+# claude/avola-installer-artwork-handover.md: no Fedora logo anywhere; Avola's own mark in its own light/dark colours
+# (never another project's logo tinted). The stick's boot menu and splash reuse grub/avola and plymouth/avola as they are.
+
+INSTALLER_SQ = {'dark': '#0E0F13', 'light': '#F4F4F6'}       # the app icon's tile, as in avola-icon-*
+
+
+def _door(mode):
+    """The Doorway's drawing (viewBox units of the mark SVG: 14 12 72 82) in a mode's colours."""
+    body = (SRC / f'avola-mark-{mode}.svg').read_text()
+    return body[body.index('<path'):body.rindex('</svg>')]
+
+
+def _svg(view, body, title):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}"><title>{title}</title>{body}</svg>\n'
+
+
+def _tile_with_badge(badge, title):
+    """The app icon (Doorway on the dark rounded square), the Doorway moved up-left to make room for a gold badge
+    in the lower right corner. Designed on 128 units for 48 px; the badge is cut out of the tile by a ring."""
+    door = _door('dark')
+    body = (f'<rect x="0" y="0" width="128" height="128" rx="28" fill="{INSTALLER_SQ["dark"]}"/>'
+            f'<g transform="translate(55 58) scale(1.06) translate(-50 -53)">{door}</g>'
+            f'<circle cx="97" cy="97" r="27" fill="{INSTALLER_SQ["dark"]}"/>'
+            f'<circle cx="97" cy="97" r="22" fill="{GOLD}"/>{badge}')
+    return _svg('0 0 128 128', body, title)
+
+
+# "install": an arrow down into a drive tray, dark on the gold badge
+_INSTALL_BADGE = (f'<path d="M97 82v17m-8-8l8 8 8-8" fill="none" stroke="{BG}" stroke-width="4.5" '
+                  f'stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<path d="M85 104v4h24v-4" fill="none" stroke="{BG}" stroke-width="4.5" '
+                  f'stroke-linecap="round" stroke-linejoin="round"/>')
+# "key": a round bow with a hole and a bit with two teeth
+_KEY_BADGE = (f'<circle cx="89" cy="97" r="7.5" fill="none" stroke="{BG}" stroke-width="4.5"/>'
+              f'<path d="M96.5 97H110m-5 0v6m-5-6v4" fill="none" stroke="{BG}" stroke-width="4.5" '
+              f'stroke-linecap="round" stroke-linejoin="round"/>')
+# symbolic (16 px, one colour, KDE tints it): the Doorway's arch with an arrow down through the door
+_SYMBOLIC = ('<style id="current-color-scheme">.ColorScheme-Text{color:#232629}</style>'
+             '<g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+             'stroke-linejoin="round"><path d="M2.75 14.25V7.5a5.25 5.25 0 0 1 10.5 0v6.75"/>'
+             '<path d="M8 5.5v7m-2.5-2.5L8 12.5 10.5 10"/></g>')
+
+
+def installer():
+    d = OUT / 'installer'
+    d.mkdir(parents=True, exist_ok=True)
+    # 1. header logo of the installer's web UI (shown 32x32, background-size: contain): the Doorway, square, no text.
+    #    "-light" = for a light header (dark artwork) – Avola's own light-mode mark; "-dark" = for a dark header.
+    for mode in ('light', 'dark'):
+        (d / f'installer-logo-{mode}.svg').write_text(_svg('9 12 82 82', _door(mode), 'Avola OS'))
+    # 2. favicon (window, tab, task bar): the app icon – the dark tile reads on light and dark tabs
+    icon = (SRC / 'avola-icon-dark.svg').read_text()
+    shutil.copyfile(SRC / 'avola-icon-dark.svg', d / 'installer-favicon.svg')
+    for n in (32, 16):
+        save(render(icon, n, n), d / f'installer-favicon-{n}.png')
+    # 3. "Install Avola OS" app icon (replaces org.fedoraproject.AnacondaInstaller) + its symbolic version
+    inst = _tile_with_badge(_INSTALL_BADGE, 'Install Avola OS')
+    (d / 'avola-installer.svg').write_text(inst)
+    (d / 'avola-installer-symbolic.svg').write_text(_svg('0 0 16 16', _SYMBOLIC, 'Install Avola OS'))
+    # 4. Secure Boot key window
+    (d / 'avola-secureboot-key.svg').write_text(_tile_with_badge(_KEY_BADGE, 'Avola OS – Secure Boot key'))
+    # PNG sizes of the app icons for hicolor (the build chat may use the SVGs alone)
+    for name, svg in (('avola-installer', inst), ('avola-secureboot-key', (d / 'avola-secureboot-key.svg').read_text())):
+        for n in (16, 22, 24, 32, 48, 64, 128, 256):
+            save(render(svg, n, n), d / 'hicolor' / f'{n}x{n}' / 'apps' / f'{name}.png')
 
 
 # ------------------------------------------------------------------ GRUB (layout A)
@@ -736,6 +806,9 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
 | `lookandfeel/avola-afterlogin/` | `/usr/share/plasma/look-and-feel/avola-afterlogin/` | Splash after login (`ksplashrc` `[KSplash] Theme=avola-afterlogin`) |
 | `image-wallpapers` | `/usr/share/avola/image-wallpapers` | their order for the shell's ◀ ▶ arrows |
+| `installer/` | the installer ISO (build chat) | Installer web UI header logo `installer-logo-{light,dark}.svg` (light = for a light header), favicon `installer-favicon.svg` + 32/16 px PNG, app icon `avola-installer.svg` + `avola-installer-symbolic.svg` (replaces Fedora's Anaconda icon), Secure Boot key window icon `avola-secureboot-key.svg`; `installer/hicolor/` PNGs 16–256 px of both icons |
+
+The installer ISO reuses `grub/avola/` (boot menu) and `plymouth/avola/` (splash) as they are.
 
 Boot menu fonts: GRUB needs these as `.pf2` in the theme folder or `/boot/grub2/fonts/`
 (`grub2-mkfont -s <size> -o … AdwaitaSans-Regular.ttf`; bold from AdwaitaSans-Bold, or Inter as a stand-in):
@@ -800,6 +873,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     logo()
+    installer()
     _, _, door = grub(); _GRUB_DOOR[0] = door
     _GRUB_DOOR[1] = _sb_door()
     plymouth()

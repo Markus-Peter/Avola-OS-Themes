@@ -14,6 +14,9 @@ These belong to the **image** (Avola-OS-KDE). Themes don't change them, except t
 | `wallpapers/avola-*/` | `/usr/share/wallpapers/` | 4 wallpapers, dark + light, 5 screen shapes; default: `avola-arches` |
 | `lookandfeel/avola-afterlogin/` | `/usr/share/plasma/look-and-feel/avola-afterlogin/` | Splash after login (`ksplashrc` `[KSplash] Theme=avola-afterlogin`) |
 | `image-wallpapers` | `/usr/share/avola/image-wallpapers` | their order for the shell's ◀ ▶ arrows |
+| `installer/` | the installer ISO (build chat) | Installer web UI header logo `installer-logo-{light,dark}.svg` (light = for a light header), favicon `installer-favicon.svg` + 32/16 px PNG, app icon `avola-installer.svg` + `avola-installer-symbolic.svg` (replaces Fedora's Anaconda icon), Secure Boot key window icon `avola-secureboot-key.svg`; `installer/hicolor/` PNGs 16–256 px of both icons |
+
+The installer ISO reuses `grub/avola/` (boot menu) and `plymouth/avola/` (splash) as they are.
 
 Boot menu fonts: GRUB needs these as `.pf2` in the theme folder or `/boot/grub2/fonts/`
 (`grub2-mkfont -s <size> -o … AdwaitaSans-Regular.ttf`; bold from AdwaitaSans-Bold, or Inter as a stand-in):
