@@ -33,6 +33,8 @@ terminal-box: "terminal_box_*.jpg"
   item_height = 60
   item_spacing = 6
   item_padding = 0
+  icon_width = 0
+  icon_height = 0
   item_icon_space = 0
   scrollbar = false
 }
