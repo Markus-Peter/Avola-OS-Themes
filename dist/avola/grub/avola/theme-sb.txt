@@ -2,6 +2,7 @@
 # Signed GRUB loads no font file, so: the built-in 8x16 font for the entries and the countdown (no font names here),
 # the fixed text as pictures in our fonts (logo + tagline, keys hint). Layout A, sized for 1024x768, placed from the centre.
 desktop-color: "#0E0F13"
+desktop-image: "terminal_box_c.jpg"
 title-text: ""
 message-color: "#8B8E96"
 terminal-left: "0"

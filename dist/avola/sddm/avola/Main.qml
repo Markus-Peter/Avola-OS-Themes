@@ -86,13 +86,26 @@ Rectangle {
                     color: config.text; font.family: root.fontFamily; font.weight: Font.Medium
                     font.pixelSize: Math.round(pic.d * 0.46)
                 }
+                // The user's own picture, else the Avola mark (faces/.face.icon – SDDM's default for this theme;
+                // Markus 24 Dec 2026). SDDM hands over a file:// address already.
                 Image {
                     id: face
+                    visible: false
+                    source: !u.icon ? "" : (u.icon.indexOf("file:") === 0 ? u.icon : "file://" + u.icon)
+                    onStatusChanged: round.requestPaint()
+                }
+                Canvas {      // cut round, cropped to fill
+                    id: round
                     anchors.fill: parent; anchors.margins: 2
-                    source: u.icon ? "file://" + u.icon : ""
-                    fillMode: Image.PreserveAspectCrop
-                    visible: status === Image.Ready
-                    layer.enabled: false
+                    visible: face.status === Image.Ready
+                    onWidthChanged: requestPaint()
+                    onPaint: {
+                        var c = getContext("2d"); c.reset()
+                        if (face.status !== Image.Ready) return
+                        var iw = face.implicitWidth, ih = face.implicitHeight, m = Math.min(iw, ih)
+                        c.beginPath(); c.arc(width / 2, height / 2, width / 2, 0, 2 * Math.PI); c.clip()
+                        c.drawImage(face, (iw - m) / 2, (ih - m) / 2, m, m, 0, 0, width, height)
+                    }
                 }
             }
             Text {
